@@ -13,6 +13,12 @@
     "style": "single-app"
   },
   "stackNotes": [],
+  "testing": {
+    "shape": {
+      "backend": "pyramid",
+      "frontend": "trophy"
+    }
+  },
   "api": {
     "urlStyle": "short",
     "maxUrlLength": 79,

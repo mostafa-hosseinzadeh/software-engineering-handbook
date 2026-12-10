@@ -75,6 +75,27 @@
       "uniqueItems": true,
       "default": []
     },
+    "testing": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "shape": {
+          "description": "Where most testing effort goes, per part. pyramid: mostly small tests. trophy: static checks plus mostly medium tests.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "enum": ["pyramid", "trophy"],
+              "default": "pyramid"
+            },
+            "frontend": {
+              "enum": ["pyramid", "trophy"],
+              "default": "trophy"
+            }
+          }
+        }
+      }
+    },
     "api": {
       "type": "object",
       "additionalProperties": false,

@@ -22,6 +22,8 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 | `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | Architecture part (planned) |
 | `frontend.style` | `single-app`, `micro-frontends` | `single-app` | Frontend part (planned) |
 | `stackNotes` | List of stack note names, such as `dotnet` | `[]` | [Stack notes](stacks/README.md) |
+| `testing.shape.backend` | `pyramid`, `trophy` | `pyramid` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
+| `testing.shape.frontend` | `pyramid`, `trophy` | `trophy` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
 | `api.urlStyle` | `short`, `long` | `short` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.maxUrlLength` | Integer, inclusive, at least 20 | `79` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](backend/api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
@@ -56,6 +58,16 @@ These settings only decide **what to read**. `project.parts` limits reading to t
 | Parameters | Prefer a request body; convert a GET to POST when its URL would exceed the limit | Reads may use query strings; use a body when parameters are large or sensitive |
 | Good for | Strict gateways or proxies, deep route prefixes, consistent POST-based APIs | Cache-friendly and bookmarkable reads, public REST-style APIs |
 | Cost | More POST operations that are actually reads | Must track every proxy's limit; sensitive values must still never go in URLs |
+
+### Test shape
+
+| | `pyramid` | `trophy` |
+| --- | --- | --- |
+| Most effort in | Small tests of logic without I/O | Medium tests of parts working together, on top of static checks |
+| Good for | Business rules, calculations and services whose logic can be isolated | User interfaces and glue code whose value lies in how pieces interact |
+| Cost | Can miss integration problems if medium tests are too few | Slower suites; needs disposable dependencies or good network fakes |
+
+Both shapes keep large tests few and run static checks always.
 
 ### Allowed HTTP methods
 

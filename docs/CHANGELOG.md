@@ -5,6 +5,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 ## Unreleased
 
 - Testing part: strategy and core rules TEST-01 to TEST-13 (test sizes and scope, test shape, behavior over implementation, determinism, test data, structure, test doubles, never weakening tests, regression and characterization tests, flaky tests, coverage, when to run what).
+- Settings: add `testing.shape` per part (`pyramid` or `trophy`; defaults: backend `pyramid`, frontend `trophy`).
 
 ## 0.4.0 — 2026-12-10
 
