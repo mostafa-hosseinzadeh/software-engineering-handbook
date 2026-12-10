@@ -6,6 +6,7 @@ When editing the handbook:
 
 - Keep one folder per major version (`docs/v0/` for 0.x). Edit the current major version's folder in place; do not create folders for minor or patch releases. Create `docs/v1/` only when the maintainer releases 1.0.0, and then leave `docs/v0/` unchanged.
 - Record every change under **Unreleased** in `docs/CHANGELOG.md`.
+- After changing rules, settings, task cards or the review checklist, run `python3 tools/handbook.py generate`, then `python3 tools/handbook.py check`, and commit the generated pages with the change.
 - Before releasing, ask the maintainer which part of the version number changes (major, minor or patch). Do not choose it yourself. Then move the Unreleased entries under the new version and update the version shown in the version README, `docs/index.md`, the root `README.md` and the settings example.
 - Keep links relative.
 - Before 1.0.0, do not keep backward compatibility: rename, renumber, move or remove rules, settings and pages when it makes the handbook better, without migration notes or "moved" stubs; update every reference in the same change. From 1.0.0, rule IDs and settings are stable within a major version. Only the maintainer decides when 1.0.0 is released.

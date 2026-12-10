@@ -20,6 +20,17 @@ Follow the Software Engineering Handbook 0.x with the settings in handbook.setti
 https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/
 ```
 
+## Maintaining the handbook
+
+The rule index, cheatsheet and reading cost pages are generated from the chapters. After changing rules, settings, task cards or the review checklist, run:
+
+```sh
+python3 tools/handbook.py generate
+python3 tools/handbook.py check
+```
+
+`check` fails when a generated page is stale, a rule ID is duplicated or has no card line, a link or anchor is broken, or the settings examples do not match the schema. The same check runs in CI on every push and pull request.
+
 ## GitHub Pages
 
 A GitHub Actions workflow publishes `docs/` to GitHub Pages on every push to `main`.
