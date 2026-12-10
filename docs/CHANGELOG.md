@@ -7,6 +7,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - Roadmap: branching strategy, versioning and DevOps as a milestone (M7), with options per part because backend and frontend are released differently (decision 20). Later milestones are renumbered.
 - Frontend components and state: FE-07 to FE-11 (one responsibility and explicit interface, one source of truth per state, derived values, side effects with cleanup, design tokens).
 - Frontend APIs, forms, accessibility and internationalization: FE-12 to FE-21 (data-access layer with timeouts, safe retries and no double submit, every data state and the real error, client and server validation, forgiving forms, semantic HTML and keyboard, focus and announcements, translated text, locale formatting, right-to-left layouts).
+- Frontend performance and security: FE-22 to FE-26 (Core Web Vitals budgets, loading only what is needed, no untrusted content as code, tokens and secrets out of scripts, controlled third-party code).
 
 ## 0.9.0 — 2026-12-10
 
