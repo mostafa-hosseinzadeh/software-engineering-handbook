@@ -62,3 +62,14 @@ Heuristics:
 - Extract an abstraction when the third real use appears, not the first.
 - State the main tradeoff in the plan or change description: what was deliberately left out and why.
 - Reviewers ask two questions: "Which requirement needs this?" (over-engineering) and "Which known case breaks this?" (over-simplification).
+
+## GEN-11 — Plan large tasks and implement them gradually
+
+A task is **large** when any of these holds: it touches several components or many files, changes a public contract or a database schema, cannot be reviewed comfortably as one change, takes more than about a day, or starts with open questions. For a large task:
+
+1. **Plan before code.** Write a short plan and get it accepted by the person responsible for the task. The plan states the goal, what is in and out of scope, the ordered steps, how each step is verified, risks with their rollback, and open questions.
+2. **Make each step small and complete.** Every step is independently reviewable, leaves the system building, tested and working, and is committed on its own. Do not mix steps or slip unplanned work into one.
+3. **Keep the plan current.** Record progress, deviations and new findings in the plan as you go, so the work can be resumed by anyone, including an agent starting with a fresh context.
+4. **Re-plan when assumptions break.** When a step reveals that the plan is wrong, stop, update the plan and get it accepted again instead of improvising a larger change.
+
+Review each step against the plan: a diff that does more than its step is out of scope. Small, well-understood tasks do not need a written plan.
