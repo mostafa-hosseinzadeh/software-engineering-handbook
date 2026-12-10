@@ -36,7 +36,7 @@ A `handbook.settings.json` in a subfolder applies to everything under that folde
 | Setting | Values | Default | Used by |
 | --- | --- | --- | --- |
 | `extends` | Relative path or `https` URL of a settings file | None | [SET-02](#set-02--share-common-settings-with-extends) |
-| `handbookVersion` | Handbook version, such as `0.23.0` | Latest version | All chapters |
+| `handbookVersion` | Handbook version, such as `0.24.0` | Latest version | All chapters |
 | `project.stage` | `greenfield`, `brownfield` | `brownfield` | [Kinds of work](work/README.md), [GEN-03](shared/working-principles.md#gen-03--follow-the-local-dialect-first) |
 | `repositories.backend` | Repository name | `main` | [Where content lives](#repositories) |
 | `repositories.frontend` | Repository name | `main` | [Where content lives](#repositories) |
@@ -253,7 +253,7 @@ A project with separate backend, frontend and documentation repositories, long R
 ```json
 {
   "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/handbook.settings.schema.json",
-  "handbookVersion": "0.23.0",
+  "handbookVersion": "0.24.0",
   "api": {
     "urlStyle": "long",
     "allowedHttpMethods": ["GET", "POST", "PUT", "PATCH", "DELETE"]

@@ -4,8 +4,19 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- `tools/handbook.py check` lints Markdown (trailing spaces, double blank lines, skipped heading levels, uneven tables, one top-level heading) in CI; one double blank line fixed.
-- Compact rule index: every rule by ID and title in about 5,500 tokens, now the recommended start in the overview, the `AGENTS.md` template and the `handbook` skill.
+Nothing yet.
+
+## 0.24.0 — 2026-12-10
+
+Compact rule index and Markdown lint.
+
+### Agent efficiency
+
+- Compact rule index: every rule by ID and title, one line per page, in about 5,500 tokens, under the 8,000-token target. It is now the recommended start in the overview, the `AGENTS.md` template and the `handbook` skill.
+
+### Tooling
+
+- `tools/handbook.py check` lints Markdown in CI: trailing spaces, double blank lines, skipped heading levels, uneven tables and the number of top-level headings.
 
 ## 0.23.0 — 2026-12-10
 
