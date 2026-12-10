@@ -4,10 +4,30 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Fix a roadmap link to the shared engineering foundations milestone.
-- Delivery part: branching BR-01 to BR-06 (strategy per part, short-lived branches, naming, protected main line, merge method, agents on their own branches) and versioning VER-01 to VER-05 (scheme per part, breaking changes per artifact, one version source and tags, commit conventions, release notes); `delivery.<part>.branching` and `delivery.<part>.versioning` settings for `backend` and `frontend`.
-- Delivery part: pipelines and deployment CD-01 to CD-09 (same gates for every change, build once and promote, deployment modes, gradual rollout and rollback, feature flags, infrastructure as code, backend and frontend deployment, coordinating releases across repositories); `delivery.<part>.deployment` settings.
-- New release task card; the overview, home page, task list, commit hygiene and roadmap link the delivery part; M7 is done.
+Nothing yet.
+
+## 0.15.0 — 2026-12-10
+
+Branching, versioning and deployment, with options per part.
+
+### Delivery
+
+- New delivery part, configured separately for backend and frontend.
+- Branching BR-01 to BR-06: strategy per part (trunk-based, GitHub flow, Gitflow, release branches), short-lived branches, naming by type and requirement, protected main line, merge method, agents on their own branches.
+- Versioning and release notes VER-01 to VER-05: scheme per part (semantic, calendar, build number), breaking changes per kind of artifact, one version source and tags, commit conventions, changelogs.
+- Pipelines and deployment CD-01 to CD-09: the same gates for every change, build once and promote, deployment modes, rollout strategies and rollback, feature flags with removal, infrastructure as code, zero-downtime backend deployment, atomic frontend deployment and client updates, coordinating releases across repositories.
+
+### Kinds of work
+
+- New release task card.
+
+### Settings
+
+- `delivery.backend` and `delivery.frontend`, each with `branching` (`strategy`, `namePattern`, `mergeMethod`, `maxBranchAgeDays`), `versioning` (`scheme`, `source`, `commitConvention`, `changelog`) and `deployment` (`mode`, `strategy`, `environments`, `featureFlags`).
+
+### Roadmap
+
+- Delivery (M7) is done.
 
 ## 0.14.0 — 2026-12-10
 
