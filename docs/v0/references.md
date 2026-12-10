@@ -40,6 +40,9 @@ External sources consulted while designing and extending this handbook. They inf
 - **Micro Frontends (Cam Jackson, martinfowler.com)** — <https://martinfowler.com/articles/micro-frontends.html>. Frontend counterpart of service decomposition, with its costs.
 - **Feature-Sliced Design** — <https://feature-sliced.design/>. Framework-independent frontend structure with layers, slices, public APIs and lintable dependency rules.
 - **Architecture Decision Records (Martin Fowler)** — <https://martinfowler.com/bliki/ArchitectureDecisionRecord.html>. Recording a chosen style and its consequences next to the code.
+- **Martin Fowler: Strangler Fig Application** — <https://martinfowler.com/bliki/StranglerFigApplication.html>. Replacing a system step by step beside the old one; used for gradual architecture changes (ARCH-05).
+- **Transactional outbox** — <https://microservices.io/patterns/data/transactional-outbox.html>; **Saga** — <https://microservices.io/patterns/data/saga.html>. Reliable event publishing and multi-service business transactions (EVT-03, SAGA).
+- **MADR: Markdown Architectural Decision Records** — <https://adr.github.io/madr/>. A widely used decision record format; the handbook's template is a shorter variant.
 
 ## Testing
 
