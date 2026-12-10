@@ -7,6 +7,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - Frontend: UI and UX prototyping rules UX-01 to UX-04 (when and at which fidelity to prototype, where prototypes live, prototypes are not production code, validating with users).
 - Settings: `frontend.prototyping.tool` (`html` default, `figma`, `penpot`, `excalidraw`, `quant-ux`), `frontend.prototyping.location` (`frontend-repository` default, `documentation-repository`) and `frontend.prototyping.path` (default `prototypes`).
 - Roadmap: UI and UX design as a lifecycle stage; design systems and tokens planned.
+- Roadmap: a background jobs chapter in the backend plan (scheduled, queued, long-running and batch jobs).
 
 ## 0.6.0 — 2026-12-10
 
