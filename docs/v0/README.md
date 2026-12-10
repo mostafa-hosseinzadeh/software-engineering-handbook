@@ -85,6 +85,6 @@ The handbook uses semantic version numbers, but the site keeps **one folder per 
 - This folder, `v0`, holds the 0.x line. Every 0.x release updates it in place; the current release is `0.5.0`.
 - When `1.0.0` is released, a new `v1` folder starts the 1.x line and `v0` stays available, unchanged, as the last 0.x release. Later major versions follow the same pattern.
 - A project follows a major version through its folder and records the exact release in `handbookVersion` ([settings](settings.md)).
-- Rule IDs are stable within a major version.
+- Before 1.0.0, rules, IDs and settings may change in any release without backward compatibility. From 1.0.0, rule IDs and settings are stable within a major version.
 
 The [changelog](../CHANGELOG.md) holds the release notes and the changes waiting for the next release.

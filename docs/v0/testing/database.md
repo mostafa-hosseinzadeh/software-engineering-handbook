@@ -1,6 +1,6 @@
 # Testing: databases
 
-Rules for tests that create disposable databases or validate existing database schemas. They keep their original IDs from the data chapter. Stack-specific mechanisms are in the [stack notes](../stacks/README.md).
+Rules for tests that create disposable databases or validate existing database schemas. Stack-specific mechanisms are in the [stack notes](../stacks/README.md).
 
 ## DATA-05 — Database tests: two independent, default-off modes
 

@@ -6,6 +6,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 - DOC-07: draw architecture with the C4 model and design with UML, as text diagrams; new settings `documentation.diagrams.architecture` (`mermaid`, `plantuml`, `structurizr`, `d2`) and `documentation.diagrams.design` (`mermaid`, `plantuml`, `d2`), default `mermaid`.
 - Settings: each repository keeps its own `handbook.settings.json` in its root.
+- Versioning: before 1.0.0, rules, IDs and settings may change in any release without backward compatibility.
 
 ## 0.5.0 — 2026-12-10
 

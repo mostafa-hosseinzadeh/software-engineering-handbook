@@ -37,10 +37,6 @@ A project with one application database has exactly **one** application connecti
 
 Separate read/write databases require an explicit request from the person responsible for the project. With read replicas, reads that drive current-state decisions must use the authoritative write database; use replicas only where the documented replication lag is acceptable.
 
-## DATA-05 and DATA-06 — Database tests (moved)
-
-The database test rules [DATA-05](../testing/database.md#data-05--database-tests-two-independent-default-off-modes) and [DATA-06](../testing/database.md#data-06--maintain-a-complete-read-only-schema-test-script) are in the testing part, with their IDs unchanged.
-
 ## DATA-07 — Keep image content out of databases
 
 **Applies when:** storing images or generated documents · **Enforcement:** review · **Check:** no image content in database columns or payloads.
