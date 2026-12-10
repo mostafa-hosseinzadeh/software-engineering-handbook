@@ -147,6 +147,37 @@
               "default": "in-process"
             }
           }
+        },
+        "caching": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "layers": {
+              "description": "Cache layers the project uses (CACHE-02).",
+              "type": "array",
+              "items": {
+                "enum": ["http", "in-process", "distributed"]
+              },
+              "uniqueItems": true,
+              "default": []
+            }
+          }
+        },
+        "logging": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sinks": {
+              "description": "Where logs are written (LOG-05).",
+              "type": "array",
+              "items": {
+                "enum": ["console", "file", "database", "syslog", "opentelemetry", "elasticsearch", "loki", "seq", "splunk", "datadog", "cloud"]
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "default": ["console"]
+            }
+          }
         }
       }
     },

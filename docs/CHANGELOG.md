@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Backend caching: CACHE-01 to CACHE-07 (measured reason, deliberate layer and pattern, scoped and versioned keys with expiry, invalidation with the write, nothing that must not leak, stampede protection, working without the cache and monitoring it); setting `backend.caching.layers`.
 
 ## 0.11.0 — 2026-12-10
 

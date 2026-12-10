@@ -30,6 +30,8 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `frontend.prototyping.location` | `frontend-repository`, `documentation-repository` | `frontend-repository` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
 | `frontend.prototyping.path` | Folder in that repository | `prototypes` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
 | `backend.jobs.hosting` | `in-process`, `separate-worker` | `in-process` | [JOB-01](backend/background-jobs.md#job-01--choose-the-kind-of-job-and-where-it-runs) |
+| `backend.caching.layers` | List of `http`, `in-process`, `distributed` | `[]` | [CACHE-02](backend/caching.md#cache-02--choose-the-layer-deliberately) |
+| `backend.logging.sinks` | List of `console`, `file`, `database`, `syslog`, `opentelemetry`, `elasticsearch`, `loki`, `seq`, `splunk`, `datadog`, `cloud` | `["console"]` | [LOG-05](backend/logging.md#log-05--choose-sinks-for-the-environment-and-keep-them-from-hurting-the-application) |
 | `stackNotes` | List of stack note names, such as `dotnet` | `[]` | [Stack notes](stacks/README.md) |
 | `testing.shape.backend` | `pyramid`, `trophy` | `pyramid` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
 | `testing.shape.frontend` | `pyramid`, `trophy` | `trophy` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
@@ -97,6 +99,14 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 | Runs in | The application's own processes | Dedicated worker processes |
 | Good for | Few, light jobs; simple deployment | Heavy or many jobs; scaling jobs separately from requests |
 | Watch out for | Jobs slowing down requests; every instance running schedulers ([JOB-03](backend/background-jobs.md#job-03--run-scheduled-jobs-once-per-schedule-in-an-explicit-time-zone)) | One more thing to deploy, monitor and keep compatible with the application |
+
+### Caching
+
+`backend.caching.layers` lists the cache layers in use, so contributors know which exist before adding another. An empty list means the project does not cache. The trade-offs of each layer are in [CACHE-02](backend/caching.md#cache-02--choose-the-layer-deliberately).
+
+### Log sinks
+
+`backend.logging.sinks` lists every place logs are written in production; other environments may use fewer. Combine a local sink (`console` or `file`) with one central platform for systems with more than one instance. The trade-offs of each sink are in [LOG-05](backend/logging.md#log-05--choose-sinks-for-the-environment-and-keep-them-from-hurting-the-application).
 
 ### Allowed HTTP methods
 

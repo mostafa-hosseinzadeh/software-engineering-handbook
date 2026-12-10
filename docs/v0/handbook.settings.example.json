@@ -29,6 +29,12 @@
   "backend": {
     "jobs": {
       "hosting": "in-process"
+    },
+    "caching": {
+      "layers": ["http"]
+    },
+    "logging": {
+      "sinks": ["console", "file"]
     }
   },
   "stackNotes": [],
