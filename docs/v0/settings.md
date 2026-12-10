@@ -35,6 +35,8 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `stackNotes` | List of stack note names, such as `dotnet` | `[]` | [Stack notes](stacks/README.md) |
 | `testing.shape.backend` | `pyramid`, `trophy` | `pyramid` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
 | `testing.shape.frontend` | `pyramid`, `trophy` | `trophy` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
+| `security.asvsLevel` | `1`, `2`, `3` | `2` | [SEC-01](shared/security.md#sec-01--choose-an-asvs-level-and-verify-against-it) |
+| `api.errorFormat` | `project`, `rfc9457` | `project` | [ERR-03](shared/error-handling.md#err-03--use-one-error-format-for-each-public-api) |
 | `api.urlStyle` | `short`, `long` | `short` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.maxUrlLength` | Integer, inclusive, at least 20 | `79` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](backend/api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
@@ -107,6 +109,18 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 ### Log sinks
 
 `backend.logging.sinks` lists every place logs are written in production; other environments may use fewer. Combine a local sink (`console` or `file`) with one central platform for systems with more than one instance. The trade-offs of each sink are in [LOG-05](backend/logging.md#log-05--choose-sinks-for-the-environment-and-keep-them-from-hurting-the-application).
+
+### Security level
+
+| Level | For |
+| --- | --- |
+| `1` | Low-risk applications with no sensitive data; a first step for projects starting with security verification |
+| `2` (default) | Most applications that handle personal or business data |
+| `3` | Applications where a breach would be severe: payments, health, critical infrastructure |
+
+### Error format
+
+`project` (default) keeps the project's established error contract ([API-04](backend/api-design.md#api-04--preserve-the-public-error-contract)). `rfc9457` uses Problem Details for HTTP APIs, a standard format that clients and tools understand; choose it for new APIs that have no contract yet.
 
 ### Allowed HTTP methods
 

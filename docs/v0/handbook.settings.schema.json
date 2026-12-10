@@ -212,6 +212,17 @@
         }
       }
     },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "asvsLevel": {
+          "description": "OWASP ASVS 5.0 verification level (SEC-01).",
+          "enum": [1, 2, 3],
+          "default": 2
+        }
+      }
+    },
     "api": {
       "type": "object",
       "additionalProperties": false,
@@ -236,6 +247,11 @@
           "minItems": 1,
           "uniqueItems": true,
           "default": ["GET", "POST"]
+        },
+        "errorFormat": {
+          "description": "Error format for APIs without an established contract (ERR-03).",
+          "enum": ["project", "rfc9457"],
+          "default": "project"
         }
       }
     },

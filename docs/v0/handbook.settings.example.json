@@ -44,10 +44,14 @@
       "frontend": "trophy"
     }
   },
+  "security": {
+    "asvsLevel": 2
+  },
   "api": {
     "urlStyle": "short",
     "maxUrlLength": 79,
-    "allowedHttpMethods": ["GET", "POST"]
+    "allowedHttpMethods": ["GET", "POST"],
+    "errorFormat": "project"
   },
   "documentation": {
     "path": "docs",
