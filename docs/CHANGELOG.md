@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Roadmap: a monitoring and observability chapter, with alert channels including messenger bots for outage alerts.
 
 ## 0.15.0 — 2026-12-10
 
