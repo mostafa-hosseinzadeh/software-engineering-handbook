@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0.2.0/handbook.settings.schema.json",
+  "title": "Software Engineering Handbook project settings",
+  "description": "Tradeoffs a project selects when it adopts the handbook. Omitted settings use their defaults.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "handbookVersion": {
+      "description": "Handbook version the project follows.",
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "api": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "urlStyle": {
+          "description": "short: enforce maxUrlLength and prefer request bodies for parameters. long: only infrastructure limits apply; reads may use query strings.",
+          "enum": ["short", "long"],
+          "default": "short"
+        },
+        "maxUrlLength": {
+          "description": "Maximum URL length in characters, inclusive. Used only when urlStyle is short.",
+          "type": "integer",
+          "minimum": 20,
+          "default": 79
+        },
+        "allowedHttpMethods": {
+          "description": "HTTP methods usable without approval. Any other method needs precedent and explicit approval.",
+          "type": "array",
+          "items": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] },
+          "minItems": 1,
+          "uniqueItems": true,
+          "default": ["GET", "POST"]
+        }
+      }
+    },
+    "documentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "location": {
+          "description": "Where project documentation lives.",
+          "enum": ["same-repository", "separate-repository"],
+          "default": "same-repository"
+        },
+        "path": {
+          "description": "Documentation folder inside the source repository. Used when location is same-repository.",
+          "type": "string",
+          "minLength": 1,
+          "default": "docs"
+        },
+        "separateRepositorySuffix": {
+          "description": "Suffix appended to the source repository name to form the documentation repository name. Used when location is separate-repository.",
+          "type": "string",
+          "minLength": 1,
+          "default": "docs"
+        },
+        "languages": {
+          "description": "Documentation languages as BCP 47 tags. The first is the primary language; others are maintained translations.",
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },
+          "minItems": 1,
+          "uniqueItems": true,
+          "default": ["en"]
+        }
+      }
+    },
+    "codeComments": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "description": "Language of source code comments, as a BCP 47 tag.",
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$",
+          "default": "en"
+        },
+        "policy": {
+          "description": "minimal: comment only non-obvious code. explain-why: also explain reasons, constraints and workarounds. document-public-api: explain-why plus doc comments on every public API member.",
+          "enum": ["minimal", "explain-why", "document-public-api"],
+          "default": "explain-why"
+        }
+      }
+    }
+  }
+}

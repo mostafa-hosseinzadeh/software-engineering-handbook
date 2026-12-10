@@ -1,0 +1,19 @@
+{
+  "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0.2.0/handbook.settings.schema.json",
+  "handbookVersion": "0.2.0",
+  "api": {
+    "urlStyle": "short",
+    "maxUrlLength": 79,
+    "allowedHttpMethods": ["GET", "POST"]
+  },
+  "documentation": {
+    "location": "same-repository",
+    "path": "docs",
+    "separateRepositorySuffix": "docs",
+    "languages": ["en"]
+  },
+  "codeComments": {
+    "language": "en",
+    "policy": "explain-why"
+  }
+}

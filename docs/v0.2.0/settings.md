@@ -1,0 +1,82 @@
+# Project settings
+
+Some rules in this handbook are tradeoffs that reasonable projects decide differently. A project records its choices in one file, and every contributor — human or agent — applies the rules with those values.
+
+## SET-01 — Where the settings live
+
+Put a file named `handbook.settings.json` in the root of the project's source repository. Start from the [example](handbook.settings.example.json) and validate it against the [JSON schema](handbook.settings.schema.json); the example's `$schema` line lets most editors validate it as you type.
+
+- Every setting is optional. An omitted setting, or a missing file, means the default shown below.
+- Read the file before starting a task. Rules that depend on a setting name it, for example "`api.maxUrlLength`".
+- Change the file like any other contract: in its own commit, with a reason, and with the affected code and documentation updated or listed as migration gaps.
+- JSON has no comments. Explain non-default choices in the project's documentation or in the commit message.
+
+## Settings
+
+| Setting | Values | Default | Used by |
+| --- | --- | --- | --- |
+| `handbookVersion` | Handbook version, such as `0.2.0` | Latest version | All chapters |
+| `api.urlStyle` | `short`, `long` | `short` | [API-01](03-api-design.md#api-01--keep-urls-within-the-configured-style) |
+| `api.maxUrlLength` | Integer, inclusive, at least 20 | `79` | [API-01](03-api-design.md#api-01--keep-urls-within-the-configured-style) |
+| `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](03-api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
+| `documentation.location` | `same-repository`, `separate-repository` | `same-repository` | [DOC-01](07-documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
+| `documentation.path` | Folder path in the source repository | `docs` | [DOC-01](07-documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
+| `documentation.separateRepositorySuffix` | Non-empty string | `docs` | [DOC-01](07-documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
+| `documentation.languages` | Non-empty list of BCP 47 tags, primary first | `["en"]` | [DOC-06](07-documentation.md#doc-06--documentation-languages) |
+| `codeComments.language` | BCP 47 tag | `en` | [CODE-16](02-code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
+| `codeComments.policy` | `minimal`, `explain-why`, `document-public-api` | `explain-why` | [CODE-16](02-code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
+
+## Choosing between the options
+
+### URL style
+
+| | `short` (default) | `long` |
+| --- | --- | --- |
+| URL length | At most `api.maxUrlLength` characters, and within infrastructure limits | Infrastructure limits only |
+| Parameters | Prefer a request body; convert a GET to POST when its URL would exceed the limit | Reads may use query strings; use a body when parameters are large or sensitive |
+| Good for | Strict gateways or proxies, deep route prefixes, consistent POST-based APIs | Cache-friendly and bookmarkable reads, public REST-style APIs |
+| Cost | More POST operations that are actually reads | Must track every proxy's limit; sensitive values must still never go in URLs |
+
+### Allowed HTTP methods
+
+The default `["GET", "POST"]` keeps clients, gateways and firewalls simple. Add `PUT`, `PATCH` or `DELETE` when the project wants resource-oriented semantics and every layer in front of it forwards those methods. A method outside the list still needs precedent and explicit approval ([API-02](03-api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others)).
+
+### Documentation location
+
+| | `same-repository` (preferred) | `separate-repository` |
+| --- | --- | --- |
+| Where | `documentation.path` inside the source repository | Repository named `<source repository><separateRepositorySuffix>`, for example `inventorydocs` |
+| Review | Code and documentation change in the same commit or pull request | Two coordinated changes, linked by revision |
+| Good for | Keeping documentation in sync with code | Documentation with its own audience, access rules or release cadence |
+
+### Comment policy
+
+| Policy | Comments expected |
+| --- | --- |
+| `minimal` | Only where code would otherwise be misleading or non-obvious. |
+| `explain-why` (default) | `minimal`, plus the reasons behind constraints, workarounds, ordering and non-obvious decisions. |
+| `document-public-api` | `explain-why`, plus documentation comments (XML doc, JSDoc, docstrings, …) on every public type and member. |
+
+## Example
+
+A project with long REST-style URLs, full verb set, Persian primary documentation with an English translation kept in a separate repository, and English code comments:
+
+```json
+{
+  "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0.2.0/handbook.settings.schema.json",
+  "handbookVersion": "0.2.0",
+  "api": {
+    "urlStyle": "long",
+    "allowedHttpMethods": ["GET", "POST", "PUT", "PATCH", "DELETE"]
+  },
+  "documentation": {
+    "location": "separate-repository",
+    "separateRepositorySuffix": "-docs",
+    "languages": ["fa", "en"]
+  },
+  "codeComments": {
+    "language": "en",
+    "policy": "document-public-api"
+  }
+}
+```
