@@ -2,13 +2,20 @@
 
 Documentation is a maintained software deliverable, reviewed and updated throughout the lifecycle.
 
-## DOC-01 — Keep project documentation in its own repository
+## DOC-01 — Keep documentation where the project settings say
 
-Store a project's documentation in a separate Git repository named after the main source repository with a `docs` suffix, for example `inventory` → `inventorydocs`. Components of one project share its documentation repository; each independently versioned project has its own. Do not add project documentation to the source repository. Executable artifacts such as schema test scripts ([DATA-06](05-data-and-persistence.md#data-06--maintain-a-complete-read-only-schema-test-script)) stay in the source repository; their guides go in the documentation repository.
+The `documentation.location` setting ([settings](settings.md)) decides where project documentation lives.
 
-Before writing, check the derived path and its Git root. Reuse an existing documentation repository and its organization. If none exists, create and initialize it locally as part of the documentation task, without creating or pushing to a remote unless asked. Report a conflicting path instead of overwriting it, and never fall back to writing into the source repository.
+**`same-repository` (default, preferred).** Keep documentation in the source repository under `documentation.path` (default `docs`). Code and its documentation change in the same commit or pull request, so reviewers see both together.
 
-Shared standards, such as this handbook, stay in their own repository.
+**`separate-repository`.** Keep documentation in its own Git repository named after the main source repository plus `documentation.separateRepositorySuffix` (default `docs`), for example `inventory` → `inventorydocs`. Components of one project share its documentation repository; each independently versioned project has its own. Do not add project documentation to the source repository. Before writing, check the derived path and its Git root. If the repository does not exist, create and initialize it locally as part of the documentation task, without creating or pushing to a remote unless asked. Never fall back to writing into the source repository.
+
+In both cases:
+
+- Reuse the existing documentation and its organization. Report a conflicting path instead of overwriting it.
+- Executable artifacts such as schema test scripts ([DATA-06](05-data-and-persistence.md#data-06--maintain-a-complete-read-only-schema-test-script)) always stay in the source repository with the code.
+- Moving documentation between locations is a separate, explicitly requested migration.
+- Shared standards, such as this handbook, stay in their own repository.
 
 ## DOC-02 — Synchronize documentation with significant changes
 
@@ -21,14 +28,14 @@ Review and update the affected documentation in the same delivery as each signif
 | Configuration key, default, precedence, environment or feature flag | Configuration inventory, setup, deployment and operations guides |
 | Table, column, relationship, constraint, index, migration or transaction behavior | Data model, diagrams, SQL examples, migration and recovery guides |
 
-Keep synchronization scoped to the change. If no update is needed, record which documents were reviewed and why. If the documentation repository or the evidence is unavailable, record the gap and leave the work item open. The handoff names both repositories and their revisions; they are separate commits.
+Keep synchronization scoped to the change and update every language listed in `documentation.languages` ([DOC-06](#doc-06--documentation-languages)). If no update is needed, record which documents were reviewed and why. If the documentation or the evidence is unavailable, record the gap and leave the work item open. With `same-repository`, include the documentation in the same change. With `separate-repository`, the handoff names both repositories and their revisions; they are separate commits.
 
 ## DOC-03 — Run a comprehensive review as a resumable task
 
-A full documentation review is a separate task per project, bound to one source repository and one documentation repository. Keep a durable progress record in the documentation repository (an existing one, or `reference/documentation-review-progress.md`) containing:
+A full documentation review is a separate task per project, bound to one source repository and its documentation location. Keep a durable progress record in the documentation folder (an existing one, or `reference/documentation-review-progress.md`) containing:
 
 - project, source checkout, branch and reviewed commit, plus relevant uncommitted changes;
-- documentation checkout, branch and starting revision;
+- documentation location, branch and starting revision (when separate from the source);
 - scope, language and applicable instructions;
 - discovery inventory, gaps, completed and remaining sections;
 - source references for important claims and the revision last checked;
@@ -56,6 +63,8 @@ Examples state the activity, quantity, unit, time and outcome, agree with the ac
 
 Adapt depth to the audience: product readers need rules and acceptance criteria; operators need access, settings, steps and checks; support needs case data, tools and escalation; engineers need contracts, retry behavior and recovery. Maintain a glossary of domain terms and use them consistently.
 
-## DOC-06 — Language
+## DOC-06 — Documentation languages
 
-Use the language the project requested or already uses; default to English. For Persian documentation, also apply [Persian documentation](07a-persian-documentation.md). Preserve technical identifiers and product meaning in every language.
+Write documentation in the languages listed in `documentation.languages` (default `["en"]`). The first language is the primary one: write and review new content there first. Every other listed language is a maintained translation, updated in the same change as the primary text; if a translation cannot be updated, mark the affected section as outdated and record the gap instead of leaving it silently stale.
+
+Keep translations structurally aligned: the same headings, rule and scenario numbers, tables and examples, so a reader can move between languages. Preserve technical identifiers, code and product meaning in every language. For Persian (`fa`), also apply [Persian documentation](07a-persian-documentation.md).

@@ -57,7 +57,7 @@ Neither setting enables the other. A mode with missing configuration reports a c
 
 ## DATA-06 — Maintain a complete, read-only schema test script
 
-Every project with an application database keeps a schema test script in its source repository. A project without a database records the rule as not applicable, with the reason.
+Every project with an application database keeps a schema test script in its source repository, wherever its documentation lives. A project without a database records the rule as not applicable, with the reason.
 
 - The same validation runs **manually** (by executing the committed script) and **automatically** in the pipeline, which fails on mismatches, invalid enabled configuration or unavailable metadata. Generating the script or checking its freshness is not the same as running it. A skipped check is reported as skipped, not passed.
 - Coverage is the complete current schema from all applicable models, including inherited and shadow mappings, plus deployment-managed objects outside the ORM: defaults, check constraints, indexes (key order, included columns, filters), views, stored procedures and parameters, functions, triggers and sequences. A column-presence checklist or migration-history check is not a complete schema test.
