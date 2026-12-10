@@ -353,6 +353,17 @@
               "description": "Where background jobs run (JOB-01).",
               "enum": ["in-process", "separate-worker"],
               "default": "in-process"
+            },
+            "statistics": {
+              "description": "Where job run statistics are kept (JOB-09).",
+              "enum": ["logs", "database"],
+              "default": "logs"
+            },
+            "statisticsRetentionDays": {
+              "description": "Rolling retention of the job statistics table, in days (JOB-09).",
+              "type": "integer",
+              "minimum": 1,
+              "default": 30
             }
           }
         },

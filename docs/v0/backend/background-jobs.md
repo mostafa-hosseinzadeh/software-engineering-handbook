@@ -54,6 +54,20 @@ Limit how many items a job processes at once and how fast it calls the database 
 
 Log the start, end, duration, outcome and number of items processed (succeeded, failed, skipped) for every run, with a correlation ID. Alert when a job fails, when it takes much longer than usual, and when it has not run at all within its expected interval; a job that silently stopped is the most common job failure.
 
+## JOB-09 — Keep job run statistics where the settings say
+
+**Applies when:** `backend.jobs.statistics` is `database` · **Enforcement:** review + test · **Check:** every run writes one statistics row; rows older than the retention period are removed automatically.
+
+`backend.jobs.statistics` ([settings](../settings.md#background-jobs)) chooses where run statistics go: `logs` (default; the run entries of [JOB-07](#job-07--observe-every-run-and-alert-when-a-job-does-not-run) only) or `database` (also a statistics table, so operators and the application's own screens can query job history without a log platform).
+
+With `database`:
+
+- Keep one row per run in a dedicated table: job name, run ID, instance, trigger (schedule, queue, manual), start and end time in UTC, duration, outcome, items processed, failed and skipped, and a short error summary without secrets or personal data ([LOG-04](logging.md#log-04--never-log-secrets-or-unnecessary-personal-data)).
+- Write the row outside the job's business transactions, at start and again at the end, so failed and abandoned runs are recorded too; a run with a start and no end is visible as stuck.
+- Keep a rolling window: delete rows older than `backend.jobs.statisticsRetentionDays` (default 30) in small batches, in a cleanup job that is itself recorded. Index the table for the queries operators run (job name and start time).
+- Create and change the table through migrations ([DBC-01](database-changes.md#dbc-01--change-the-schema-only-through-versioned-migrations)). Never let a failure to write statistics fail the job; log it instead.
+- Use the table for the "has not run" and "runs much longer than usual" alerts of [JOB-07](#job-07--observe-every-run-and-alert-when-a-job-does-not-run).
+
 ## JOB-08 — Configure, own and document every job
 
 **Applies when:** adding or changing a job · **Enforcement:** review · **Check:** the job's schedule and switch are in configuration, and it has an owner and a runbook entry.

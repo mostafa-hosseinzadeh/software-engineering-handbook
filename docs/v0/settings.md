@@ -46,6 +46,8 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `backend.jobs.hosting` | `in-process`, `separate-worker` | `in-process` | [JOB-01](backend/background-jobs.md#job-01--choose-the-kind-of-job-and-where-it-runs) |
 | `backend.caching.layers` | List of `http`, `in-process`, `distributed` | `[]` | [CACHE-02](backend/caching.md#cache-02--choose-the-layer-deliberately) |
 | `backend.logging.sinks` | List of `console`, `file`, `database`, `syslog`, `opentelemetry`, `elasticsearch`, `loki`, `seq`, `splunk`, `datadog`, `cloud` | `["console"]` | [LOG-05](backend/logging.md#log-05--choose-sinks-for-the-environment-and-keep-them-from-hurting-the-application) |
+| `backend.jobs.statistics` | `logs`, `database` | `logs` | [JOB-09](backend/background-jobs.md#job-09--keep-job-run-statistics-where-the-settings-say) |
+| `backend.jobs.statisticsRetentionDays` | Whole number of days | `30` | [JOB-09](backend/background-jobs.md#job-09--keep-job-run-statistics-where-the-settings-say) |
 | `stackNotes` | List of stack note names, such as `dotnet` | `[]` | [Stack notes](stacks/README.md) |
 | `testing.shape.backend` | `pyramid`, `trophy` | `pyramid` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
 | `testing.shape.frontend` | `pyramid`, `trophy` | `trophy` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
@@ -115,6 +117,8 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 | Runs in | The application's own processes | Dedicated worker processes |
 | Good for | Few, light jobs; simple deployment | Heavy or many jobs; scaling jobs separately from requests |
 | Watch out for | Jobs slowing down requests; every instance running schedulers ([JOB-03](backend/background-jobs.md#job-03--run-scheduled-jobs-once-per-schedule-in-an-explicit-time-zone)) | One more thing to deploy, monitor and keep compatible with the application |
+
+`backend.jobs.statistics` set to `database` keeps a rolling table of job runs (one row per run, older rows removed after `backend.jobs.statisticsRetentionDays`), useful when operators have no log platform or the application shows job history itself. `logs` keeps run records in the logs only.
 
 ### Caching
 

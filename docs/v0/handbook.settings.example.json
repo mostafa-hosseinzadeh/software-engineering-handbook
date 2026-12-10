@@ -61,7 +61,9 @@
   },
   "backend": {
     "jobs": {
-      "hosting": "in-process"
+      "hosting": "in-process",
+      "statistics": "database",
+      "statisticsRetentionDays": 30
     },
     "caching": {
       "layers": ["http"]

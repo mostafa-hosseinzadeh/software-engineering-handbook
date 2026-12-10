@@ -255,7 +255,7 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Security baseline mapped to OWASP ASVS 5.0 chapters ([SEC-01 to SEC-07](v0/shared/security.md)) and the `security.asvsLevel` setting.
 - [x] Configuration and secrets, dependency management ([CONF and DEP](v0/shared/configuration-and-dependencies.md)), error handling across boundaries ([ERR](v0/shared/error-handling.md)).
 - [x] Database change management in the backend repository ([DBC-01 to DBC-07](v0/backend/database-changes.md)).
-- [x] Background jobs chapter ([JOB-01 to JOB-08](v0/backend/background-jobs.md)) and the `backend.jobs.hosting` setting.
+- [x] Background jobs chapter ([JOB-01 to JOB-09](v0/backend/background-jobs.md)), the `backend.jobs.hosting` setting, and an optional rolling job statistics table (`backend.jobs.statistics`).
 - [x] Caching chapter ([CACHE-01 to CACHE-07](v0/backend/caching.md)) and the `backend.caching.layers` setting.
 - [x] Logging chapter ([LOG-01 to LOG-07](v0/backend/logging.md)) and the `backend.logging.sinks` setting.
 - [x] Unwanted-change prevention rules and review comment taxonomy ([REV-01 to REV-07](v0/shared/code-review.md), design decision 8).

@@ -5,6 +5,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 ## Unreleased
 
 - Roadmap: a monitoring and observability chapter, with alert channels including messenger bots for outage alerts.
+- Background jobs: JOB-09 keeps job run statistics in a rolling database table when `backend.jobs.statistics` is `database`; settings `backend.jobs.statistics` (`logs` or `database`) and `backend.jobs.statisticsRetentionDays` (default 30).
 
 ## 0.15.0 — 2026-12-10
 
