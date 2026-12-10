@@ -1,6 +1,6 @@
 # Prototype
 
-Knowledge task: test an idea with throwaway code.
+Knowledge task: test an idea with throwaway code. For prototypes of user interfaces, see [UI and UX prototyping](../frontend/ui-prototyping.md).
 
 - **Typical request:** "Check whether the payment provider's SDK supports partial refunds."
 - **Read:** [WORK-05](README.md#work-05--knowledge-tasks-change-nothing-and-show-their-evidence), [WORK-06](README.md#work-06--time-box-open-ended-work), [GEN-08](../shared/working-principles.md#gen-08--protect-secrets-and-sensitive-data).

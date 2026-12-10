@@ -87,6 +87,29 @@
           "description": "Structural style of the frontend.",
           "enum": ["single-app", "micro-frontends"],
           "default": "single-app"
+        },
+        "prototyping": {
+          "description": "How user interface prototypes are made and where they are kept (UX-02).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "tool": {
+              "description": "html: static HTML and CSS in the repository. Others: an external design tool, with a link and exported screens committed.",
+              "enum": ["html", "figma", "penpot", "excalidraw", "quant-ux"],
+              "default": "html"
+            },
+            "location": {
+              "description": "Repository that holds HTML prototypes and the records of external prototypes. Matters only when the repositories are separate.",
+              "enum": ["frontend-repository", "documentation-repository"],
+              "default": "frontend-repository"
+            },
+            "path": {
+              "description": "Folder for prototypes inside the chosen repository.",
+              "type": "string",
+              "minLength": 1,
+              "default": "prototypes"
+            }
+          }
         }
       }
     },

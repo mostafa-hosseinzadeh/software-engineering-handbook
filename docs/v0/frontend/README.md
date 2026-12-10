@@ -1,6 +1,10 @@
 # Frontend
 
-**Status: planned.** This part will hold rules that apply only to frontend code, independent of any framework:
+| Page | Rules | Covers |
+| --- | --- | --- |
+| [UI and UX prototyping](ui-prototyping.md) | UX-01 to UX-04 | When and how to prototype, prototyping tools and where prototypes live, keeping prototypes out of production, validating with users |
+
+**Status: in progress.** This part will also hold rules that apply only to frontend code, independent of any framework:
 
 - structure and components, state and data fetching, forms and validation;
 - consuming APIs: timeouts, retries with idempotency keys ([REL-01](../shared/retries-and-idempotency.md#rel-01--correlate-attempts-to-one-logical-operation)), error display;

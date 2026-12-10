@@ -27,7 +27,8 @@ This handbook writes those rules down so that they are:
 | [Change workflow](v0/shared/change-workflow.md) | What to do before editing, commit hygiene, the handoff and a review checklist. |
 | [Kinds of work](v0/work/README.md) | Greenfield versus brownfield projects, and a one-page card per task type: features, bug fixes, hotfixes, refactoring, maintenance, modernization, code comprehension, business documentation, research, evaluation, analysis, design and planning, prototypes. |
 | [Testing](v0/testing/README.md) | Test sizes and shapes, deterministic tests, never weakening tests, regression and characterization tests, flaky tests, coverage, and backend, frontend and database testing. |
-| Frontend and architecture | [Planned](ROADMAP.md): framework-independent frontend rules, and architecture styles from monolith to microservices with event-driven, CQRS and event sourcing patterns. |
+| [Frontend](v0/frontend/README.md) | UI and UX prototyping: when to prototype, at which fidelity, with which tool (HTML in the repository by default, or Figma, Penpot, Excalidraw or Quant-UX), and validating with users. |
+| Frontend rules and architecture | [Planned](ROADMAP.md): framework-independent frontend rules, and architecture styles from monolith to microservices with event-driven, CQRS and event sourcing patterns. |
 
 ## Adopt it in a project
 

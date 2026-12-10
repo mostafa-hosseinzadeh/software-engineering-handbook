@@ -24,6 +24,9 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | Architecture part (planned) |
 | `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | Architecture part (planned) |
 | `frontend.style` | `single-app`, `micro-frontends` | `single-app` | Frontend part (planned) |
+| `frontend.prototyping.tool` | `html`, `figma`, `penpot`, `excalidraw`, `quant-ux` | `html` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
+| `frontend.prototyping.location` | `frontend-repository`, `documentation-repository` | `frontend-repository` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
+| `frontend.prototyping.path` | Folder in that repository | `prototypes` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
 | `stackNotes` | List of stack note names, such as `dotnet` | `[]` | [Stack notes](stacks/README.md) |
 | `testing.shape.backend` | `pyramid`, `trophy` | `pyramid` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
 | `testing.shape.frontend` | `pyramid`, `trophy` | `trophy` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
@@ -71,6 +74,18 @@ These settings only decide **what to read**. `project.parts` limits reading to t
 | Cost | Can miss integration problems if medium tests are too few | Slower suites; needs disposable dependencies or good network fakes |
 
 Both shapes keep large tests few and run static checks always.
+
+### Prototyping tool
+
+| Tool | License and cost | Fidelity | Good for | Watch out for |
+| --- | --- | --- | --- | --- |
+| `html` (default) | Free; no tool needed | Low to high | Reviewing prototypes as diffs, agents writing and reading them, using the product's real styles | Needs someone comfortable with HTML and CSS; tempting to ship as production code (UX-03) |
+| `figma` | Proprietary; free plan with limits, paid plans for teams | Low to high | Teams already using it; large plugin and component ecosystem | Files live outside the repository and depend on an account and plan |
+| `penpot` | Open source (MPL 2.0); free, self-hostable or hosted | Low to high | A Figma-like workflow without lock-in; design tokens; files kept on your own servers | Smaller plugin ecosystem; self-hosting means running and updating it |
+| `excalidraw` | Open source (MIT); free | Low | Quick wireframes and flows; files can be committed | Not suited to high-fidelity screens |
+| `quant-ux` | Open source (GPL 3.0); free, self-hostable | Low to high | Clickable prototypes with built-in usability testing and analytics | Small community |
+
+For HTML prototypes, `location` decides the repository: the frontend repository keeps prototypes next to the code and styles they reuse; the documentation repository keeps them next to the requirements they illustrate. The two are the same when one repository holds everything.
 
 ### Allowed HTTP methods
 

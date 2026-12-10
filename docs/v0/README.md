@@ -44,7 +44,7 @@ Each rule has a stable ID (for example `API-03`) that can be cited in plans, rev
 | Part | Chapters |
 | --- | --- |
 | Backend | [API design](backend/api-design.md), [Data and persistence](backend/data-and-persistence.md), [Integrations and payments](backend/integrations-and-payments.md) |
-| [Frontend](frontend/README.md) | Planned |
+| [Frontend](frontend/README.md) | [UI and UX prototyping](frontend/ui-prototyping.md); the rest is planned |
 | [Architecture](architecture/README.md) | Planned; sections are selected by `architecture.style` and `architecture.patterns` |
 | [Testing](testing/README.md) | [Strategy and core rules](testing/core.md), [backend](testing/backend.md), [frontend](testing/frontend.md), [databases](testing/database.md) — read the backend and frontend pages for the listed parts |
 

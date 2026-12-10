@@ -60,6 +60,14 @@ External sources consulted while designing and extending this handbook. They inf
 - **web.dev: Core Web Vitals thresholds** — <https://web.dev/articles/defining-core-web-vitals-thresholds>. Measurable performance targets (LCP, INP, CLS at the 75th percentile).
 - **OWASP Application Security Verification Standard (ASVS)** — <https://owasp.org/www-project-application-security-verification-standard/>. Security requirements to map the planned security chapter onto.
 
+## UI and UX prototyping
+
+- **Penpot** — <https://penpot.app/>. Open-source (MPL 2.0), self-hostable design and prototyping tool, with design tokens and an MCP server for AI agents.
+- **Excalidraw** — <https://github.com/excalidraw/excalidraw>. Open-source (MIT) whiteboard for low-fidelity wireframes.
+- **Quant-UX** — <https://github.com/KlausSchaefers/quant-ux>. Open-source (GPL 3.0) prototyping with usability testing and analytics.
+- **Figma** — <https://www.figma.com/>. Proprietary design and prototyping tool with a free plan.
+- **Open-source Figma alternatives (LogRocket)** — <https://blog.logrocket.com/ux-design/open-source-figma-alternatives/>. Survey used to choose the open-source options.
+
 ## Documentation
 
 - **Diátaxis** — <https://diataxis.fr/>. Separating tutorials, how-to guides, reference and explanation; used to separate short rules (reference) from their rationale (explanation).

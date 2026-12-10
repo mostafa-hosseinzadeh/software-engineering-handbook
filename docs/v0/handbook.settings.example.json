@@ -15,7 +15,12 @@
     "patterns": []
   },
   "frontend": {
-    "style": "single-app"
+    "style": "single-app",
+    "prototyping": {
+      "tool": "html",
+      "location": "frontend-repository",
+      "path": "prototypes"
+    }
   },
   "stackNotes": [],
   "testing": {
