@@ -4,9 +4,10 @@ One handbook for everyone who changes software — engineers, reviewers and AI a
 
 ## Versions
 
-| Version | Status |
-| --- | --- |
-| [0.2.0](v0.2.0/README.md) | Current |
-| [0.1.0](v0.1.0/README.md) | Previous |
+The site keeps one folder per major version. Each folder always contains the latest release of that major version.
 
-See the [changelog](CHANGELOG.md) for what changed between versions.
+| Major version | Latest release | Status |
+| --- | --- | --- |
+| [0.x](v0/README.md) | 0.2.0 | Current |
+
+See the [changelog](CHANGELOG.md) for release notes.

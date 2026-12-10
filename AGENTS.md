@@ -1,11 +1,13 @@
 # Instructions for agents working in this repository
 
-This repository is a handbook, not an application. Agents and humans follow the same guidance: read [`docs/v0.2.0/README.md`](docs/v0.2.0/README.md); there are no agent-only rules.
+This repository is a handbook, not an application. Agents and humans follow the same guidance: read [`docs/v0/README.md`](docs/v0/README.md); there are no agent-only rules.
 
 When editing the handbook:
 
-- Change only the version folder you were asked to change; never rewrite a released version silently. Record changes in `docs/CHANGELOG.md`.
-- Keep rule IDs stable and links relative.
-- When a rule gains or changes a setting, update `settings.md`, the example JSON and the JSON schema of that version together.
+- Keep one folder per major version (`docs/v0/` for 0.x). Edit the current major version's folder in place; do not create folders for minor or patch releases. Create `docs/v1/` only when the maintainer releases 1.0.0, and then leave `docs/v0/` unchanged.
+- Record every change under **Unreleased** in `docs/CHANGELOG.md`.
+- Before releasing, ask the maintainer which part of the version number changes (major, minor or patch). Do not choose it yourself. Then move the Unreleased entries under the new version and update the version shown in the version README, `docs/index.md`, the root `README.md` and the settings example.
+- Keep rule IDs stable within a major version and links relative.
+- When a rule gains or changes a setting, update `settings.md`, the example JSON and the JSON schema together.
 - Keep content generic: no organization-specific names, systems, paths or private information.
 - Commit in small, meaningful steps; run `git diff --check` and `git diff --cached --check` before each commit.

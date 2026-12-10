@@ -4,20 +4,20 @@ A single set of software engineering guidelines for **humans and AI agents alike
 
 ## Read the handbook
 
-- Current version: [`docs/v0.2.0/`](docs/v0.2.0/README.md)
+- Current version: 0.2.0, in [`docs/v0/`](docs/v0/README.md)
 - All versions: [`docs/index.md`](docs/index.md)
-- Changes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md)
+- Release notes: [`docs/CHANGELOG.md`](docs/CHANGELOG.md)
 
-Handbook versions live side by side under `docs/vX.Y.Z/`, so a project can pin the version it follows and upgrade deliberately.
+The site keeps one folder per major version (`docs/v0/` for 0.x, `docs/v1/` once 1.0.0 is released), each holding the latest release of that major version. Older major versions stay available, so a project can upgrade deliberately.
 
 ## Using it in a project
 
-1. Copy [`handbook.settings.example.json`](docs/v0.2.0/handbook.settings.example.json) to `handbook.settings.json` in the root of your project and adjust the tradeoffs (URL style and length, allowed HTTP methods, documentation location and languages, code comments). See [Project settings](docs/v0.2.0/settings.md) for every option.
+1. Copy [`handbook.settings.example.json`](docs/v0/handbook.settings.example.json) to `handbook.settings.json` in the root of your project and adjust the tradeoffs (URL style and length, allowed HTTP methods, documentation location and languages, code comments). See [Project settings](docs/v0/settings.md) for every option.
 2. Point both your contributors and your agents at the same version, for example in the project's `CONTRIBUTING.md` and `AGENTS.md`:
 
 ```text
-Follow the Software Engineering Handbook v0.2.0 with the settings in handbook.settings.json:
-https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0.2.0/
+Follow the Software Engineering Handbook 0.x with the settings in handbook.settings.json:
+https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/
 ```
 
 ## GitHub Pages

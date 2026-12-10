@@ -63,7 +63,7 @@ A project with long REST-style URLs, full verb set, Persian primary documentatio
 
 ```json
 {
-  "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0.2.0/handbook.settings.schema.json",
+  "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/handbook.settings.schema.json",
   "handbookVersion": "0.2.0",
   "api": {
     "urlStyle": "long",
