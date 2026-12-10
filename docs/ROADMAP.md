@@ -173,6 +173,15 @@ How far an agent may go, and how loudly it should disagree, are project decision
 - **Collaboration.** The handbook does not prescribe a number of agents or name tool-specific skills: those change with every tool and model release, and several agents cost several times the tokens of one, while most coding work is hard to split without conflicts. It defines **roles** and **topologies** instead. Roles (implementer, reviewer, tester, researcher, documenter) are tied to the task cards and state what each role may change. Topologies are `single` (default), `author-reviewer` (a second agent with a fresh context reviews the change; cheap and effective) and `lead-workers` (a lead splits independent subtasks with non-overlapping files, for research or multi-repository work). Agents hand work to each other through the same artifacts people use: requirement, plan, change, review notes.
 - **Human interaction.** Checkpoints say where an agent stops for a person (by default: unclear requirements, the plan of a large task, and before merge). Between checkpoints, an agent asks only when the answer changes the outcome; otherwise it makes a reasonable assumption and states it. Every handoff ends with the same report: what was done, how it was verified, what was not done, risks, and decisions needed. People stay accountable for what is merged.
 
+### 19. User documentation is part of the product
+
+Project documentation ([DOC](v0/shared/documentation.md)) is written for the people who build and run the system. **User documentation** (help pages, guides, release notes for users, frequently asked questions) is written for the people who use it, and changes whenever user-visible behavior changes. A developer can therefore tell an agent "update the user documentation" and the settings say exactly what that means:
+
+- **Format:** Markdown (default), AsciiDoc or HTML files; PDF documents; or rows in database tables for help that the application shows and administrators may edit. Text formats are the source of truth wherever possible; PDF and HTML are generated from them instead of edited by hand, so changes can be reviewed as diffs.
+- **Location:** kept in the backend repository by default, next to the behavior they describe, so code and user documentation change in the same commit. Database-held documentation is versioned there too, as seed or migration data ([database change management](#m6--shared-engineering-foundations)).
+- **Serving:** optionally served by the application itself (a help endpoint or in-app help pages), when the developer selects it; otherwise published separately.
+- **Languages:** the same languages as `documentation.languages` unless the project sets its own.
+
 ## Milestones
 
 ### M1 — Structure and format (done)
@@ -249,6 +258,15 @@ How far an agent may go, and how loudly it should disagree, are project decision
   - observability: hit rate, latency, size and evictions, with alerts on sudden changes;
   - testing with the cache on and off, and tests for invalidation and expiry.
   - Possible setting: `backend.caching.shared` (the shared cache product category, if any).
+- [ ] Logging chapter in the backend part (`backend/logging.md`, rule prefix `LOG`):
+  - structured logs (key-value fields, not formatted sentences), consistent field names, levels with agreed meanings, and a correlation ID on every entry;
+  - what to log: requests at boundaries, decisions and state changes that matter to operators, and each error once, where it is handled; what never to log: secrets, tokens, full card numbers, and personal data beyond what the privacy requirements allow;
+  - sinks and their trade-offs: the console or standard output (for containers and platforms that collect it), **files** (rotation by size and time, retention, file permissions, disk-full behavior), **database tables** (a separate connection and table outside business transactions, size limits and cleanup, indexes for the queries operators run, never the only sink for errors), syslog or the system journal, and central platforms: OpenTelemetry collectors, Elasticsearch or OpenSearch, Grafana Loki, Seq, Splunk, Datadog and the cloud providers' log services;
+  - writing asynchronously with bounded buffers, so a slow or failing sink never blocks or breaks a request, and a fallback sink for the logger's own failures;
+  - retention and deletion per environment and per legal need, sampling for high-volume debug logs, and keeping audit logs (who did what) separate from diagnostic logs;
+  - configuring levels and sinks per environment without code changes;
+  - testing that important events are logged and that sensitive fields are masked.
+  - Possible setting: `backend.logging.sinks` (list of `console`, `file`, `database`, `syslog`, `opentelemetry`, `elasticsearch`, `loki`, `seq`, `splunk`, `datadog`, `cloud`).
 - [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
 - [ ] Optional default error format based on RFC 9457 for projects without an established contract.
 - [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).
@@ -269,7 +287,9 @@ How far an agent may go, and how loudly it should disagree, are project decision
 - [ ] Operations: observability (structured logs, correlation IDs, metrics, traces), service level objectives and alerting, on-call, runbooks, capacity and cost.
 - [ ] Incident management: severity levels, roles, communication, blameless post-incident reviews with tracked follow-up actions.
 - [ ] Evolution and retirement: technical debt register and paydown, dependency hygiene, deprecation and sunset of APIs and features, data retention and deletion, decommissioning a system.
-- [ ] Task cards for release, incident response and post-incident review.
+- [ ] User documentation chapter (design decision 19): what user documentation covers, writing for users rather than developers, screenshots and examples kept current, updating it in the same change as user-visible behavior, release notes for users, and generating PDF or HTML from text sources.
+- [ ] User documentation settings: `userDocumentation.formats` (`markdown`, `asciidoc`, `html`, `pdf`, `database`), `userDocumentation.repository` (`backend` default, `frontend`, `documentation`), `userDocumentation.path` (default `user-docs`), `userDocumentation.serveInApp` (default `false`) and `userDocumentation.languages`.
+- [ ] Task cards for release, incident response, post-incident review and user documentation updates.
 
 ### M9 — Agent efficiency and adoption kit
 

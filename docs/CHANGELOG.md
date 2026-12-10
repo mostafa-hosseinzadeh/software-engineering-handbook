@@ -4,7 +4,8 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Roadmap: user documentation as part of the product, with planned settings for format (Markdown, AsciiDoc, HTML, PDF or database tables), repository (backend by default), path, serving in the application and languages (decision 19).
+- Roadmap: a logging chapter in the backend plan, covering file, database, console, syslog and central log platform sinks.
 
 ## 0.8.0 — 2026-12-10
 
