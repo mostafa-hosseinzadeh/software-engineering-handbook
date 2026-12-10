@@ -120,7 +120,7 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 
 | Stage | What the handbook covers | Where | Status |
 | --- | --- | --- | --- |
-| Discovery and requirements | Elicitation, analysis, specification, validation and change control; acceptance criteria; non-functional requirements; traceability | `lifecycle/` | Planned first (M3, decision 15) |
+| Discovery and requirements | Elicitation, analysis, specification, validation and change control; acceptance criteria; non-functional requirements; traceability | [`lifecycle/`](v0/lifecycle/requirements.md) | Done (M3) |
 | Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Partly done |
 | Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | `architecture/`, `lifecycle/` | Planned (M4, M7) |
 | UI and UX design | Prototyping at the right fidelity, prototyping tools and where prototypes live, validating with users | [`frontend/`](v0/frontend/ui-prototyping.md) | Done (UX-01 to UX-04); design systems planned (M5) |
@@ -195,15 +195,15 @@ How far an agent may go, and how loudly it should disagree, are project decision
 - [x] Backend specifics: domain logic, integration with real dependencies, contracts, API behavior, migrations, asynchronous processing.
 - [x] Frontend specifics: user-facing component tests, network fakes and UI states, accessibility, end-to-end journeys, visual regression, localization and right-to-left layouts.
 
-### M3 — Requirements engineering
+### M3 — Requirements engineering (done)
 
-- [ ] Add a requirements chapter to the `lifecycle/` part covering elicitation, analysis, specification, validation and change control (design decision 15).
-- [ ] Requirement template: ID, problem and stakeholders, goal, functional requirements with IDs, acceptance criteria as testable examples, non-functional requirements, constraints, assumptions, out of scope, open questions, status and revision history.
-- [ ] Rules for requirement quality (clear, atomic, testable, consistent, feasible, traceable) and a review checklist for them.
-- [ ] Storage and naming: one file per requirement in the documentation repository, with stable IDs, and how requirements are referenced from plans, commits, tests and release notes.
-- [ ] Proportionate requirements per task type: add a "requirement" line to every task card, and a requirements-writing task card.
-- [ ] Non-functional requirements catalog: performance, security, privacy, accessibility, availability, observability, with how each is measured.
-- [ ] Settings for the requirements folder and ID format, if projects need to vary them.
+- [x] A `lifecycle/` part with a requirements chapter covering elicitation, analysis, specification, validation and change control (REQ-01 to REQ-09, design decision 15).
+- [x] Requirement template: ID, status, owner, problem, goal, functional requirements, acceptance criteria as examples, non-functional requirements, constraints, assumptions, out of scope, open questions, revision history.
+- [x] Requirement quality rules and a review checklist.
+- [x] Storage and naming: one file per requirement in the documentation repository, IDs such as `R-0042`, and item IDs such as `R-0042.AC-3` cited from plans, commits, tests and release notes.
+- [x] Proportionate requirements: a "requirement" line on every task card, and a requirements-writing card.
+- [x] Non-functional requirements catalog with example targets and how each is checked.
+- [x] Settings `requirements.path` and `requirements.idPrefix`.
 
 ### M4 — Architecture styles
 

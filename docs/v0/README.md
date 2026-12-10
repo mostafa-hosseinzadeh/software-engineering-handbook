@@ -46,6 +46,7 @@ Each rule has a stable ID (for example `API-03`) that can be cited in plans, rev
 | Backend | [API design](backend/api-design.md), [Data and persistence](backend/data-and-persistence.md), [Integrations and payments](backend/integrations-and-payments.md) |
 | [Frontend](frontend/README.md) | [UI and UX prototyping](frontend/ui-prototyping.md); the rest is planned |
 | [Architecture](architecture/README.md) | Planned; sections are selected by `architecture.style` and `architecture.patterns` |
+| [Lifecycle](lifecycle/README.md) | [Requirements engineering](lifecycle/requirements.md), [non-functional requirements catalog](lifecycle/non-functional-requirements.md), [requirement template](lifecycle/templates/requirement.md); other stages are planned — applies to every project |
 | [Testing](testing/README.md) | [Strategy and core rules](testing/core.md), [backend](testing/backend.md), [frontend](testing/frontend.md), [databases](testing/database.md) — read the backend and frontend pages for the listed parts |
 
 **Supporting pages:** [Kinds of work](work/README.md), [Project settings](settings.md), [Stack notes](stacks/README.md), [References](references.md), [Roadmap](../ROADMAP.md).
