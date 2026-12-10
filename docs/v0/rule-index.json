@@ -3489,6 +3489,127 @@
       "selectedBy": ""
     },
     {
+      "id": "AGT-01",
+      "title": "Raise concerns before implementing, in one short block",
+      "part": "agents",
+      "page": "agents/challenge-and-autonomy.md",
+      "anchor": "agt-01--raise-concerns-before-implementing-in-one-short-block",
+      "appliesWhen": "an agent sees a problem with the request or a clearly better way to meet it",
+      "enforcement": "review",
+      "check": "the concern was raised before the change, in the concern block format, both in the conversation and in the pull request description.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-02",
+      "title": "Raise the concerns the project asks for, and always the critical ones",
+      "part": "agents",
+      "page": "agents/challenge-and-autonomy.md",
+      "anchor": "agt-02--raise-the-concerns-the-project-asks-for-and-always-the-critical-ones",
+      "appliesWhen": "deciding whether a concern is worth raising",
+      "enforcement": "review",
+      "check": "concerns match `agents.challenge`; critical concerns were raised whatever the setting.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-03",
+      "title": "Follow the decision and do not raise it again",
+      "part": "agents",
+      "page": "agents/challenge-and-autonomy.md",
+      "anchor": "agt-03--follow-the-decision-and-do-not-raise-it-again",
+      "appliesWhen": "a person has decided on a raised concern",
+      "enforcement": "review",
+      "check": "the change follows the decision; significant decisions are recorded; the same point is not raised again.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-04",
+      "title": "Act only within the configured autonomy",
+      "part": "agents",
+      "page": "agents/challenge-and-autonomy.md",
+      "anchor": "agt-04--act-only-within-the-configured-autonomy",
+      "appliesWhen": "an agent is about to take an action",
+      "enforcement": "tool + review",
+      "check": "every action the agent took is allowed by `agents.autonomy`; actions in `agents.approvalRequiredFor` were approved first.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-05",
+      "title": "Enforce autonomy with permissions, branch protection and gates",
+      "part": "agents",
+      "page": "agents/challenge-and-autonomy.md",
+      "anchor": "agt-05--enforce-autonomy-with-permissions-branch-protection-and-gates",
+      "appliesWhen": "setting up agents for a repository",
+      "enforcement": "tool",
+      "check": "the agent tool's permissions, the repository's branch protection and the pipeline match the `agents` settings.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-06",
+      "title": "Give each agent one role with a defined scope",
+      "part": "agents",
+      "page": "agents/collaboration.md",
+      "anchor": "agt-06--give-each-agent-one-role-with-a-defined-scope",
+      "appliesWhen": "assigning work to an agent",
+      "enforcement": "review",
+      "check": "each agent has one role; its changes stay within what the role and the task card allow.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-07",
+      "title": "Choose the simplest topology that pays off",
+      "part": "agents",
+      "page": "agents/collaboration.md",
+      "anchor": "agt-07--choose-the-simplest-topology-that-pays-off",
+      "appliesWhen": "deciding how many agents work on a task",
+      "enforcement": "review",
+      "check": "the topology matches `agents.topology`; parallel agents never exceed `agents.maxParallel` and never edit the same files.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-08",
+      "title": "Hand work over through the same artifacts people use",
+      "part": "agents",
+      "page": "agents/collaboration.md",
+      "anchor": "agt-08--hand-work-over-through-the-same-artifacts-people-use",
+      "appliesWhen": "work passes between agents, or between an agent and a person",
+      "enforcement": "review",
+      "check": "every handoff is a requirement, plan, change, review notes or report that someone without the conversation can act on.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-09",
+      "title": "Stop at the configured checkpoints",
+      "part": "agents",
+      "page": "agents/collaboration.md",
+      "anchor": "agt-09--stop-at-the-configured-checkpoints",
+      "appliesWhen": "an agent reaches a checkpoint in `agents.checkpoints`",
+      "enforcement": "review",
+      "check": "the agent stopped and got a person's answer at every configured checkpoint.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-10",
+      "title": "Between checkpoints, ask only when the answer changes the outcome",
+      "part": "agents",
+      "page": "agents/collaboration.md",
+      "anchor": "agt-10--between-checkpoints-ask-only-when-the-answer-changes-the-outcome",
+      "appliesWhen": "an agent is unsure about something between checkpoints",
+      "enforcement": "review",
+      "check": "questions asked were ones whose answer changes the result; assumptions made instead are stated in the handoff.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-11",
+      "title": "End every task with the standard handoff report",
+      "part": "agents",
+      "page": "agents/collaboration.md",
+      "anchor": "agt-11--end-every-task-with-the-standard-handoff-report",
+      "appliesWhen": "an agent finishes or pauses a task",
+      "enforcement": "review",
+      "check": "the report has all five parts and matches what was actually done.",
+      "selectedBy": ""
+    },
+    {
       "id": "GATE-01",
       "title": "Enforce must-hold rules with tools, not instructions",
       "part": "adoption",

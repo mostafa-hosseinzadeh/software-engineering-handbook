@@ -402,6 +402,20 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 - [INC-05](operations/incident-management.md#inc-05--review-every-serious-incident-without-blame) Review every serious incident without blame
 - [INC-06](operations/incident-management.md#inc-06--track-follow-up-actions-to-completion) Track follow-up actions to completion
 
+### Working with agents
+
+- [AGT-01](agents/challenge-and-autonomy.md#agt-01--raise-concerns-before-implementing-in-one-short-block) Raise concerns before implementing, in one short block
+- [AGT-02](agents/challenge-and-autonomy.md#agt-02--raise-the-concerns-the-project-asks-for-and-always-the-critical-ones) Raise the concerns the project asks for, and always the critical ones
+- [AGT-03](agents/challenge-and-autonomy.md#agt-03--follow-the-decision-and-do-not-raise-it-again) Follow the decision and do not raise it again
+- [AGT-04](agents/challenge-and-autonomy.md#agt-04--act-only-within-the-configured-autonomy) Act only within the configured autonomy
+- [AGT-05](agents/challenge-and-autonomy.md#agt-05--enforce-autonomy-with-permissions-branch-protection-and-gates) Enforce autonomy with permissions, branch protection and gates
+- [AGT-06](agents/collaboration.md#agt-06--give-each-agent-one-role-with-a-defined-scope) Give each agent one role with a defined scope
+- [AGT-07](agents/collaboration.md#agt-07--choose-the-simplest-topology-that-pays-off) Choose the simplest topology that pays off
+- [AGT-08](agents/collaboration.md#agt-08--hand-work-over-through-the-same-artifacts-people-use) Hand work over through the same artifacts people use
+- [AGT-09](agents/collaboration.md#agt-09--stop-at-the-configured-checkpoints) Stop at the configured checkpoints
+- [AGT-10](agents/collaboration.md#agt-10--between-checkpoints-ask-only-when-the-answer-changes-the-outcome) Between checkpoints, ask only when the answer changes the outcome
+- [AGT-11](agents/collaboration.md#agt-11--end-every-task-with-the-standard-handoff-report) End every task with the standard handoff report
+
 ### Adoption
 
 - [GATE-01](adoption/automated-gates.md#gate-01--enforce-must-hold-rules-with-tools-not-instructions) Enforce must-hold rules with tools, not instructions
@@ -426,6 +440,12 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 | `planning.estimationUnit` | `t-shirt` |
 | `workflow.planRequired` | `large-tasks` |
 | `workflow.planLocation` | `pull-request` |
+| `agents.challenge` | `significant` |
+| `agents.autonomy` | `implement` |
+| `agents.approvalRequiredFor` | `["new-dependency", "schema-change", "public-api-change", "security-sensitive", "scope-change"]` |
+| `agents.topology` | `single` |
+| `agents.maxParallel` | `3` |
+| `agents.checkpoints` | `["unclear-requirement", "plan", "before-merge"]` |
 | `delivery.<part>.branching.strategy` | `trunk-based` |
 | `delivery.<part>.branching.namePattern` | `<type>/<requirement>-<short-title>` |
 | `delivery.<part>.branching.mergeMethod` | `squash` |

@@ -21,6 +21,14 @@
     "planRequired": "large-tasks",
     "planLocation": "pull-request"
   },
+  "agents": {
+    "challenge": "significant",
+    "autonomy": "deliver",
+    "approvalRequiredFor": ["new-dependency", "schema-change", "public-api-change", "security-sensitive", "scope-change"],
+    "topology": "author-reviewer",
+    "maxParallel": 3,
+    "checkpoints": ["unclear-requirement", "plan", "before-merge"]
+  },
   "delivery": {
     "backend": {
       "branching": {

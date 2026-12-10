@@ -29,6 +29,7 @@ PART_ORDER = [
     ("testing", "Testing"),
     ("delivery", "Delivery"),
     ("operations", "Operations"),
+    ("agents", "Working with agents"),
     ("adoption", "Adoption"),
 ]
 

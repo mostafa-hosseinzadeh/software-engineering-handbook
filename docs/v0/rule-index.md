@@ -497,6 +497,25 @@ Every rule in version 0.21.0, one line each: its ID, what it says, and when it a
 - [INC-05](operations/incident-management.md#inc-05--review-every-serious-incident-without-blame) Review every serious incident without blame. *When:* a SEV1 or SEV2 incident is resolved, or a smaller one could have been worse
 - [INC-06](operations/incident-management.md#inc-06--track-follow-up-actions-to-completion) Track follow-up actions to completion. *When:* a post-incident review produces actions
 
+## Working with agents
+
+### [Challenge and autonomy](agents/challenge-and-autonomy.md)
+
+- [AGT-01](agents/challenge-and-autonomy.md#agt-01--raise-concerns-before-implementing-in-one-short-block) Raise concerns before implementing, in one short block. *When:* an agent sees a problem with the request or a clearly better way to meet it
+- [AGT-02](agents/challenge-and-autonomy.md#agt-02--raise-the-concerns-the-project-asks-for-and-always-the-critical-ones) Raise the concerns the project asks for, and always the critical ones. *When:* deciding whether a concern is worth raising
+- [AGT-03](agents/challenge-and-autonomy.md#agt-03--follow-the-decision-and-do-not-raise-it-again) Follow the decision and do not raise it again. *When:* a person has decided on a raised concern
+- [AGT-04](agents/challenge-and-autonomy.md#agt-04--act-only-within-the-configured-autonomy) Act only within the configured autonomy. *When:* an agent is about to take an action
+- [AGT-05](agents/challenge-and-autonomy.md#agt-05--enforce-autonomy-with-permissions-branch-protection-and-gates) Enforce autonomy with permissions, branch protection and gates. *When:* setting up agents for a repository
+
+### [Collaboration and human interaction](agents/collaboration.md)
+
+- [AGT-06](agents/collaboration.md#agt-06--give-each-agent-one-role-with-a-defined-scope) Give each agent one role with a defined scope. *When:* assigning work to an agent
+- [AGT-07](agents/collaboration.md#agt-07--choose-the-simplest-topology-that-pays-off) Choose the simplest topology that pays off. *When:* deciding how many agents work on a task
+- [AGT-08](agents/collaboration.md#agt-08--hand-work-over-through-the-same-artifacts-people-use) Hand work over through the same artifacts people use. *When:* work passes between agents, or between an agent and a person
+- [AGT-09](agents/collaboration.md#agt-09--stop-at-the-configured-checkpoints) Stop at the configured checkpoints. *When:* an agent reaches a checkpoint in `agents.checkpoints`
+- [AGT-10](agents/collaboration.md#agt-10--between-checkpoints-ask-only-when-the-answer-changes-the-outcome) Between checkpoints, ask only when the answer changes the outcome. *When:* an agent is unsure about something between checkpoints
+- [AGT-11](agents/collaboration.md#agt-11--end-every-task-with-the-standard-handoff-report) End every task with the standard handoff report. *When:* an agent finishes or pauses a task
+
 ## Adoption
 
 ### [Automated gates](adoption/automated-gates.md)

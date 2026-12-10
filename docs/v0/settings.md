@@ -27,6 +27,12 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `planning.estimationUnit` | `t-shirt`, `story-points`, `ideal-days`, `none` | `t-shirt` | [PLAN-02](lifecycle/planning-and-estimation.md#plan-02--estimate-with-ranges-in-the-projects-unit) |
 | `workflow.planRequired` | `large-tasks`, `all-changes`, `on-request` | `large-tasks` | [FLOW-04](shared/change-workflow.md#flow-04--move-from-requirement-to-plan-to-change-to-review) |
 | `workflow.planLocation` | `pull-request`, `documentation-repository` | `pull-request` | [FLOW-04](shared/change-workflow.md#flow-04--move-from-requirement-to-plan-to-change-to-review) |
+| `agents.challenge` | `blocking-only`, `significant`, `all` | `significant` | [AGT-02](agents/challenge-and-autonomy.md#agt-02--raise-the-concerns-the-project-asks-for-and-always-the-critical-ones) |
+| `agents.autonomy` | `advise`, `implement`, `deliver` | `implement` | [AGT-04](agents/challenge-and-autonomy.md#agt-04--act-only-within-the-configured-autonomy) |
+| `agents.approvalRequiredFor` | List of `new-dependency`, `schema-change`, `public-api-change`, `security-sensitive`, `file-deletion`, `external-calls`, `configuration-change`, `scope-change` | `["new-dependency", "schema-change", "public-api-change", "security-sensitive", "scope-change"]` | [AGT-04](agents/challenge-and-autonomy.md#agt-04--act-only-within-the-configured-autonomy) |
+| `agents.topology` | `single`, `author-reviewer`, `lead-workers` | `single` | [AGT-07](agents/collaboration.md#agt-07--choose-the-simplest-topology-that-pays-off) |
+| `agents.maxParallel` | Integer, 1 or more | `3` | [AGT-07](agents/collaboration.md#agt-07--choose-the-simplest-topology-that-pays-off) |
+| `agents.checkpoints` | List of `unclear-requirement`, `plan`, `before-commit`, `before-pull-request`, `before-merge` | `["unclear-requirement", "plan", "before-merge"]` | [AGT-09](agents/collaboration.md#agt-09--stop-at-the-configured-checkpoints) |
 | `delivery.<part>.branching.strategy` | `trunk-based`, `github-flow`, `gitflow`, `release-branches` | `trunk-based` | [BR](delivery/branching.md) |
 | `delivery.<part>.branching.namePattern` | Pattern with `<type>`, `<requirement>`, `<short-title>` | `<type>/<requirement>-<short-title>` | [BR](delivery/branching.md) |
 | `delivery.<part>.branching.mergeMethod` | `squash`, `rebase`, `merge` | `squash` | [BR](delivery/branching.md) |
@@ -148,6 +154,10 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 ### Workflow
 
 `workflow.planRequired` sets how much planning happens before code. `large-tasks` keeps small fixes lightweight while large changes get a reviewed plan; `all-changes` suits teams where agents do most of the work and every change should be reviewed as a plan first; `on-request` leaves it to the person assigning the task. `workflow.planLocation` keeps plans in the pull request description, where they are reviewed with the code, or as files in the documentation repository, where they outlive the pull request and can be resumed by anyone.
+
+### Agents
+
+`agents.challenge` sets how much agents push back: `blocking-only` for teams that want agents to do what they are told, `significant` (default) for most teams, `all` for exploratory work where every idea is welcome. Correctness, security, data, privacy and legal concerns are raised at every level. `agents.autonomy` and `agents.approvalRequiredFor` set how far agents go alone: start with `implement` and the default approval list, and move to `deliver` once agents' pull requests are routinely good; keep the limits enforced by the agent tool's permissions and branch protection ([AGT-05](agents/challenge-and-autonomy.md#agt-05--enforce-autonomy-with-permissions-branch-protection-and-gates)). `agents.topology` adds a second agent as reviewer (`author-reviewer`) or a lead with workers (`lead-workers`, at most `maxParallel` at once). `agents.checkpoints` adds stops for a person; adding `before-commit` or `before-pull-request` suits teams new to agents.
 
 ### Delivery
 

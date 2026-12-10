@@ -106,6 +106,52 @@
         }
       }
     },
+    "agents": {
+      "description": "How agents challenge, act and collaborate (AGT rules).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "challenge": {
+          "description": "Which concerns agents raise before implementing (AGT-02). Critical concerns are always raised.",
+          "enum": ["blocking-only", "significant", "all"],
+          "default": "significant"
+        },
+        "autonomy": {
+          "description": "What agents may do without asking (AGT-04). Merge, deploy and production stay with people.",
+          "enum": ["advise", "implement", "deliver"],
+          "default": "implement"
+        },
+        "approvalRequiredFor": {
+          "description": "Changes that need a person's approval first, at any autonomy level (AGT-04).",
+          "type": "array",
+          "items": {
+            "enum": ["new-dependency", "schema-change", "public-api-change", "security-sensitive", "file-deletion", "external-calls", "configuration-change", "scope-change"]
+          },
+          "uniqueItems": true,
+          "default": ["new-dependency", "schema-change", "public-api-change", "security-sensitive", "scope-change"]
+        },
+        "topology": {
+          "description": "How several agents share a task (AGT-07).",
+          "enum": ["single", "author-reviewer", "lead-workers"],
+          "default": "single"
+        },
+        "maxParallel": {
+          "description": "Most workers running at once in lead-workers (AGT-07).",
+          "type": "integer",
+          "minimum": 1,
+          "default": 3
+        },
+        "checkpoints": {
+          "description": "Where agents stop for a person (AGT-09).",
+          "type": "array",
+          "items": {
+            "enum": ["unclear-requirement", "plan", "before-commit", "before-pull-request", "before-merge"]
+          },
+          "uniqueItems": true,
+          "default": ["unclear-requirement", "plan", "before-merge"]
+        }
+      }
+    },
     "delivery": {
       "description": "Branching, versioning and deployment per part (delivery part).",
       "type": "object",
