@@ -6,11 +6,74 @@
   "type": "object",
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
+    "$schema": {
+      "type": "string"
+    },
     "handbookVersion": {
       "description": "Handbook version the project follows.",
       "type": "string",
       "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "description": "greenfield: the handbook's defaults are the project's conventions. brownfield: existing code conventions win; handbook defaults fill gaps.",
+          "enum": ["greenfield", "brownfield"],
+          "default": "brownfield"
+        },
+        "parts": {
+          "description": "Handbook parts that apply to the project. The shared part always applies.",
+          "type": "array",
+          "items": {
+            "enum": ["backend", "frontend"]
+          },
+          "uniqueItems": true,
+          "default": ["backend", "frontend"]
+        }
+      }
+    },
+    "architecture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "description": "Structural style of the backend: exactly one.",
+          "enum": ["monolith", "modular-monolith", "microservices"],
+          "default": "monolith"
+        },
+        "patterns": {
+          "description": "Optional patterns used within the structural style.",
+          "type": "array",
+          "items": {
+            "enum": ["event-driven", "cqrs", "event-sourcing", "saga"]
+          },
+          "uniqueItems": true,
+          "default": []
+        }
+      }
+    },
+    "frontend": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "style": {
+          "description": "Structural style of the frontend.",
+          "enum": ["single-app", "micro-frontends"],
+          "default": "single-app"
+        }
+      }
+    },
+    "stackNotes": {
+      "description": "Optional stack notes the project uses, by file name under stacks/.",
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "uniqueItems": true,
+      "default": []
     },
     "api": {
       "type": "object",
@@ -30,7 +93,9 @@
         "allowedHttpMethods": {
           "description": "HTTP methods usable without approval. Any other method needs precedent and explicit approval.",
           "type": "array",
-          "items": { "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"] },
+          "items": {
+            "enum": ["GET", "POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS"]
+          },
           "minItems": 1,
           "uniqueItems": true,
           "default": ["GET", "POST"]
@@ -61,7 +126,10 @@
         "languages": {
           "description": "Documentation languages as BCP 47 tags. The first is the primary language; others are maintained translations.",
           "type": "array",
-          "items": { "type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$" },
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+          },
           "minItems": 1,
           "uniqueItems": true,
           "default": ["en"]

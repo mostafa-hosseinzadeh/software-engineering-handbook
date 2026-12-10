@@ -16,6 +16,12 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 | Setting | Values | Default | Used by |
 | --- | --- | --- | --- |
 | `handbookVersion` | Handbook version, such as `0.3.0` | Latest version | All chapters |
+| `project.stage` | `greenfield`, `brownfield` | `brownfield` | [Kinds of work](work/README.md), [GEN-03](shared/working-principles.md#gen-03--follow-the-local-dialect-first) |
+| `project.parts` | List of `backend`, `frontend` | `["backend", "frontend"]` | Which part folders to read; `shared/` always applies |
+| `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | Architecture part (planned) |
+| `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | Architecture part (planned) |
+| `frontend.style` | `single-app`, `micro-frontends` | `single-app` | Frontend part (planned) |
+| `stackNotes` | List of stack note names, such as `dotnet` | `[]` | [Stack notes](stacks/README.md) |
 | `api.urlStyle` | `short`, `long` | `short` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.maxUrlLength` | Integer, inclusive, at least 20 | `79` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](backend/api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
@@ -27,6 +33,20 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 | `codeComments.policy` | `minimal`, `explain-why`, `document-public-api` | `explain-why` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
 
 ## Choosing between the options
+
+### Project stage
+
+| | `greenfield` | `brownfield` (default) |
+| --- | --- | --- |
+| Conventions | The handbook's defaults become the project's conventions | The existing code's conventions win; handbook defaults fill gaps only |
+| First work | Settings file, agent instructions, architecture decision, formatters, linters, tests and CI gates before features | Understand the current code before changing it |
+| Differences from the handbook | Not expected; fix them early | Recorded as migration items, never fixed in passing |
+
+A project usually starts as `greenfield` and switches to `brownfield` once its conventions are established in code.
+
+### Parts, architecture and stack notes
+
+These settings only decide **what to read**. `project.parts` limits reading to the shared part plus the listed parts. `architecture.style` and `architecture.patterns` select the matching architecture sections, and `frontend.style` the matching frontend section, when those parts are published. `stackNotes` lists the [stack notes](stacks/README.md) that map rules to the project's languages and frameworks. A project records why it chose its architecture in an architecture decision record, not in the settings file.
 
 ### URL style
 
