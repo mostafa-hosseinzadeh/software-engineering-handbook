@@ -252,14 +252,14 @@ When backend and frontend live in separate repositories, the plan also covers th
 
 ### M6 — Shared engineering foundations
 
-- [ ] Security baseline mapped to OWASP ASVS chapters.
-- [ ] Configuration and secrets, dependency management, error handling across boundaries.
+- [x] Security baseline mapped to OWASP ASVS 5.0 chapters ([SEC-01 to SEC-07](v0/shared/security.md)) and the `security.asvsLevel` setting.
+- [x] Configuration and secrets, dependency management ([CONF and DEP](v0/shared/configuration-and-dependencies.md)), error handling across boundaries ([ERR](v0/shared/error-handling.md)).
 - [x] Database change management in the backend repository ([DBC-01 to DBC-07](v0/backend/database-changes.md)).
 - [x] Background jobs chapter ([JOB-01 to JOB-08](v0/backend/background-jobs.md)) and the `backend.jobs.hosting` setting.
 - [x] Caching chapter ([CACHE-01 to CACHE-07](v0/backend/caching.md)) and the `backend.caching.layers` setting.
 - [x] Logging chapter ([LOG-01 to LOG-07](v0/backend/logging.md)) and the `backend.logging.sinks` setting.
 - [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
-- [ ] Optional default error format based on RFC 9457 for projects without an established contract.
+- [x] Optional default error format based on RFC 9457 for projects without an established contract (`api.errorFormat`).
 - [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).
 - [ ] Refactoring and legacy modernization chapter: characterization tests, strangler fig, small reversible steps, separating refactoring from behavior changes (design decision 12).
 

@@ -36,6 +36,9 @@ Each rule has a stable ID (for example `API-03`) that can be cited in plans, rev
 | [Working principles](shared/working-principles.md) | Scope, behavior preservation, honesty, secrets, right-sized solutions, planning large tasks |
 | [Code style and structure](shared/code-style.md) | Readable sequences, validation, loops and queries, error vocabulary, helpers, classes, comments |
 | [Retries, idempotency and operation lifetime](shared/retries-and-idempotency.md) | Making retried operations safe on both sides of an API |
+| [Security baseline](shared/security.md) | OWASP ASVS level, untrusted input, authentication, authorization, cryptography, files, threat modeling |
+| [Configuration, secrets and dependencies](shared/configuration-and-dependencies.md) | Configuration outside code, secret stores, adding, updating and scanning dependencies |
+| [Error handling across boundaries](shared/error-handling.md) | Expected outcomes versus failures, translating errors, one error format per API, retries, never swallowing errors |
 | [Documentation](shared/documentation.md) and [Persian documentation](shared/persian-documentation.md) | Where documentation lives, keeping it current, writing it from evidence, languages |
 | [Change workflow and review checklist](shared/change-workflow.md) | Before editing, commit hygiene, handoff, review checklist |
 
