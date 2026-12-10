@@ -4,15 +4,31 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Settings: add `repositories` (`backend`, `frontend`, `documentation`) to record whether they share a repository or have separate ones. It replaces `documentation.location` and `documentation.separateRepositorySuffix`; projects using those must switch. DOC-01 now follows `repositories.documentation`, and database migrations always live in the backend repository.
-- Testing part: strategy and core rules TEST-01 to TEST-13 (test sizes and scope, test shape, behavior over implementation, determinism, test data, structure, test doubles, never weakening tests, regression and characterization tests, flaky tests, coverage, when to run what).
-- Settings: add `testing.shape` per part (`pyramid` or `trophy`; defaults: backend `pyramid`, frontend `trophy`).
-- Backend testing rules TEST-14 to TEST-19: domain logic, integration with real dependencies, contracts, API behavior, migrations, asynchronous processing.
-- Frontend testing rules TEST-20 to TEST-25: user-facing component tests, network boundaries and UI states, accessibility, end-to-end journeys, visual regression, localization and right-to-left layouts.
-- Move the database test rules DATA-05 and DATA-06 into the testing part; their IDs are unchanged.
-- Link the testing rules from the task cards, code style, the review checklist, the overview and the home page.
-- Roadmap: mark testing (M2) as done, and extend the plan to the whole software lifecycle, including stages without code: requirements, planning, design reviews, release, operations, incidents, retirement and team practices.
-- Roadmap: make requirements engineering the next milestone (M3), plan where every artifact lives (requirements and documentation in the documentation repository; database migrations always in the backend repository), and add database change management to the backend plans.
+Nothing yet.
+
+## 0.5.0 — 2026-12-10
+
+A complete testing part, a repository-layout setting, and a roadmap that covers the whole software lifecycle.
+
+### Testing
+
+- Strategy and core rules TEST-01 to TEST-13: test sizes and scope, test shape, behavior over implementation, deterministic tests, synthetic test data, structure and naming, test doubles at boundaries, never weakening a test to make a change pass, regression tests for bug fixes, characterization tests, flaky tests, coverage as a signal, and when to run each size.
+- Backend testing TEST-14 to TEST-19: domain logic, integration with real dependencies, contracts, API behavior, schema migrations, asynchronous processing.
+- Frontend testing TEST-20 to TEST-25: user-facing component tests, network fakes and UI states, accessibility, end-to-end journeys, visual regression, localization and right-to-left layouts.
+- The database test rules DATA-05 and DATA-06 moved into the testing part with unchanged IDs.
+- A "which tests a change needs" table, linked from the task cards, code style, the review checklist, the overview and the home page.
+
+### Settings
+
+- `testing.shape` per part: `pyramid` or `trophy` (defaults: backend `pyramid`, frontend `trophy`).
+- `repositories` (`backend`, `frontend`, `documentation`) records whether they share a repository or have separate ones. **Breaking:** it replaces `documentation.location` and `documentation.separateRepositorySuffix`; projects using those must switch. DOC-01 now follows `repositories.documentation`, and database migrations always live in the backend repository.
+
+### Roadmap
+
+- Testing (M2) is done.
+- The plan now covers the whole software lifecycle, including stages without code: requirements, planning, design reviews, release, operations, incidents, retirement and team practices.
+- Requirements engineering is the next milestone (M3): every new task's requirements are written down and kept in the documentation repository, traceable to plans, commits and tests.
+- Where every artifact lives, and database change management in the backend repository.
 
 ## 0.4.0 — 2026-12-10
 
