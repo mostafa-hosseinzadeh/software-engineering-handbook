@@ -47,6 +47,17 @@
       }
     }
   },
+  "operations": {
+    "alerting": {
+      "channels": ["email", "telegram", "incident-platform"],
+      "messengerBot": {
+        "platform": "telegram",
+        "channel": "ops-alerts",
+        "minimumSeverity": "warning",
+        "postRecoveries": true
+      }
+    }
+  },
   "architecture": {
     "style": "monolith",
     "patterns": []

@@ -286,6 +286,55 @@
         }
       }
     },
+    "operations": {
+      "description": "Running the system in production (operations part).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "alerting": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "channels": {
+              "description": "Where alerts are delivered (OBS-06).",
+              "type": "array",
+              "items": {
+                "enum": ["email", "sms", "phone-call", "slack", "microsoft-teams", "telegram", "mattermost", "discord", "google-chat", "webhook", "incident-platform"]
+              },
+              "minItems": 1,
+              "uniqueItems": true,
+              "default": ["email"]
+            },
+            "messengerBot": {
+              "description": "A bot that posts outage alerts to a team chat (OBS-06). Omit when no messenger bot is used.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["platform", "channel"],
+              "properties": {
+                "platform": {
+                  "enum": ["slack", "microsoft-teams", "telegram", "mattermost", "discord", "google-chat", "webhook"]
+                },
+                "channel": {
+                  "description": "Name of the team channel or group the bot posts to. Never the bot token, which belongs in the secret store.",
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minimumSeverity": {
+                  "description": "Lowest severity the bot posts.",
+                  "enum": ["critical", "warning", "info"],
+                  "default": "warning"
+                },
+                "postRecoveries": {
+                  "description": "Also post when the problem is resolved.",
+                  "type": "boolean",
+                  "default": true
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "architecture": {
       "type": "object",
       "additionalProperties": false,

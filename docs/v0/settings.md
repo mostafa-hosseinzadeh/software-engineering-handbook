@@ -51,6 +51,11 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `stackNotes` | List of stack note names, such as `dotnet` | `[]` | [Stack notes](stacks/README.md) |
 | `testing.shape.backend` | `pyramid`, `trophy` | `pyramid` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
 | `testing.shape.frontend` | `pyramid`, `trophy` | `trophy` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
+| `operations.alerting.channels` | List of `email`, `sms`, `phone-call`, `slack`, `microsoft-teams`, `telegram`, `mattermost`, `discord`, `google-chat`, `webhook`, `incident-platform` | `["email"]` | [OBS-06](operations/monitoring-and-observability.md#obs-06--send-outage-alerts-to-the-configured-channels-including-messenger-bots) |
+| `operations.alerting.messengerBot.platform` | `slack`, `microsoft-teams`, `telegram`, `mattermost`, `discord`, `google-chat`, `webhook` | None (no bot) | [OBS-06](operations/monitoring-and-observability.md#obs-06--send-outage-alerts-to-the-configured-channels-including-messenger-bots) |
+| `operations.alerting.messengerBot.channel` | Team channel or group name | None | [OBS-06](operations/monitoring-and-observability.md#obs-06--send-outage-alerts-to-the-configured-channels-including-messenger-bots) |
+| `operations.alerting.messengerBot.minimumSeverity` | `critical`, `warning`, `info` | `warning` | [OBS-06](operations/monitoring-and-observability.md#obs-06--send-outage-alerts-to-the-configured-channels-including-messenger-bots) |
+| `operations.alerting.messengerBot.postRecoveries` | `true`, `false` | `true` | [OBS-06](operations/monitoring-and-observability.md#obs-06--send-outage-alerts-to-the-configured-channels-including-messenger-bots) |
 | `security.asvsLevel` | `1`, `2`, `3` | `2` | [SEC-01](shared/security.md#sec-01--choose-an-asvs-level-and-verify-against-it) |
 | `api.errorFormat` | `project`, `rfc9457` | `project` | [ERR-03](shared/error-handling.md#err-03--use-one-error-format-for-each-public-api) |
 | `api.urlStyle` | `short`, `long` | `short` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
@@ -135,6 +140,10 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 ### Delivery
 
 `<part>` is `backend` or `frontend`: each part has its own branching, versioning and deployment options, because they are released differently ([delivery](delivery/README.md)). A part that is not listed uses the defaults. For example, a backend with a public API may use `semver`, `trunk-based` and `rolling`, while its web frontend uses `build-number`, `github-flow`, `atomic` deployment and feature flags.
+
+### Alerting
+
+`operations.alerting.channels` lists every way alerts reach people. Include at least one channel that wakes someone up for critical alerts (`phone-call`, `sms` or `incident-platform`) when the service has on-call. `operations.alerting.messengerBot` adds a bot that posts outage alerts, and recoveries, to a team chat channel, so the whole team sees an outage as it happens. The settings name the platform and channel only; the bot's token lives in the secret store.
 
 ### Security level
 
