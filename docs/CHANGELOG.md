@@ -4,9 +4,27 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- User documentation: UDOC-01 to UDOC-06 (update with every user-visible change, configured place and formats, one source with generated formats, written for user tasks, served in the application when selected, user release notes); settings `userDocumentation.formats`, `repository`, `path`, `serveInApp`, `languages`; new user documentation update card.
-- Lifecycle: release management RM-01 to RM-03 (approval by risk, release timing, release communication).
-- Overview, home page, cards and roadmap link user documentation and release management.
+Nothing yet.
+
+## 0.18.0 — 2026-12-10
+
+User documentation and release management.
+
+### Shared
+
+- User documentation UDOC-01 to UDOC-06: updated with every user-visible change, kept in the configured repository, path and formats, one source with generated HTML and PDF, written for user tasks, served in the application when selected, user release notes.
+
+### Lifecycle
+
+- Release management RM-01 to RM-03: approval in proportion to risk, releasing when the team can respond, telling the right people.
+
+### Kinds of work
+
+- New user documentation update card.
+
+### Settings
+
+- `userDocumentation.formats` (`markdown`, `asciidoc`, `html`, `pdf`, `database`), `userDocumentation.repository` (`backend` default, `frontend`, `documentation`), `userDocumentation.path` (default `user-docs`), `userDocumentation.serveInApp` (default `false`), `userDocumentation.languages`.
 
 ## 0.17.0 — 2026-12-10
 
