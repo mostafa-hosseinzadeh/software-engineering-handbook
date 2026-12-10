@@ -15,7 +15,7 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 
 | Setting | Values | Default | Used by |
 | --- | --- | --- | --- |
-| `handbookVersion` | Handbook version, such as `0.3.0` | Latest version | All chapters |
+| `handbookVersion` | Handbook version, such as `0.4.0` | Latest version | All chapters |
 | `project.stage` | `greenfield`, `brownfield` | `brownfield` | [Kinds of work](work/README.md), [GEN-03](shared/working-principles.md#gen-03--follow-the-local-dialect-first) |
 | `project.parts` | List of `backend`, `frontend` | `["backend", "frontend"]` | Which part folders to read; `shared/` always applies |
 | `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | Architecture part (planned) |
@@ -84,7 +84,7 @@ A project with long REST-style URLs, full verb set, Persian primary documentatio
 ```json
 {
   "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/handbook.settings.schema.json",
-  "handbookVersion": "0.3.0",
+  "handbookVersion": "0.4.0",
   "api": {
     "urlStyle": "long",
     "allowedHttpMethods": ["GET", "POST", "PUT", "PATCH", "DELETE"]

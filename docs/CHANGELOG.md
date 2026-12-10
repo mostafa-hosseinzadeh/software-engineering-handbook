@@ -4,17 +4,34 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.4.0 — 2026-12-10
+
+Kinds of work, new principles and a reorganized, stack-neutral handbook.
+
+### Kinds of work
+
+- Project stage guidance: greenfield projects adopt the handbook's defaults as their conventions; brownfield projects keep their own and record gaps (rules WORK-01 to WORK-06).
+- A one-page card per task type. Change tasks: feature, bug fix, hotfix, refactoring, maintenance, modernization. Knowledge tasks: code comprehension, business documentation, research, evaluation, analysis, design and planning, prototype.
+
+### Rules
+
 - GEN-10 (new): fit the solution to the problem, avoiding both over-engineering and over-simplification.
-- Group chapters into `shared/` and `backend/` folders; rule IDs are unchanged, page links change.
-- Make the core chapters independent of language, framework and database; move .NET specifics into an optional [stack note](v0/stacks/dotnet.md).
-- Settings: add `project.stage` (greenfield or brownfield), `project.parts`, `architecture.style`, `architecture.patterns`, `frontend.style` and `stackNotes`.
-- Add kinds of work: project stage guidance, rules WORK-01 to WORK-06, and cards for change tasks (feature, bug fix, hotfix, refactoring, maintenance, modernization).
-- Add knowledge-task cards: code comprehension, business documentation, research, evaluation, analysis, design and planning, prototype.
-- Give every rule a card header: when it applies, how it is enforced and how it is checked.
-- Rewrite the overview with reading paths by role, project stage and task type; add placeholder pages for the planned frontend, architecture and testing parts; update the home page.
 - GEN-11 (new): plan large tasks and implement them gradually in small, complete steps.
-- Add a references page listing the external sources behind the handbook's structure and rules, including AI-native delivery and modernization sources.
-- Add a roadmap to 1.0: shared, backend and frontend parts, architecture styles, testing, an AI-native delivery lifecycle, refactoring and modernization, ways of using the handbook per project stage and task type, and lower reading cost for agents.
+- Every rule has a card header: when it applies, how it is enforced and how it is checked.
+
+### Structure
+
+- Chapters are grouped into `shared/` and `backend/` folders, with placeholder pages for the planned frontend, architecture and testing parts. Rule IDs are unchanged; page links changed.
+- The core chapters are independent of language, framework and database; .NET specifics moved to an optional [stack note](v0/stacks/dotnet.md).
+- New settings: `project.stage`, `project.parts`, `architecture.style`, `architecture.patterns`, `frontend.style` and `stackNotes`.
+- The overview has reading paths by role, project stage and task type; the home page is updated.
+
+### Planning
+
+- A [references](v0/references.md) page lists the external sources behind the handbook, including AI-native delivery and modernization sources.
+- A [roadmap](ROADMAP.md) to 1.0 covers shared, backend and frontend parts, architecture styles, testing, an AI-native delivery lifecycle, refactoring and modernization, and lower reading cost for agents.
 
 ## 0.3.0 — 2026-12-10
 
