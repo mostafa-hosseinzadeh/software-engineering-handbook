@@ -5,6 +5,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 ## Unreleased
 
 - Code review and unwanted changes: REV-01 to REV-07 (only what the task needs, separate mechanical changes, small described changes, labeled review comments, review in passes, no self-approval, repeated comments become rules).
+- Change workflow: FLOW-04 (requirement, plan, change, review) and FLOW-05 (verify before saying done); settings `workflow.planRequired` (`large-tasks`, `all-changes`, `on-request`) and `workflow.planLocation` (`pull-request`, `documentation-repository`).
 
 ## 0.13.0 — 2026-12-10
 

@@ -14,6 +14,10 @@
     "path": "requirements",
     "idPrefix": "R"
   },
+  "workflow": {
+    "planRequired": "large-tasks",
+    "planLocation": "pull-request"
+  },
   "architecture": {
     "style": "monolith",
     "patterns": []

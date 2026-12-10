@@ -29,6 +29,28 @@ Read the project's `handbook.settings.json` ([settings](../settings.md)); withou
 
 Explain the changed behavior, the checks actually run and their results, the documentation reviewed or updated ([DOC-02](documentation.md#doc-02--synchronize-documentation-with-significant-changes)), and any departure from this handbook with its concrete reason or any unresolved gap.
 
+## FLOW-04 — Move from requirement to plan to change to review
+
+**Applies when:** any change beyond a trivial fix · **Enforcement:** review · **Check:** the change links its requirement and, where `workflow.planRequired` asks for one, an accepted plan; the diff matches the plan.
+
+Non-trivial changes follow a short chain of artifacts, each reviewed before the next starts:
+
+```mermaid
+flowchart LR
+    R[Requirement] --> P[Plan] --> C[Change with tests] --> V[Review against requirement and plan]
+```
+
+1. **Requirement:** what is needed and how it is accepted ([REQ-01](../lifecycle/requirements.md#req-01--start-every-task-from-a-written-requirement-in-proportion-to-its-size)).
+2. **Plan:** the files and components to change, the order of the steps, and the tests that will prove each step ([GEN-11](working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually)). `workflow.planRequired` ([settings](../settings.md#workflow)) says when a written plan is required: for `large-tasks` (default, as GEN-11 defines them), for `all-changes`, or only `on-request`. `workflow.planLocation` says where plans live: in the `pull-request` description (default) or as files in the `documentation-repository`, under `plans/` in `documentation.path`.
+3. **Change:** the diff, with its tests, in the plan's steps.
+4. **Review:** against the requirement and the plan; anything the plan does not cover is out of scope ([REV-05](code-review.md#rev-05--review-in-passes-from-scope-to-detail)).
+
+## FLOW-05 — Verify before saying done
+
+**Applies when:** reporting any change as finished · **Enforcement:** review · **Check:** the handoff includes the actual output of the build, tests and linters that were run.
+
+Before reporting a change as done, run the build, the relevant tests and the linters, and include their actual results in the handoff ([GEN-07](working-principles.md#gen-07--report-honestly)). "Should work" and "tests probably pass" are not verification. If something could not be run, say so and why. A bug fix starts with a failing test committed before the fix ([TEST-09](../testing/core.md#test-09--start-every-bug-fix-with-a-failing-regression-test)).
+
 ## Review checklist
 
 Use this list when finishing your own change and when reviewing someone else's.

@@ -22,6 +22,8 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `repositories.documentation` | Repository name | `main` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
 | `requirements.path` | Folder inside `documentation.path` | `requirements` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
 | `requirements.idPrefix` | Upper-case letters and digits, starting with a letter | `R` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
+| `workflow.planRequired` | `large-tasks`, `all-changes`, `on-request` | `large-tasks` | [FLOW-04](shared/change-workflow.md#flow-04--move-from-requirement-to-plan-to-change-to-review) |
+| `workflow.planLocation` | `pull-request`, `documentation-repository` | `pull-request` | [FLOW-04](shared/change-workflow.md#flow-04--move-from-requirement-to-plan-to-change-to-review) |
 | `project.parts` | List of `backend`, `frontend` | `["backend", "frontend"]` | Which part folders to read; `shared/` always applies |
 | `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | [Architecture](architecture/README.md) |
 | `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | [Architecture](architecture/README.md) |
@@ -109,6 +111,10 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 ### Log sinks
 
 `backend.logging.sinks` lists every place logs are written in production; other environments may use fewer. Combine a local sink (`console` or `file`) with one central platform for systems with more than one instance. The trade-offs of each sink are in [LOG-05](backend/logging.md#log-05--choose-sinks-for-the-environment-and-keep-them-from-hurting-the-application).
+
+### Workflow
+
+`workflow.planRequired` sets how much planning happens before code. `large-tasks` keeps small fixes lightweight while large changes get a reviewed plan; `all-changes` suits teams where agents do most of the work and every change should be reviewed as a plan first; `on-request` leaves it to the person assigning the task. `workflow.planLocation` keeps plans in the pull request description, where they are reviewed with the code, or as files in the documentation repository, where they outlive the pull request and can be resumed by anyone.
 
 ### Security level
 

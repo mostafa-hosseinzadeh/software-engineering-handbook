@@ -78,6 +78,23 @@
         }
       }
     },
+    "workflow": {
+      "description": "How changes move from requirement to review (FLOW-04).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "planRequired": {
+          "description": "When a written plan is required before code.",
+          "enum": ["large-tasks", "all-changes", "on-request"],
+          "default": "large-tasks"
+        },
+        "planLocation": {
+          "description": "Where plans live.",
+          "enum": ["pull-request", "documentation-repository"],
+          "default": "pull-request"
+        }
+      }
+    },
     "architecture": {
       "type": "object",
       "additionalProperties": false,
