@@ -39,6 +39,7 @@ Each rule has a stable ID (for example `API-03`) that can be cited in plans, rev
 | [Security baseline](shared/security.md) | OWASP ASVS level, untrusted input, authentication, authorization, cryptography, files, threat modeling |
 | [Configuration, secrets and dependencies](shared/configuration-and-dependencies.md) | Configuration outside code, secret stores, adding, updating and scanning dependencies |
 | [Error handling across boundaries](shared/error-handling.md) | Expected outcomes versus failures, translating errors, one error format per API, retries, never swallowing errors |
+| [User documentation](shared/user-documentation.md) | Help for the people who use the system: updated with every user-visible change, in the configured formats and place, served in the application when selected, user release notes |
 | [Documentation](shared/documentation.md) and [Persian documentation](shared/persian-documentation.md) | Where documentation lives, keeping it current, writing it from evidence, languages |
 | [Change workflow and review checklist](shared/change-workflow.md) | Before editing, commit hygiene, handoff, requirement to plan to review, verification, review checklist |
 | [Code review and unwanted changes](shared/code-review.md) | Changing only what the task needs, mechanical changes apart, small described changes, labeled comments, review passes, approvals |

@@ -282,14 +282,14 @@ When backend and frontend live in separate repositories, the plan also covers th
 
 ### M9 — Lifecycle: release, operations and retirement
 
-- [ ] Release management: release notes for users, change approval and release communication (branching, versioning and deployment are in M7).
+- [x] Release management: approval by risk, release timing and communication ([RM-01 to RM-03](v0/lifecycle/release-management.md)).
 - [x] Monitoring and observability chapter ([OBS-01 to OBS-08](v0/operations/monitoring-and-observability.md)) with alert channels and messenger bots (`operations.alerting`).
 - [ ] On-call, escalation and runbooks.
 - [ ] Incident management: severity levels, roles, communication, blameless post-incident reviews with tracked follow-up actions.
 - [ ] Evolution and retirement: technical debt register and paydown, dependency hygiene, deprecation and sunset of APIs and features, data retention and deletion, decommissioning a system.
-- [ ] User documentation chapter (design decision 19): what user documentation covers, writing for users rather than developers, screenshots and examples kept current, updating it in the same change as user-visible behavior, release notes for users, and generating PDF or HTML from text sources.
-- [ ] User documentation settings: `userDocumentation.formats` (`markdown`, `asciidoc`, `html`, `pdf`, `database`), `userDocumentation.repository` (`backend` default, `frontend`, `documentation`), `userDocumentation.path` (default `user-docs`), `userDocumentation.serveInApp` (default `false`) and `userDocumentation.languages`.
-- [ ] Task cards for incident response, post-incident review and user documentation updates.
+- [x] User documentation chapter ([UDOC-01 to UDOC-06](v0/shared/user-documentation.md), design decision 19) and the user documentation update card.
+- [x] User documentation settings: `userDocumentation.formats`, `repository`, `path`, `serveInApp` and `languages`.
+- [ ] Task cards for incident response and post-incident review.
 
 ### M10 — Agent efficiency and adoption kit
 
