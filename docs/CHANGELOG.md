@@ -4,10 +4,26 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Code review and unwanted changes: REV-01 to REV-07 (only what the task needs, separate mechanical changes, small described changes, labeled review comments, review in passes, no self-approval, repeated comments become rules).
-- Change workflow: FLOW-04 (requirement, plan, change, review) and FLOW-05 (verify before saying done); settings `workflow.planRequired` (`large-tasks`, `all-changes`, `on-request`) and `workflow.planLocation` (`pull-request`, `documentation-repository`).
-- Refactoring and modernization: REF-01 to REF-06 (no mixing with behavior changes, safety net first, small safe steps, gradual replacement beside the old system, no unexplained changes, recording debt instead of fixing it on the side).
-- Overview, home page, task cards and roadmap link the review, workflow and refactoring rules; M6 is done.
+Nothing yet.
+
+## 0.14.0 — 2026-12-10
+
+Code review, the plan-and-verify workflow, and refactoring, completing the shared engineering foundations (M6).
+
+### Shared
+
+- Code review and unwanted changes REV-01 to REV-07: only what the task needs, mechanical changes apart, small described changes, labeled review comments (blocking, suggestion, question, nit), review in passes, no self-approval, repeated comments become rules.
+- Change workflow FLOW-04 (requirement, plan, change, review) and FLOW-05 (verify before saying done).
+- Refactoring and modernization REF-01 to REF-06: no mixing with behavior changes, safety net first, small safe steps, gradual replacement beside the old system, no unexplained changes, recording debt instead of fixing it on the side.
+
+### Settings
+
+- `workflow.planRequired`: `large-tasks` (default), `all-changes` or `on-request`.
+- `workflow.planLocation`: `pull-request` (default) or `documentation-repository`.
+
+### Roadmap
+
+- Shared engineering foundations (M6) are done.
 
 ## 0.13.0 — 2026-12-10
 
