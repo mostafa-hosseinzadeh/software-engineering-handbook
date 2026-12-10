@@ -1,4 +1,4 @@
-# 4. Retries, idempotency and operation lifetime
+# Retries, idempotency and operation lifetime
 
 Clients, gateways and users retry. A timeout or a dropped connection does **not** mean the backend work failed or rolled back. Every endpoint must behave correctly when the same logical request arrives more than once.
 
@@ -50,7 +50,7 @@ Run work that outlives the request in the project's managed worker or queue, wit
 Choose, in order of preference, within the task:
 
 1. **Reuse the operation and replay its response** (REL-01 to REL-03), combined with REL-04 where accepted work must finish. Neither response caching alone nor disabling cancellation alone prevents duplicates.
-2. **Asynchronous request-reply for long work.** Accept once, return a stable operation reference promptly and let the client poll a status endpoint for the result. Keep the project's error contract ([API-04](03-api-design.md#api-04--preserve-the-public-error-contract)) and agree the pending/status response with the client.
+2. **Asynchronous request-reply for long work.** Accept once, return a stable operation reference promptly and let the client poll a status endpoint for the result. Keep the project's error contract ([API-04](../backend/api-design.md#api-04--preserve-the-public-error-contract)) and agree the pending/status response with the client.
 3. **Coordinate timeout and retry settings.** Align client, gateway, server and provider timeouts, or disable automatic retries for unsafe operations until they have a stable key. Increasing a server timeout cannot change a client's retry interval.
 
 Verify: completion after the first retry interval, overlapping retries including the last one in the window, loss of the original response after commit, exactly one business execution with the same final response, caller isolation, rejection of a reused key with different input, cancellation and deadline behavior, and recovery after expiry, restart or routing to another instance. For payments, include an uncertain provider outcome. Report the chosen timing and retention values and any client or deployment dependency still open.

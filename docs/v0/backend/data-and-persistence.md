@@ -1,4 +1,4 @@
-# 5. Data and persistence
+# Data and persistence
 
 Examples use .NET and EF Core. Apply the same intent with the equivalent mechanisms of other stacks.
 
@@ -12,7 +12,7 @@ Prefer database-generated identities or sequences. Where an existing design assi
 
 Creation is the first modification. When a user creates an entity, set its modification fields (for example `ModifiedBy` from the authenticated user and `ModifiedAt` from the current time) using the project's user-context and clock conventions. Preserve creation metadata and save ownership.
 
-Administrative lists default to `ModifiedAt` descending, applied before pagination, when the caller selects no sort. An explicitly selected sort wins ([API-05](03-api-design.md#api-05--accept-a-sort-field-and-a-direction)).
+Administrative lists default to `ModifiedAt` descending, applied before pagination, when the caller selects no sort. An explicitly selected sort wins ([API-05](api-design.md#api-05--accept-a-sort-field-and-a-direction)).
 
 ## DATA-03 — Use whole-day boundaries for date-only filters
 
@@ -67,6 +67,6 @@ Every project with an application database keeps a schema test script in its sou
 
 ## DATA-07 — Keep image content out of databases
 
-Do not store image bytes, BLOBs, Base64 strings or data URIs in application databases, including JSON snapshots, audit or event payloads and persisted responses. Store barcode and QR values as strings (preserving leading zeroes) and render images in memory when building a response or document. Store durable images and documents in file or object storage and keep only references and metadata in the database. For response replay ([REL-03](04-retries-and-idempotency.md#rel-03--persist-and-replay-the-outcome)), persist the inputs needed to re-render, not the image.
+Do not store image bytes, BLOBs, Base64 strings or data URIs in application databases, including JSON snapshots, audit or event payloads and persisted responses. Store barcode and QR values as strings (preserving leading zeroes) and render images in memory when building a response or document. Store durable images and documents in file or object storage and keep only references and metadata in the database. For response replay ([REL-03](../shared/retries-and-idempotency.md#rel-03--persist-and-replay-the-outcome)), persist the inputs needed to re-render, not the image.
 
 This does not apply to unrelated binary values such as row versions, hashes or encrypted tokens, and does not authorize deleting existing data during an unrelated task.

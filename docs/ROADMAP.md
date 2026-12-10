@@ -94,7 +94,7 @@ How the handbook applies depends on two things that change at different speeds.
 | Stage | Who sets conventions | Emphasis |
 | --- | --- | --- |
 | `greenfield` | The handbook's defaults *are* the project's conventions, because there is no local code to follow yet. | Choose and record the architecture, set up formatters, linters, tests and CI gates before features, write the settings file and agent instructions on day one. |
-| `brownfield` | The existing code's conventions win over handbook defaults ([GEN-03](v0/01-working-principles.md#gen-03--follow-the-local-dialect-first)). Handbook defaults apply only where the code has no convention. | Learn before changing, preserve behavior and contracts, record gaps against the handbook as migration items instead of fixing them in passing. |
+| `brownfield` | The existing code's conventions win over handbook defaults ([GEN-03](v0/shared/working-principles.md#gen-03--follow-the-local-dialect-first)). Handbook defaults apply only where the code has no convention. | Learn before changing, preserve behavior and contracts, record gaps against the handbook as migration items instead of fixing them in passing. |
 
 **Task type** (stated in each task request and plan, changes every task) decides which rules to read, what the change may and may not touch, which artifacts are required and what "done" means:
 

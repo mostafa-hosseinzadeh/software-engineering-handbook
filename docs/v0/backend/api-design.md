@@ -1,8 +1,8 @@
-# 3. API design
+# API design
 
 ## API-01 — Keep URLs within the configured style
 
-Apply the project's `api.urlStyle` setting ([settings](settings.md)); the default is `short`.
+Apply the project's `api.urlStyle` setting ([settings](../settings.md)); the default is `short`.
 
 **`short` (default).** Keep every URL at most `api.maxUrlLength` characters (default 79, that is, strictly shorter than 80). Prefer passing parameters in a request DTO in a **POST body**. When a parameterized GET would exceed the limit, convert that operation to POST with body binding within the task, and update its callers, API documentation and tests. GET remains right for operations whose URLs stay within the limit.
 
@@ -21,7 +21,7 @@ Use the methods listed in `api.allowedHttpMethods` (default `GET` and `POST`): G
 1. The same project already uses that method for a comparable operation.
 2. The person responsible for the task explicitly approves the departure **before implementation**.
 
-When asking, show the comparable usage and the concrete proposed operation. Existing precedent by itself is not approval ([GEN-06](01-working-principles.md#gen-06--ask-before-departing-from-a-must)). An external provider's required HTTP method stays as the provider defines it. Adding a method to the list is a project-level decision recorded in the settings file, not a per-task shortcut.
+When asking, show the comparable usage and the concrete proposed operation. Existing precedent by itself is not approval ([GEN-06](../shared/working-principles.md#gen-06--ask-before-departing-from-a-must)). An external provider's required HTTP method stays as the provider defines it. Adding a method to the list is a project-level decision recorded in the settings file, not a per-task shortcut.
 
 Check the method allowlist of the route in the gateway or proxy as well: a controller attribute does not make a method reachable through a route that only forwards some methods.
 
@@ -44,7 +44,7 @@ Do not migrate an endpoint to a different envelope unless that migration is part
 
 ## API-05 — Accept a sort field and a direction
 
-For new APIs that support sorting, accept a field name and a direction string: `asc` for ascending, `desc` (also accept `dsc`) for descending. The direction defaults to `asc` when a field is given. When no field is given, apply the resource's default order (see [DATA-02](05-data-and-persistence.md#data-02--record-modification-metadata-on-creation-and-list-recent-changes-first)). Apply sorting before pagination.
+For new APIs that support sorting, accept a field name and a direction string: `asc` for ascending, `desc` (also accept `dsc`) for descending. The direction defaults to `asc` when a field is given. When no field is given, apply the resource's default order (see [DATA-02](data-and-persistence.md#data-02--record-modification-metadata-on-creation-and-list-recent-changes-first)). Apply sorting before pagination.
 
 If the project already has a sorting convention, follow its parameter names, request structure and defaults instead of introducing a competing one.
 

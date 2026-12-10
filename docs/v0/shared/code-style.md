@@ -1,6 +1,6 @@
-# 2. Code style and structure
+# Code style and structure
 
-These rules describe how to express a change so that reviewers can follow it. They are defaults within the local dialect ([GEN-03](01-working-principles.md#gen-03--follow-the-local-dialect-first)), not a mandatory template. Examples use C#, but the rules are language-neutral.
+These rules describe how to express a change so that reviewers can follow it. They are defaults within the local dialect ([GEN-03](working-principles.md#gen-03--follow-the-local-dialect-first)), not a mandatory template. Examples use C#, but the rules are language-neutral.
 
 ## CODE-01 — Keep the business sequence visible
 
@@ -86,7 +86,7 @@ Inside an existing test suite, follow its fixtures, setup/act/assert structure, 
 
 ## CODE-16 — Write comments in the configured language and policy
 
-Write code comments in the `codeComments.language` setting (default `en`), regardless of the documentation languages. Keep identifiers in the language the code already uses. Follow `codeComments.policy` ([settings](settings.md)):
+Write code comments in the `codeComments.language` setting (default `en`), regardless of the documentation languages. Keep identifiers in the language the code already uses. Follow `codeComments.policy` ([settings](../settings.md)):
 
 - **`minimal`** — comment only where the code would otherwise be misleading or non-obvious.
 - **`explain-why`** (default) — `minimal`, plus the reasons behind constraints, workarounds, ordering and non-obvious decisions.
@@ -97,5 +97,5 @@ Under every policy:
 - Explain *why*, not *what* the next line does. Do not narrate the code or restate names.
 - Do not leave commented-out code, change history or author notes; version control records those.
 - Update or remove a comment in the same change that makes it wrong.
-- Do not add comments to unrelated code to satisfy the policy ([GEN-02](01-working-principles.md#gen-02--stay-within-the-authorized-scope)).
+- Do not add comments to unrelated code to satisfy the policy ([GEN-02](working-principles.md#gen-02--stay-within-the-authorized-scope)).
 - Do not put secrets, personal data or internal ticket content that must not be published into comments.

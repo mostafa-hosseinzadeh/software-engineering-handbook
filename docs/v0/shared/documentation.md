@@ -1,10 +1,10 @@
-# 7. Documentation
+# Documentation
 
 Documentation is a maintained software deliverable, reviewed and updated throughout the lifecycle.
 
 ## DOC-01 — Keep documentation where the project settings say
 
-The `documentation.location` setting ([settings](settings.md)) decides where project documentation lives.
+The `documentation.location` setting ([settings](../settings.md)) decides where project documentation lives.
 
 **`same-repository` (default, preferred).** Keep documentation in the source repository under `documentation.path` (default `docs`). Code and its documentation change in the same commit or pull request, so reviewers see both together.
 
@@ -13,7 +13,7 @@ The `documentation.location` setting ([settings](settings.md)) decides where pro
 In both cases:
 
 - Reuse the existing documentation and its organization. Report a conflicting path instead of overwriting it.
-- Executable artifacts such as schema test scripts ([DATA-06](05-data-and-persistence.md#data-06--maintain-a-complete-read-only-schema-test-script)) always stay in the source repository with the code.
+- Executable artifacts such as schema test scripts ([DATA-06](../backend/data-and-persistence.md#data-06--maintain-a-complete-read-only-schema-test-script)) always stay in the source repository with the code.
 - Moving documentation between locations is a separate, explicitly requested migration.
 - Shared standards, such as this handbook, stay in their own repository.
 
@@ -67,4 +67,4 @@ Adapt depth to the audience: product readers need rules and acceptance criteria;
 
 Write documentation in the languages listed in `documentation.languages` (default `["en"]`). The first language is the primary one: write and review new content there first. Every other listed language is a maintained translation, updated in the same change as the primary text; if a translation cannot be updated, mark the affected section as outdated and record the gap instead of leaving it silently stale.
 
-Keep translations structurally aligned: the same headings, rule and scenario numbers, tables and examples, so a reader can move between languages. Preserve technical identifiers, code and product meaning in every language. For Persian (`fa`), also apply [Persian documentation](07a-persian-documentation.md).
+Keep translations structurally aligned: the same headings, rule and scenario numbers, tables and examples, so a reader can move between languages. Preserve technical identifiers, code and product meaning in every language. For Persian (`fa`), also apply [Persian documentation](persian-documentation.md).

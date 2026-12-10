@@ -1,6 +1,6 @@
-# 7a. Persian documentation
+# Persian documentation
 
-Apply these rules to Persian documentation and Persian rewrites, together with [chapter 7](07-documentation.md). They cover prose, headings, tables, diagrams, captions, exported files and presentations. A request to write or rewrite documentation authorizes only the writing; it does not authorize product, code or configuration changes.
+Apply these rules to Persian documentation and Persian rewrites, together with [chapter 7](documentation.md). They cover prose, headings, tables, diagrams, captions, exported files and presentations. A request to write or rewrite documentation authorizes only the writing; it does not authorize product, code or configuration changes.
 
 ## FA-01 — Tone and explanation
 

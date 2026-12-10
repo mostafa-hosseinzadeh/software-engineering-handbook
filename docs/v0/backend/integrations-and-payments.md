@@ -1,4 +1,4 @@
-# 6. Integrations and payments
+# Integrations and payments
 
 ## INT-01 — Resolve provider and validation messages through one shared store
 

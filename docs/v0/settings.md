@@ -16,15 +16,15 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 | Setting | Values | Default | Used by |
 | --- | --- | --- | --- |
 | `handbookVersion` | Handbook version, such as `0.3.0` | Latest version | All chapters |
-| `api.urlStyle` | `short`, `long` | `short` | [API-01](03-api-design.md#api-01--keep-urls-within-the-configured-style) |
-| `api.maxUrlLength` | Integer, inclusive, at least 20 | `79` | [API-01](03-api-design.md#api-01--keep-urls-within-the-configured-style) |
-| `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](03-api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
-| `documentation.location` | `same-repository`, `separate-repository` | `same-repository` | [DOC-01](07-documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
-| `documentation.path` | Folder path in the source repository | `docs` | [DOC-01](07-documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
-| `documentation.separateRepositorySuffix` | Non-empty string | `docs` | [DOC-01](07-documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
-| `documentation.languages` | Non-empty list of BCP 47 tags, primary first | `["en"]` | [DOC-06](07-documentation.md#doc-06--documentation-languages) |
-| `codeComments.language` | BCP 47 tag | `en` | [CODE-16](02-code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
-| `codeComments.policy` | `minimal`, `explain-why`, `document-public-api` | `explain-why` | [CODE-16](02-code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
+| `api.urlStyle` | `short`, `long` | `short` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
+| `api.maxUrlLength` | Integer, inclusive, at least 20 | `79` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
+| `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](backend/api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
+| `documentation.location` | `same-repository`, `separate-repository` | `same-repository` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
+| `documentation.path` | Folder path in the source repository | `docs` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
+| `documentation.separateRepositorySuffix` | Non-empty string | `docs` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
+| `documentation.languages` | Non-empty list of BCP 47 tags, primary first | `["en"]` | [DOC-06](shared/documentation.md#doc-06--documentation-languages) |
+| `codeComments.language` | BCP 47 tag | `en` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
+| `codeComments.policy` | `minimal`, `explain-why`, `document-public-api` | `explain-why` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
 
 ## Choosing between the options
 
@@ -39,7 +39,7 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 
 ### Allowed HTTP methods
 
-The default `["GET", "POST"]` keeps clients, gateways and firewalls simple. Add `PUT`, `PATCH` or `DELETE` when the project wants resource-oriented semantics and every layer in front of it forwards those methods. A method outside the list still needs precedent and explicit approval ([API-02](03-api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others)).
+The default `["GET", "POST"]` keeps clients, gateways and firewalls simple. Add `PUT`, `PATCH` or `DELETE` when the project wants resource-oriented semantics and every layer in front of it forwards those methods. A method outside the list still needs precedent and explicit approval ([API-02](backend/api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others)).
 
 ### Documentation location
 

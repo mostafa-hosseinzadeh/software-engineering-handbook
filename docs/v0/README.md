@@ -10,23 +10,23 @@ This handbook is one set of guidelines for everyone who changes software: engine
 
 ## How to use it
 
-1. Read [Working principles](01-working-principles.md) once. They apply to every change.
+1. Read [Working principles](shared/working-principles.md) once. They apply to every change.
 2. Read the project's `handbook.settings.json` ([Project settings](settings.md)). It records the tradeoffs the project chose, such as URL style, allowed HTTP methods, documentation location and languages, and comment policy. Without the file, the defaults apply.
 3. Before a task, open the chapters that match what you are changing. Each rule has a stable ID (for example `API-03`) so it can be cited in reviews, commits and agent instructions.
-4. Before you finish, walk through the [change workflow and review checklist](08-change-workflow.md).
+4. Before you finish, walk through the [change workflow and review checklist](shared/change-workflow.md).
 
 | Chapter | Read it when you change… |
 | --- | --- |
 | [Project settings](settings.md) | The tradeoffs a project selects; read it with the project's `handbook.settings.json` |
-| [1. Working principles](01-working-principles.md) | Anything |
-| [2. Code style and structure](02-code-style.md) | Any source code |
-| [3. API design](03-api-design.md) | Routes, HTTP methods, request/response contracts, API documentation |
-| [4. Retries, idempotency and operation lifetime](04-retries-and-idempotency.md) | Endpoints that clients may retry, long-running or side-effecting operations |
-| [5. Data and persistence](05-data-and-persistence.md) | Entities, IDs, queries, filters, connection configuration, database tests, stored content |
-| [6. Integrations and payments](06-integrations-and-payments.md) | External providers, provider messages, authorization ownership, paid fulfilment |
-| [7. Documentation](07-documentation.md) | Project documentation |
-| [7a. Persian documentation](07a-persian-documentation.md) | Documentation written in Persian |
-| [8. Change workflow and review checklist](08-change-workflow.md) | Before every commit and handoff |
+| [1. Working principles](shared/working-principles.md) | Anything |
+| [2. Code style and structure](shared/code-style.md) | Any source code |
+| [3. API design](backend/api-design.md) | Routes, HTTP methods, request/response contracts, API documentation |
+| [4. Retries, idempotency and operation lifetime](shared/retries-and-idempotency.md) | Endpoints that clients may retry, long-running or side-effecting operations |
+| [5. Data and persistence](backend/data-and-persistence.md) | Entities, IDs, queries, filters, connection configuration, database tests, stored content |
+| [6. Integrations and payments](backend/integrations-and-payments.md) | External providers, provider messages, authorization ownership, paid fulfilment |
+| [7. Documentation](shared/documentation.md) | Project documentation |
+| [7a. Persian documentation](shared/persian-documentation.md) | Documentation written in Persian |
+| [8. Change workflow and review checklist](shared/change-workflow.md) | Before every commit and handoff |
 | [References](references.md) | External sources behind the handbook's structure and rules |
 
 ## Order of precedence

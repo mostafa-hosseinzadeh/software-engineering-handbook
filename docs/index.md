@@ -17,14 +17,14 @@ This handbook writes those rules down so that they are:
 
 | Chapter | What you will find |
 | --- | --- |
-| [Working principles](v0/01-working-principles.md) | Preserve behavior, stay within scope, follow the local code, ask before departing from a requirement, report honestly, protect secrets. |
-| [Code style and structure](v0/02-code-style.md) | Readable business sequences, explicit validation, loops and queries in their natural place, error vocabulary, helper and class boundaries, comments. |
-| [API design](v0/03-api-design.md) | URL style and length, allowed HTTP methods, route prefixes, error contracts, sorting, development-only API documentation. |
-| [Retries and idempotency](v0/04-retries-and-idempotency.md) | Making retried requests safe: stable keys, atomic claims, replaying results and keeping accepted work alive. |
-| [Data and persistence](v0/05-data-and-persistence.md) | ID allocation, audit fields, date filters, connection configuration, safe database tests and schema checks, no images in databases. |
-| [Integrations and payments](v0/06-integrations-and-payments.md) | Provider messages, ownership of authorization checks, never delivering a paid service without payment. |
-| [Documentation](v0/07-documentation.md) and [Persian documentation](v0/07a-persian-documentation.md) | Where documentation lives, keeping it in sync with code, writing it from evidence, languages and Persian typography. |
-| [Change workflow](v0/08-change-workflow.md) | What to do before editing, commit hygiene, the handoff and a review checklist. |
+| [Working principles](v0/shared/working-principles.md) | Preserve behavior, stay within scope, follow the local code, ask before departing from a requirement, report honestly, protect secrets. |
+| [Code style and structure](v0/shared/code-style.md) | Readable business sequences, explicit validation, loops and queries in their natural place, error vocabulary, helper and class boundaries, comments. |
+| [API design](v0/backend/api-design.md) | URL style and length, allowed HTTP methods, route prefixes, error contracts, sorting, development-only API documentation. |
+| [Retries and idempotency](v0/shared/retries-and-idempotency.md) | Making retried requests safe: stable keys, atomic claims, replaying results and keeping accepted work alive. |
+| [Data and persistence](v0/backend/data-and-persistence.md) | ID allocation, audit fields, date filters, connection configuration, safe database tests and schema checks, no images in databases. |
+| [Integrations and payments](v0/backend/integrations-and-payments.md) | Provider messages, ownership of authorization checks, never delivering a paid service without payment. |
+| [Documentation](v0/shared/documentation.md) and [Persian documentation](v0/shared/persian-documentation.md) | Where documentation lives, keeping it in sync with code, writing it from evidence, languages and Persian typography. |
+| [Change workflow](v0/shared/change-workflow.md) | What to do before editing, commit hygiene, the handoff and a review checklist. |
 
 ## Adopt it in a project
 
