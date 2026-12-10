@@ -237,6 +237,18 @@ How far an agent may go, and how loudly it should disagree, are project decision
   - running jobs in the web process versus a separate worker process;
   - testing through [TEST-19](v0/testing/backend.md#test-19--test-asynchronous-processing-for-duplicates-order-and-failure).
   - Possible setting: `backend.jobs.hosting` (`in-process` or `separate-worker`).
+- [ ] Caching chapter in the backend part (`backend/caching.md`, rule prefix `CACHE`):
+  - cache only with a measured reason (a slow or costly read, a rate-limited dependency), never by default; record what is cached and why;
+  - where to cache: HTTP caching headers and content delivery networks, an in-process cache, or a shared distributed cache, and the trade-offs of each with several instances;
+  - patterns: cache-aside, read-through, write-through and write-behind, and when each fits;
+  - every entry has an owner, a key scheme with a version and a tenant or user scope, and a time to live; no entry lives forever;
+  - invalidation: which writes evict or update which keys, and how stale data may be for each use, agreed as a requirement;
+  - never cache secrets, or personal data beyond what the privacy requirements allow; never share entries across users or tenants by mistake;
+  - protecting the source: stampede prevention (single flight, early refresh, jittered expiry), negative caching, size limits and eviction policy;
+  - the system still works, more slowly, when the cache is empty or unavailable; the cache is never the only copy of data;
+  - observability: hit rate, latency, size and evictions, with alerts on sudden changes;
+  - testing with the cache on and off, and tests for invalidation and expiry.
+  - Possible setting: `backend.caching.shared` (the shared cache product category, if any).
 - [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
 - [ ] Optional default error format based on RFC 9457 for projects without an established contract.
 - [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).

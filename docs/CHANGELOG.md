@@ -8,6 +8,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - Settings: `requirements.path` (default `requirements`) and `requirements.idPrefix` (default `R`, giving IDs such as `R-0042`).
 - Kinds of work: every task card states the requirement it needs; new requirements-writing card; the feature card requires an agreed requirement and traces acceptance criteria to tests.
 - The review checklist starts with the requirement; the overview, home page and roadmap link the lifecycle part, and M3 is done.
+- Roadmap: a caching chapter in the backend plan.
 
 ## 0.7.0 — 2026-12-10
 
