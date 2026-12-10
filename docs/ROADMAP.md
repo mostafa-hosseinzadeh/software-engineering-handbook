@@ -178,7 +178,7 @@ How far an agent may go, and how loudly it should disagree, are project decision
 Project documentation ([DOC](v0/shared/documentation.md)) is written for the people who build and run the system. **User documentation** (help pages, guides, release notes for users, frequently asked questions) is written for the people who use it, and changes whenever user-visible behavior changes. A developer can therefore tell an agent "update the user documentation" and the settings say exactly what that means:
 
 - **Format:** Markdown (default), AsciiDoc or HTML files; PDF documents; or rows in database tables for help that the application shows and administrators may edit. Text formats are the source of truth wherever possible; PDF and HTML are generated from them instead of edited by hand, so changes can be reviewed as diffs.
-- **Location:** kept in the backend repository by default, next to the behavior they describe, so code and user documentation change in the same commit. Database-held documentation is versioned there too, as seed or migration data ([database change management](#m6--shared-engineering-foundations)).
+- **Location:** kept in the backend repository by default, next to the behavior they describe, so code and user documentation change in the same commit. Database-held documentation is versioned there too, as seed or migration data ([database change management](#m6--shared-engineering-foundations-done)).
 - **Serving:** optionally served by the application itself (a help endpoint or in-app help pages), when the developer selects it; otherwise published separately.
 - **Languages:** the same languages as `documentation.languages` unless the project sets its own.
 

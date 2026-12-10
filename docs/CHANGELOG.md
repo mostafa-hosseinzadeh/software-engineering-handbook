@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Fix a roadmap link to the shared engineering foundations milestone.
 
 ## 0.14.0 — 2026-12-10
 
