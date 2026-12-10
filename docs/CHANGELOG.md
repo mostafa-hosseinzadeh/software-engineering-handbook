@@ -4,8 +4,20 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Working with agents: challenge and autonomy AGT-01 to AGT-05, collaboration and human interaction AGT-06 to AGT-11; settings `agents.challenge`, `autonomy`, `approvalRequiredFor`, `topology`, `maxParallel`, `checkpoints`.
-- Overview, home page, AGENTS.md template and roadmap link the working with agents part.
+Nothing yet.
+
+## 0.22.0 — 2026-12-10
+
+Working with agents: challenge, autonomy and collaboration.
+
+### Working with agents
+
+- Challenge and autonomy AGT-01 to AGT-05: the concern block raised before implementing, which concerns are raised, following decisions, autonomy levels and approvals, and enforcing them with tool permissions, branch protection and gates.
+- Collaboration and human interaction AGT-06 to AGT-11: roles tied to task cards, `single`, `author-reviewer` and `lead-workers` topologies, handoff through shared artifacts, checkpoints, when to ask, and the standard handoff report.
+
+### Settings
+
+- `agents.challenge` (`blocking-only`, `significant` default, `all`), `agents.autonomy` (`advise`, `implement` default, `deliver`), `agents.approvalRequiredFor`, `agents.topology` (`single` default, `author-reviewer`, `lead-workers`), `agents.maxParallel` (default 3), `agents.checkpoints`.
 
 ## 0.21.0 — 2026-12-10
 
