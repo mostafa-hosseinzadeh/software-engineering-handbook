@@ -126,7 +126,7 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | UI and UX design | Prototyping at the right fidelity, prototyping tools and where prototypes live, validating with users | [`frontend/`](v0/frontend/ui-prototyping.md) | Done (UX-01 to UX-04, FE-03, FE-11) |
 | Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done (backend and frontend parts) |
 | Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M8) |
-| Review | Code review practice, review comment taxonomy | `shared/` | Partly done (checklist); planned (M6) |
+| Review | Code review practice, review comment taxonomy | [`shared/`](v0/shared/code-review.md) | Done (M6) |
 | Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | `delivery/` | Planned (M7) |
 | Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | `lifecycle/` | Planned (M9) |
 | Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M9) |
@@ -250,7 +250,7 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Accessibility (WCAG 2.2 level AA by default) and internationalization with right-to-left layouts (FE-17 to FE-21).
 - [x] Performance (Core Web Vitals budgets) and frontend security: cross-site scripting, token storage, content security policy, third-party code (FE-22 to FE-26).
 
-### M6 — Shared engineering foundations
+### M6 — Shared engineering foundations (done)
 
 - [x] Security baseline mapped to OWASP ASVS 5.0 chapters ([SEC-01 to SEC-07](v0/shared/security.md)) and the `security.asvsLevel` setting.
 - [x] Configuration and secrets, dependency management ([CONF and DEP](v0/shared/configuration-and-dependencies.md)), error handling across boundaries ([ERR](v0/shared/error-handling.md)).
@@ -258,10 +258,10 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Background jobs chapter ([JOB-01 to JOB-08](v0/backend/background-jobs.md)) and the `backend.jobs.hosting` setting.
 - [x] Caching chapter ([CACHE-01 to CACHE-07](v0/backend/caching.md)) and the `backend.caching.layers` setting.
 - [x] Logging chapter ([LOG-01 to LOG-07](v0/backend/logging.md)) and the `backend.logging.sinks` setting.
-- [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
+- [x] Unwanted-change prevention rules and review comment taxonomy ([REV-01 to REV-07](v0/shared/code-review.md), design decision 8).
 - [x] Optional default error format based on RFC 9457 for projects without an established contract (`api.errorFormat`).
-- [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).
-- [ ] Refactoring and legacy modernization chapter: characterization tests, strangler fig, small reversible steps, separating refactoring from behavior changes (design decision 12).
+- [x] Delivery workflow: requirement, plan, change and review, plan settings, verification before "done" ([FLOW-04 and FLOW-05](v0/shared/change-workflow.md), design decisions 9 and 10).
+- [x] Refactoring and legacy modernization chapter ([REF-01 to REF-06](v0/shared/refactoring-and-modernization.md), design decision 12).
 
 ### M7 — Delivery: branching, versioning and DevOps
 

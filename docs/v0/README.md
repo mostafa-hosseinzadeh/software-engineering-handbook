@@ -40,7 +40,9 @@ Each rule has a stable ID (for example `API-03`) that can be cited in plans, rev
 | [Configuration, secrets and dependencies](shared/configuration-and-dependencies.md) | Configuration outside code, secret stores, adding, updating and scanning dependencies |
 | [Error handling across boundaries](shared/error-handling.md) | Expected outcomes versus failures, translating errors, one error format per API, retries, never swallowing errors |
 | [Documentation](shared/documentation.md) and [Persian documentation](shared/persian-documentation.md) | Where documentation lives, keeping it current, writing it from evidence, languages |
-| [Change workflow and review checklist](shared/change-workflow.md) | Before editing, commit hygiene, handoff, review checklist |
+| [Change workflow and review checklist](shared/change-workflow.md) | Before editing, commit hygiene, handoff, requirement to plan to review, verification, review checklist |
+| [Code review and unwanted changes](shared/code-review.md) | Changing only what the task needs, mechanical changes apart, small described changes, labeled comments, review passes, approvals |
+| [Refactoring and modernization](shared/refactoring-and-modernization.md) | Refactoring apart from behavior changes, safety nets, small steps, gradual replacement, explainable changes, technical debt |
 
 **Parts** — read the ones listed in `project.parts`:
 
