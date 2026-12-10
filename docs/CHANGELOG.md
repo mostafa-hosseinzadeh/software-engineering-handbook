@@ -4,9 +4,17 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Adoption kit: templates for `AGENTS.md` (with a corrections section), pull requests, review guides, intent and plan, and task requests (feature, bug fix, refactoring, investigation).
-- Adoption: automated gates GATE-01 to GATE-04 and evaluations EVAL-01 to EVAL-03.
-- Overview, home page, README and roadmap link the adoption kit.
+Nothing yet.
+
+## 0.21.0 — 2026-12-10
+
+Adoption kit: templates, automated gates and evaluations.
+
+### Adoption kit
+
+- Templates: `AGENTS.md` with a corrections section, pull request, review guide, intent and plan, and task requests for features, bug fixes, refactoring and investigations.
+- Automated gates GATE-01 to GATE-04: must-hold rules enforced by tools, checks at every gate from editor to branch protection, fast and explained checks, no silent bypass.
+- Evaluations EVAL-01 to EVAL-03: a small set of real tasks, run whenever instructions change, free of private data.
 
 ## 0.20.0 — 2026-12-10
 
