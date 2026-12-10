@@ -2,7 +2,7 @@
 
 Rules for tests that create disposable databases or validate existing database schemas. Stack-specific mechanisms are in the [stack notes](../stacks/README.md).
 
-## DATA-05 — Database tests: two independent, default-off modes
+## TEST-26 — Database tests: two independent, default-off modes
 
 **Applies when:** adding database tests or schema validation · **Enforcement:** test · **Check:** all four setting combinations behave as specified.
 
@@ -30,7 +30,7 @@ Support two independent Boolean settings, both `false` by default:
 
 Neither setting enables the other. A mode with missing configuration reports a configuration failure rather than using another mode's connection. Verify all four combinations.
 
-## DATA-06 — Maintain a complete, read-only schema test script
+## TEST-27 — Maintain a complete, read-only schema test script
 
 **Applies when:** a project has an application database · **Enforcement:** tool · **Check:** the pipeline runs the schema script and fails on drift.
 
@@ -38,6 +38,6 @@ Every project with an application database keeps a schema test script in its sou
 
 - The same validation runs **manually** (by executing the committed script) and **automatically** in the pipeline, which fails on mismatches, invalid enabled configuration or unavailable metadata. Generating the script or checking its freshness is not the same as running it. A skipped check is reported as skipped, not passed.
 - Coverage is the complete current schema from all applicable models, including inherited and shadow mappings, plus deployment-managed objects outside the ORM: defaults, check constraints, indexes (key order, included columns, filters), views, stored procedures and parameters, functions, triggers and sequences. A column-presence checklist or migration-history check is not a complete schema test.
-- Execution against existing databases is metadata-only under [DATA-05](#data-05--database-tests-two-independent-default-off-modes). It produces a clear aggregate PASS/FAIL plus detailed findings.
+- Execution against existing databases is metadata-only under [TEST-26](#test-26--database-tests-two-independent-default-off-modes). It produces a clear aggregate PASS/FAIL plus detailed findings.
 - Generation is repeatable, and the pipeline detects a stale committed script. A generator may build a reference schema only in a disposable database.
 - Update the script in the same change as any schema change. Never weaken checks to make drift pass.

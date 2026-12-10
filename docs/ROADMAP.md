@@ -190,7 +190,7 @@ How far an agent may go, and how loudly it should disagree, are project decision
 
 - [x] Strategy: classify tests by size and scope, not by ambiguous names; choose a test shape per part and record it in the `testing.shape` setting.
 - [x] Core rules: behavior over implementation, deterministic and isolated tests, synthetic test data, structure and naming, test doubles at boundaries, never weakening tests, regression tests for every bug fix, characterization tests, flaky-test handling, coverage as a signal, when to run each size.
-- [x] Move the database test rules (DATA-05, DATA-06) into this part.
+- [x] Move the database test rules into this part (now TEST-26 and TEST-27).
 - [x] Backend specifics: domain logic, integration with real dependencies, contracts, API behavior, migrations, asynchronous processing.
 - [x] Frontend specifics: user-facing component tests, network fakes and UI states, accessibility, end-to-end journeys, visual regression, localization and right-to-left layouts.
 
@@ -221,7 +221,7 @@ How far an agent may go, and how loudly it should disagree, are project decision
 
 - [ ] Security baseline mapped to OWASP ASVS chapters.
 - [ ] Configuration and secrets, dependency management, error handling across boundaries.
-- [ ] Database change management in the backend repository: every schema change as a versioned migration committed with the code that needs it; never editing a migration that has been applied; expand-and-contract changes so the running version keeps working; data migrations separate from schema migrations; reversible changes or a documented forward fix; migrations reviewed like code, applied by the pipeline to a disposable database first and then promoted through environments; backups before risky changes; seed and reference data versioned; schema test script updated in the same change (DATA-06, TEST-18).
+- [ ] Database change management in the backend repository: every schema change as a versioned migration committed with the code that needs it; never editing a migration that has been applied; expand-and-contract changes so the running version keeps working; data migrations separate from schema migrations; reversible changes or a documented forward fix; migrations reviewed like code, applied by the pipeline to a disposable database first and then promoted through environments; backups before risky changes; seed and reference data versioned; schema test script updated in the same change (TEST-27, TEST-18).
 - [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
 - [ ] Optional default error format based on RFC 9457 for projects without an established contract.
 - [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).

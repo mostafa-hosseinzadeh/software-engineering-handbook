@@ -12,7 +12,7 @@ Keep business logic testable without I/O, and cover it with small tests: every r
 
 **Applies when:** code talks to a database, message broker, cache or file store the project owns · **Enforcement:** test · **Check:** medium tests run against real, disposable instances.
 
-Test queries, transactions, mappings and messaging against a real instance of the same product and version as production, created for the test run and thrown away afterwards ([DATA-05](database.md#data-05--database-tests-two-independent-default-off-modes)). In-memory substitutes behave differently (transactions, constraints, query translation, case sensitivity) and do not prove compatibility. Each test starts from a known state and does not depend on data left by others ([TEST-04](core.md#test-04--make-every-test-deterministic-and-isolated)).
+Test queries, transactions, mappings and messaging against a real instance of the same product and version as production, created for the test run and thrown away afterwards ([TEST-26](database.md#test-26--database-tests-two-independent-default-off-modes)). In-memory substitutes behave differently (transactions, constraints, query translation, case sensitivity) and do not prove compatibility. Each test starts from a known state and does not depend on data left by others ([TEST-04](core.md#test-04--make-every-test-deterministic-and-isolated)).
 
 ## TEST-16 — Verify contracts at service and API boundaries
 
@@ -33,7 +33,7 @@ For each endpoint, test through the HTTP boundary at medium size: the success re
 
 **Applies when:** a change alters the database schema · **Enforcement:** tool + test · **Check:** migrations apply cleanly to a disposable copy and the schema test script passes.
 
-- Apply every migration in the pipeline to a disposable database that starts from the last released schema, and run the schema test script afterwards ([DATA-06](database.md#data-06--maintain-a-complete-read-only-schema-test-script)).
+- Apply every migration in the pipeline to a disposable database that starts from the last released schema, and run the schema test script afterwards ([TEST-27](database.md#test-27--maintain-a-complete-read-only-schema-test-script)).
 - When deployments roll gradually, verify that the previous application version still works against the new schema (expand first, contract later).
 - Test data migrations with representative synthetic data, including empty, null and boundary values ([TEST-05](core.md#test-05--keep-test-data-minimal-explicit-and-synthetic)).
 

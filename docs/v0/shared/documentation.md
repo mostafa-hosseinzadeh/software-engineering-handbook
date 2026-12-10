@@ -15,7 +15,7 @@ The `repositories.documentation` setting names the repository that holds project
 In all layouts:
 
 - Reuse the existing documentation and its organization. Report a conflicting path instead of overwriting it.
-- Executable artifacts stay with the code: database migrations and schema test scripts ([DATA-06](../testing/database.md#data-06--maintain-a-complete-read-only-schema-test-script)) always live in the backend repository.
+- Executable artifacts stay with the code: database migrations and schema test scripts ([TEST-27](../testing/database.md#test-27--maintain-a-complete-read-only-schema-test-script)) always live in the backend repository.
 - Moving documentation between repositories is a separate, explicitly requested migration.
 - Shared standards, such as this handbook, stay in their own repository.
 

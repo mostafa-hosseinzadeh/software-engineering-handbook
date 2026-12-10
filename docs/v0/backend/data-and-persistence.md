@@ -37,7 +37,7 @@ A project with one application database has exactly **one** application connecti
 
 Separate read/write databases require an explicit request from the person responsible for the project. With read replicas, reads that drive current-state decisions must use the authoritative write database; use replicas only where the documented replication lag is acceptable.
 
-## DATA-07 — Keep image content out of databases
+## DATA-05 — Keep image content out of databases
 
 **Applies when:** storing images or generated documents · **Enforcement:** review · **Check:** no image content in database columns or payloads.
 

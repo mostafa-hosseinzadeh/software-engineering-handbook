@@ -4,6 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
+- Rename the database test rules DATA-05 and DATA-06 to TEST-26 and TEST-27, and renumber DATA-07 to DATA-05.
 - DOC-07: draw architecture with the C4 model and design with UML, as text diagrams; new settings `documentation.diagrams.architecture` (`mermaid`, `plantuml`, `structurizr`, `d2`) and `documentation.diagrams.design` (`mermaid`, `plantuml`, `d2`), default `mermaid`.
 - Settings: each repository keeps its own `handbook.settings.json` in its root.
 - Versioning: before 1.0.0, rules, IDs and settings may change in any release without backward compatibility.
