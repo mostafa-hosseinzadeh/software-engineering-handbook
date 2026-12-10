@@ -4,7 +4,7 @@ Some rules in this handbook are tradeoffs that reasonable projects decide differ
 
 ## SET-01 — Where the settings live
 
-Put a file named `handbook.settings.json` in the root of the project's source repository. Start from the [example](handbook.settings.example.json) and validate it against the [JSON schema](handbook.settings.schema.json); the example's `$schema` line lets most editors validate it as you type.
+Put a file named `handbook.settings.json` in the root of **each** repository, so every codebase carries its own settings and anyone who opens it, person or agent, finds them without looking elsewhere. When a project spans several repositories, the shared values (such as `repositories`) are the same in every file, and part-specific values may differ. Start from the [example](handbook.settings.example.json) and validate it against the [JSON schema](handbook.settings.schema.json); the example's `$schema` line lets most editors validate it as you type.
 
 - Every setting is optional. An omitted setting, or a missing file, means the default shown below.
 - Read the file before starting a task. Rules that depend on a setting name it, for example "`api.maxUrlLength`".
@@ -32,6 +32,8 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 | `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](backend/api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
 | `documentation.path` | Folder in the documentation repository (`.` for the whole repository) | `docs` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
 | `documentation.languages` | Non-empty list of BCP 47 tags, primary first | `["en"]` | [DOC-06](shared/documentation.md#doc-06--documentation-languages) |
+| `documentation.diagrams.architecture` | `mermaid`, `plantuml`, `structurizr`, `d2` | `mermaid` | [DOC-07](shared/documentation.md#doc-07--draw-architecture-with-c4-and-design-with-uml-as-text) |
+| `documentation.diagrams.design` | `mermaid`, `plantuml`, `d2` | `mermaid` | [DOC-07](shared/documentation.md#doc-07--draw-architecture-with-c4-and-design-with-uml-as-text) |
 | `codeComments.language` | BCP 47 tag | `en` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
 | `codeComments.policy` | `minimal`, `explain-why`, `document-public-api` | `explain-why` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
 
@@ -94,6 +96,17 @@ Whatever the layout:
 - Requirements, plans, decision records and project documentation live in the documentation repository, under `documentation.path`.
 - Database schema, migrations, seed and reference data and schema test scripts always live in the **backend** repository, next to the code that depends on them.
 - A separate documentation repository is conventionally named after the main repository with a `docs` suffix, for example `shopdocs`.
+
+### Diagrams
+
+The model is fixed (C4 for architecture, UML for design); only the text notation is a choice.
+
+| | `mermaid` (default) | `plantuml` | `structurizr` | `d2` |
+| --- | --- | --- | --- | --- |
+| Renders natively in | GitHub, GitLab, many Markdown tools | Needs a renderer (server, plugin or pipeline step) | Structurizr tools; exports to PlantUML and Mermaid | Needs its own renderer |
+| C4 | Experimental syntax; or flowcharts with C4 conventions | Mature, through the C4-PlantUML library | Built for C4: one model, many consistent views | No dedicated C4 support; drawn by convention |
+| UML | Sequence, state, class, entity-relationship; activity as flowchart | The widest UML coverage | Not for UML (architecture only) | General diagrams, not UML-specific |
+| Choose when | You want zero setup and diagrams that agents write reliably | You need full UML or mature C4 and can run a renderer | Several teams share one architecture model that must stay consistent | The team already uses it |
 
 ### Comment policy
 

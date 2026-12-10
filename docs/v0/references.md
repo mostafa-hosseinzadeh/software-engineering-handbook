@@ -61,3 +61,9 @@ External sources consulted while designing and extending this handbook. They inf
 ## Documentation
 
 - **Diátaxis** — <https://diataxis.fr/>. Separating tutorials, how-to guides, reference and explanation; used to separate short rules (reference) from their rationale (explanation).
+- [The C4 model](https://c4model.com/) — context, container, component and code views for software architecture.
+- [Mermaid C4 diagrams](https://mermaid.js.org/syntax/c4.html) — C4 syntax in Mermaid, marked experimental.
+- [C4-PlantUML](https://github.com/plantuml-stdlib/C4-PlantUML) — C4 macros for PlantUML.
+- [Structurizr DSL](https://docs.structurizr.com/dsl) — one architecture model as code, rendered into many consistent views.
+- [D2](https://d2lang.com/) — a text-to-diagram language.
+- [arc42](https://arc42.org/overview) — a twelve-section template for architecture documentation.

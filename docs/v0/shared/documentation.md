@@ -80,3 +80,32 @@ Adapt depth to the audience: product readers need rules and acceptance criteria;
 Write documentation in the languages listed in `documentation.languages` (default `["en"]`). The first language is the primary one: write and review new content there first. Every other listed language is a maintained translation, updated in the same change as the primary text; if a translation cannot be updated, mark the affected section as outdated and record the gap instead of leaving it silently stale.
 
 Keep translations structurally aligned: the same headings, rule and scenario numbers, tables and examples, so a reader can move between languages. Preserve technical identifiers, code and product meaning in every language. For Persian (`fa`), also apply [Persian documentation](persian-documentation.md).
+
+## DOC-07 — Draw architecture with C4 and design with UML, as text
+
+**Applies when:** documenting architecture or software design · **Enforcement:** review · **Check:** each diagram is text in the configured notation, follows C4 or UML, and matches the code.
+
+**Architecture uses the [C4 model](https://c4model.com/).** Draw only the levels that add information:
+
+| Level | When |
+| --- | --- |
+| System context | Always, one per system: the system, its users and the systems it talks to |
+| Container | When the system has more than one deployable unit or data store |
+| Component | Only for containers whose inside is hard to understand from the code layout |
+| Code | Skip; the code is the source of truth |
+
+Add dynamic views (a numbered flow across containers) and deployment views when they answer a real question.
+
+**Design uses UML,** limited to the diagram types that say what code does not show at a glance: sequence diagrams for interactions across components or services, state diagrams for entity lifecycles, activity diagrams for business processes with branches, and class diagrams for the main domain concepts and their relationships, not every class. Database structure uses entity-relationship diagrams.
+
+**Write diagrams as text,** in the notation set by `documentation.diagrams.architecture` and `documentation.diagrams.design` ([settings](../settings.md#diagrams); default `mermaid`), inside the Markdown document or in a file next to it. Text diagrams are versioned, reviewed as diffs and readable by agents. Exported images may be published, but the text source is committed and is the one that is edited.
+
+Every diagram:
+
+- has a title stating its scope and level, for example "Container view — ordering system";
+- has one purpose and stays small (about 20 elements); split it rather than shrinking the text;
+- names the technology on containers and the protocol on relationships at C4 container level;
+- explains any notation that is not standard C4 or UML in a legend;
+- is updated in the same change as the architecture or design it shows ([DOC-02](#doc-02--synchronize-documentation-with-significant-changes)). A diagram that disagrees with the code is a defect.
+
+Mermaid's C4 syntax is marked experimental and may change between releases: pin the Mermaid version used to render it, or draw C4 views with Mermaid flowcharts that follow the C4 conventions (element type and technology in each box).

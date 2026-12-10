@@ -168,6 +168,23 @@
           "minItems": 1,
           "uniqueItems": true,
           "default": ["en"]
+        },
+        "diagrams": {
+          "description": "Text notation for diagrams (DOC-07). Architecture follows the C4 model and design follows UML whatever the notation.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "architecture": {
+              "description": "Notation for C4 architecture diagrams.",
+              "enum": ["mermaid", "plantuml", "structurizr", "d2"],
+              "default": "mermaid"
+            },
+            "design": {
+              "description": "Notation for UML design and entity-relationship diagrams.",
+              "enum": ["mermaid", "plantuml", "d2"],
+              "default": "mermaid"
+            }
+          }
         }
       }
     },

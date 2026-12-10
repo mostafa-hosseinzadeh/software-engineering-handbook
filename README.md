@@ -12,7 +12,7 @@ The site keeps one folder per major version (`docs/v0/` for 0.x, `docs/v1/` once
 
 ## Using it in a project
 
-1. Copy [`handbook.settings.example.json`](docs/v0/handbook.settings.example.json) to `handbook.settings.json` in the root of your project and adjust the tradeoffs (URL style and length, allowed HTTP methods, documentation location and languages, code comments). See [Project settings](docs/v0/settings.md) for every option.
+1. Copy [`handbook.settings.example.json`](docs/v0/handbook.settings.example.json) to `handbook.settings.json` in the root of each of your repositories and adjust the tradeoffs (URL style and length, allowed HTTP methods, documentation location and languages, code comments). See [Project settings](docs/v0/settings.md) for every option.
 2. Point both your contributors and your agents at the same version, for example in the project's `CONTRIBUTING.md` and `AGENTS.md`:
 
 ```text

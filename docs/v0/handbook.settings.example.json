@@ -31,7 +31,11 @@
   },
   "documentation": {
     "path": "docs",
-    "languages": ["en"]
+    "languages": ["en"],
+    "diagrams": {
+      "architecture": "mermaid",
+      "design": "mermaid"
+    }
   },
   "codeComments": {
     "language": "en",
