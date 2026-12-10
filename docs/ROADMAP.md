@@ -294,6 +294,7 @@ Project documentation ([DOC](v0/shared/documentation.md)) is written for the peo
 ### M9 — Agent efficiency and adoption kit
 
 - [ ] Generate the rule index (Markdown and JSON) from the chapters, with a CI check that it is current.
+- [ ] Handbook cheatsheet: one page, printable, generated from the chapters like the rule index: each rule's ID and one-line summary grouped by part, the task types with what each may change, the settings with their defaults, the review checklist in short form, and the order of precedence. For people it is a quick reminder; for agents it is the cheapest starting point, from which they open full rules by ID only when needed.
 - [ ] Adoption kit: `AGENTS.md` template that points to the settings and the rule index, with a "corrections" section for repeated mistakes; review guide template (review passes, blocking versus nit, nit cap); pull request template with the checklist; intent and plan templates; architecture decision record template.
 - [ ] Task request templates for common work (feature, bug fix, refactoring, investigation), so requests to agents state scope, constraints and done criteria up front.
 - [ ] Guidance on turning must-hold rules into automated gates (pre-commit checks, agent hooks, CI), since written instructions are advisory.
