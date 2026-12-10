@@ -256,27 +256,8 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [ ] Configuration and secrets, dependency management, error handling across boundaries.
 - [x] Database change management in the backend repository ([DBC-01 to DBC-07](v0/backend/database-changes.md)).
 - [x] Background jobs chapter ([JOB-01 to JOB-08](v0/backend/background-jobs.md)) and the `backend.jobs.hosting` setting.
-- [ ] Caching chapter in the backend part (`backend/caching.md`, rule prefix `CACHE`):
-  - cache only with a measured reason (a slow or costly read, a rate-limited dependency), never by default; record what is cached and why;
-  - where to cache: HTTP caching headers and content delivery networks, an in-process cache, or a shared distributed cache, and the trade-offs of each with several instances;
-  - patterns: cache-aside, read-through, write-through and write-behind, and when each fits;
-  - every entry has an owner, a key scheme with a version and a tenant or user scope, and a time to live; no entry lives forever;
-  - invalidation: which writes evict or update which keys, and how stale data may be for each use, agreed as a requirement;
-  - never cache secrets, or personal data beyond what the privacy requirements allow; never share entries across users or tenants by mistake;
-  - protecting the source: stampede prevention (single flight, early refresh, jittered expiry), negative caching, size limits and eviction policy;
-  - the system still works, more slowly, when the cache is empty or unavailable; the cache is never the only copy of data;
-  - observability: hit rate, latency, size and evictions, with alerts on sudden changes;
-  - testing with the cache on and off, and tests for invalidation and expiry.
-  - Possible setting: `backend.caching.shared` (the shared cache product category, if any).
-- [ ] Logging chapter in the backend part (`backend/logging.md`, rule prefix `LOG`):
-  - structured logs (key-value fields, not formatted sentences), consistent field names, levels with agreed meanings, and a correlation ID on every entry;
-  - what to log: requests at boundaries, decisions and state changes that matter to operators, and each error once, where it is handled; what never to log: secrets, tokens, full card numbers, and personal data beyond what the privacy requirements allow;
-  - sinks and their trade-offs: the console or standard output (for containers and platforms that collect it), **files** (rotation by size and time, retention, file permissions, disk-full behavior), **database tables** (a separate connection and table outside business transactions, size limits and cleanup, indexes for the queries operators run, never the only sink for errors), syslog or the system journal, and central platforms: OpenTelemetry collectors, Elasticsearch or OpenSearch, Grafana Loki, Seq, Splunk, Datadog and the cloud providers' log services;
-  - writing asynchronously with bounded buffers, so a slow or failing sink never blocks or breaks a request, and a fallback sink for the logger's own failures;
-  - retention and deletion per environment and per legal need, sampling for high-volume debug logs, and keeping audit logs (who did what) separate from diagnostic logs;
-  - configuring levels and sinks per environment without code changes;
-  - testing that important events are logged and that sensitive fields are masked.
-  - Possible setting: `backend.logging.sinks` (list of `console`, `file`, `database`, `syslog`, `opentelemetry`, `elasticsearch`, `loki`, `seq`, `splunk`, `datadog`, `cloud`).
+- [x] Caching chapter ([CACHE-01 to CACHE-07](v0/backend/caching.md)) and the `backend.caching.layers` setting.
+- [x] Logging chapter ([LOG-01 to LOG-07](v0/backend/logging.md)) and the `backend.logging.sinks` setting.
 - [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
 - [ ] Optional default error format based on RFC 9457 for projects without an established contract.
 - [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).

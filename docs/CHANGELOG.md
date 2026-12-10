@@ -6,6 +6,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 - Backend caching: CACHE-01 to CACHE-07 (measured reason, deliberate layer and pattern, scoped and versioned keys with expiry, invalidation with the write, nothing that must not leak, stampede protection, working without the cache and monitoring it); setting `backend.caching.layers`.
 - Backend logging: LOG-01 to LOG-07 (structured logs, level meanings, boundaries and each error once, no secrets, sinks that cannot hurt the application, per-environment configuration and retention, separate audit logs); setting `backend.logging.sinks`.
+- Overview, home page and roadmap link the caching and logging chapters.
 
 ## 0.11.0 — 2026-12-10
 
