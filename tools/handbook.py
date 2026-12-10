@@ -29,6 +29,7 @@ PART_ORDER = [
     ("testing", "Testing"),
     ("delivery", "Delivery"),
     ("operations", "Operations"),
+    ("adoption", "Adoption"),
 ]
 
 # Which settings select a page. Pages not listed always apply to their part.

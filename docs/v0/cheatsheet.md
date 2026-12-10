@@ -402,6 +402,16 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 - [INC-05](operations/incident-management.md#inc-05--review-every-serious-incident-without-blame) Review every serious incident without blame
 - [INC-06](operations/incident-management.md#inc-06--track-follow-up-actions-to-completion) Track follow-up actions to completion
 
+### Adoption
+
+- [GATE-01](adoption/automated-gates.md#gate-01--enforce-must-hold-rules-with-tools-not-instructions) Enforce must-hold rules with tools, not instructions
+- [GATE-02](adoption/automated-gates.md#gate-02--run-checks-at-every-gate-from-fastest-to-strictest) Run checks at every gate, from fastest to strictest
+- [GATE-03](adoption/automated-gates.md#gate-03--keep-gates-fast-reliable-and-explained) Keep gates fast, reliable and explained
+- [GATE-04](adoption/automated-gates.md#gate-04--never-bypass-a-gate-silently) Never bypass a gate silently
+- [EVAL-01](adoption/evaluations.md#eval-01--keep-a-small-set-of-real-tasks-with-known-good-results) Keep a small set of real tasks with known good results
+- [EVAL-02](adoption/evaluations.md#eval-02--run-the-evaluation-when-instructions-change) Run the evaluation when instructions change
+- [EVAL-03](adoption/evaluations.md#eval-03--keep-evaluation-tasks-free-of-private-data-and-current) Keep evaluation tasks free of private data and current
+
 ## Settings and defaults
 
 | Setting | Default |

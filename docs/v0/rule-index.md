@@ -496,3 +496,18 @@ Every rule in version 0.20.0, one line each: its ID, what it says, and when it a
 - [INC-04](operations/incident-management.md#inc-04--communicate-early-regularly-and-honestly) Communicate early, regularly and honestly. *When:* an incident affects users or other teams
 - [INC-05](operations/incident-management.md#inc-05--review-every-serious-incident-without-blame) Review every serious incident without blame. *When:* a SEV1 or SEV2 incident is resolved, or a smaller one could have been worse
 - [INC-06](operations/incident-management.md#inc-06--track-follow-up-actions-to-completion) Track follow-up actions to completion. *When:* a post-incident review produces actions
+
+## Adoption
+
+### [Automated gates](adoption/automated-gates.md)
+
+- [GATE-01](adoption/automated-gates.md#gate-01--enforce-must-hold-rules-with-tools-not-instructions) Enforce must-hold rules with tools, not instructions. *When:* a rule must hold for every change, or a review comment repeats (REV-07)
+- [GATE-02](adoption/automated-gates.md#gate-02--run-checks-at-every-gate-from-fastest-to-strictest) Run checks at every gate, from fastest to strictest. *When:* setting up a repository's checks
+- [GATE-03](adoption/automated-gates.md#gate-03--keep-gates-fast-reliable-and-explained) Keep gates fast, reliable and explained. *When:* a check is added or changed
+- [GATE-04](adoption/automated-gates.md#gate-04--never-bypass-a-gate-silently) Never bypass a gate silently. *When:* a check blocks a change
+
+### [Evaluations](adoption/evaluations.md)
+
+- [EVAL-01](adoption/evaluations.md#eval-01--keep-a-small-set-of-real-tasks-with-known-good-results) Keep a small set of real tasks with known good results. *When:* agents do regular work in a repository
+- [EVAL-02](adoption/evaluations.md#eval-02--run-the-evaluation-when-instructions-change) Run the evaluation when instructions change. *When:* `AGENTS.md`, the settings, templates, the handbook version or the agent tool changes
+- [EVAL-03](adoption/evaluations.md#eval-03--keep-evaluation-tasks-free-of-private-data-and-current) Keep evaluation tasks free of private data and current. *When:* maintaining the evaluation set

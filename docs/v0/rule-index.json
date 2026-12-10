@@ -3487,6 +3487,83 @@
       "enforcement": "review",
       "check": "each action has an owner, a due date and a task; open actions are reviewed regularly.",
       "selectedBy": ""
+    },
+    {
+      "id": "GATE-01",
+      "title": "Enforce must-hold rules with tools, not instructions",
+      "part": "adoption",
+      "page": "adoption/automated-gates.md",
+      "anchor": "gate-01--enforce-must-hold-rules-with-tools-not-instructions",
+      "appliesWhen": "a rule must hold for every change, or a review comment repeats (REV-07)",
+      "enforcement": "tool",
+      "check": "each must-hold rule maps to a check that fails the change, at the earliest gate that can run it.",
+      "selectedBy": ""
+    },
+    {
+      "id": "GATE-02",
+      "title": "Run checks at every gate, from fastest to strictest",
+      "part": "adoption",
+      "page": "adoption/automated-gates.md",
+      "anchor": "gate-02--run-checks-at-every-gate-from-fastest-to-strictest",
+      "appliesWhen": "setting up a repository's checks",
+      "enforcement": "tool",
+      "check": "the same checks run locally, in agent hooks where agents work, and in CI; CI is the gate that cannot be skipped.",
+      "selectedBy": ""
+    },
+    {
+      "id": "GATE-03",
+      "title": "Keep gates fast, reliable and explained",
+      "part": "adoption",
+      "page": "adoption/automated-gates.md",
+      "anchor": "gate-03--keep-gates-fast-reliable-and-explained",
+      "appliesWhen": "a check is added or changed",
+      "enforcement": "review",
+      "check": "the check is deterministic, its failure message says what to fix and cites the rule ID, and the fast gates stay fast.",
+      "selectedBy": ""
+    },
+    {
+      "id": "GATE-04",
+      "title": "Never bypass a gate silently",
+      "part": "adoption",
+      "page": "adoption/automated-gates.md",
+      "anchor": "gate-04--never-bypass-a-gate-silently",
+      "appliesWhen": "a check blocks a change",
+      "enforcement": "review",
+      "check": "no change skips hooks or disables checks without a recorded reason and approval.",
+      "selectedBy": ""
+    },
+    {
+      "id": "EVAL-01",
+      "title": "Keep a small set of real tasks with known good results",
+      "part": "adoption",
+      "page": "adoption/evaluations.md",
+      "anchor": "eval-01--keep-a-small-set-of-real-tasks-with-known-good-results",
+      "appliesWhen": "agents do regular work in a repository",
+      "enforcement": "review",
+      "check": "the repository has an evaluation set of at least five tasks covering its common task types, each with acceptance checks.",
+      "selectedBy": ""
+    },
+    {
+      "id": "EVAL-02",
+      "title": "Run the evaluation when instructions change",
+      "part": "adoption",
+      "page": "adoption/evaluations.md",
+      "anchor": "eval-02--run-the-evaluation-when-instructions-change",
+      "appliesWhen": "`AGENTS.md`, the settings, templates, the handbook version or the agent tool changes",
+      "enforcement": "review",
+      "check": "the change's pull request reports the evaluation results before and after.",
+      "selectedBy": ""
+    },
+    {
+      "id": "EVAL-03",
+      "title": "Keep evaluation tasks free of private data and current",
+      "part": "adoption",
+      "page": "adoption/evaluations.md",
+      "anchor": "eval-03--keep-evaluation-tasks-free-of-private-data-and-current",
+      "appliesWhen": "maintaining the evaluation set",
+      "enforcement": "review",
+      "check": "tasks use synthetic data, and the set is reviewed when the code or the common kinds of work change.",
+      "selectedBy": ""
     }
   ]
 }
