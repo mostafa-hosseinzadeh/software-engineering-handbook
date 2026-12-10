@@ -11,6 +11,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - Add kinds of work: project stage guidance, rules WORK-01 to WORK-06, and cards for change tasks (feature, bug fix, hotfix, refactoring, maintenance, modernization).
 - Add knowledge-task cards: code comprehension, business documentation, research, evaluation, analysis, design and planning, prototype.
 - Give every rule a card header: when it applies, how it is enforced and how it is checked.
+- Rewrite the overview with reading paths by role, project stage and task type; add placeholder pages for the planned frontend, architecture and testing parts; update the home page.
 - GEN-11 (new): plan large tasks and implement them gradually in small, complete steps.
 - Add a references page listing the external sources behind the handbook's structure and rules, including AI-native delivery and modernization sources.
 - Add a roadmap to 1.0: shared, backend and frontend parts, architecture styles, testing, an AI-native delivery lifecycle, refactoring and modernization, ways of using the handbook per project stage and task type, and lower reading cost for agents.

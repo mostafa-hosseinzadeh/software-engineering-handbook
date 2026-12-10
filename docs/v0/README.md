@@ -10,24 +10,45 @@ This handbook is one set of guidelines for everyone who changes software: engine
 
 ## How to use it
 
-1. Read [Working principles](shared/working-principles.md) once. They apply to every change.
-2. Read the project's `handbook.settings.json` ([Project settings](settings.md)). It records the tradeoffs the project chose, such as URL style, allowed HTTP methods, documentation location and languages, and comment policy. Without the file, the defaults apply.
-3. Before a task, open the chapters that match what you are changing. Each rule has a stable ID (for example `API-03`) so it can be cited in reviews, commits and agent instructions.
-4. Before you finish, walk through the [change workflow and review checklist](shared/change-workflow.md).
+1. Read the project's `handbook.settings.json` ([Project settings](settings.md)). It says the project's stage, which parts apply, its architecture and its tradeoffs. Without the file, the defaults apply.
+2. Read [Working principles](shared/working-principles.md) once. They apply to all work.
+3. For each task, name the task type and open its card in [Kinds of work](work/README.md). The card lists the rules to read for that task, what may change and when the task is done.
+4. Before you finish a change, walk through the [change workflow and review checklist](shared/change-workflow.md).
 
-| Chapter | Read it when you change… |
+Each rule has a stable ID (for example `API-03`) that can be cited in plans, reviews, commits and agent instructions.
+
+## Reading paths
+
+| You are… | Read |
 | --- | --- |
-| [Project settings](settings.md) | The tradeoffs a project selects; read it with the project's `handbook.settings.json` |
-| [1. Working principles](shared/working-principles.md) | Anything |
-| [2. Code style and structure](shared/code-style.md) | Any source code |
-| [3. API design](backend/api-design.md) | Routes, HTTP methods, request/response contracts, API documentation |
-| [4. Retries, idempotency and operation lifetime](shared/retries-and-idempotency.md) | Endpoints that clients may retry, long-running or side-effecting operations |
-| [5. Data and persistence](backend/data-and-persistence.md) | Entities, IDs, queries, filters, connection configuration, database tests, stored content |
-| [6. Integrations and payments](backend/integrations-and-payments.md) | External providers, provider messages, authorization ownership, paid fulfilment |
-| [7. Documentation](shared/documentation.md) | Project documentation |
-| [7a. Persian documentation](shared/persian-documentation.md) | Documentation written in Persian |
-| [8. Change workflow and review checklist](shared/change-workflow.md) | Before every commit and handoff |
-| [References](references.md) | External sources behind the handbook's structure and rules |
+| Starting a task | The project settings, the task's [card](work/README.md) and the rules it lists |
+| Reviewing a change | The task's card (its scope and review focus), then the [review checklist](shared/change-workflow.md#review-checklist) |
+| An AI agent | The same as a human in the same role. Read only what the settings and the task's card select; open other rules by ID when the card or the code points to them |
+| Setting up a new project | [Project settings](settings.md), [WORK-03](work/README.md#work-03--greenfield-establish-conventions-first), then the parts the project uses |
+| Adopting the handbook in an existing project | [Project settings](settings.md), [WORK-04](work/README.md#work-04--brownfield-understand-before-changing-record-gaps) |
+
+## Contents
+
+**Shared** — applies to every project:
+
+| Chapter | Covers |
+| --- | --- |
+| [Working principles](shared/working-principles.md) | Scope, behavior preservation, honesty, secrets, right-sized solutions, planning large tasks |
+| [Code style and structure](shared/code-style.md) | Readable sequences, validation, loops and queries, error vocabulary, helpers, classes, comments |
+| [Retries, idempotency and operation lifetime](shared/retries-and-idempotency.md) | Making retried operations safe on both sides of an API |
+| [Documentation](shared/documentation.md) and [Persian documentation](shared/persian-documentation.md) | Where documentation lives, keeping it current, writing it from evidence, languages |
+| [Change workflow and review checklist](shared/change-workflow.md) | Before editing, commit hygiene, handoff, review checklist |
+
+**Parts** — read the ones listed in `project.parts`:
+
+| Part | Chapters |
+| --- | --- |
+| Backend | [API design](backend/api-design.md), [Data and persistence](backend/data-and-persistence.md), [Integrations and payments](backend/integrations-and-payments.md) |
+| [Frontend](frontend/README.md) | Planned |
+| [Architecture](architecture/README.md) | Planned; sections are selected by `architecture.style` and `architecture.patterns` |
+| [Testing](testing/README.md) | Planned; database test rules are currently in Data and persistence |
+
+**Supporting pages:** [Kinds of work](work/README.md), [Project settings](settings.md), [Stack notes](stacks/README.md), [References](references.md), [Roadmap](../ROADMAP.md).
 
 ## Order of precedence
 

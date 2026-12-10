@@ -17,7 +17,7 @@ This handbook writes those rules down so that they are:
 
 | Chapter | What you will find |
 | --- | --- |
-| [Working principles](v0/shared/working-principles.md) | Preserve behavior, stay within scope, follow the local code, ask before departing from a requirement, report honestly, protect secrets. |
+| [Working principles](v0/shared/working-principles.md) | Preserve behavior, stay within scope, follow the local code, ask before departing from a requirement, report honestly, protect secrets, right-size solutions, plan large tasks. |
 | [Code style and structure](v0/shared/code-style.md) | Readable business sequences, explicit validation, loops and queries in their natural place, error vocabulary, helper and class boundaries, comments. |
 | [API design](v0/backend/api-design.md) | URL style and length, allowed HTTP methods, route prefixes, error contracts, sorting, development-only API documentation. |
 | [Retries and idempotency](v0/shared/retries-and-idempotency.md) | Making retried requests safe: stable keys, atomic claims, replaying results and keeping accepted work alive. |
@@ -25,12 +25,15 @@ This handbook writes those rules down so that they are:
 | [Integrations and payments](v0/backend/integrations-and-payments.md) | Provider messages, ownership of authorization checks, never delivering a paid service without payment. |
 | [Documentation](v0/shared/documentation.md) and [Persian documentation](v0/shared/persian-documentation.md) | Where documentation lives, keeping it in sync with code, writing it from evidence, languages and Persian typography. |
 | [Change workflow](v0/shared/change-workflow.md) | What to do before editing, commit hygiene, the handoff and a review checklist. |
+| [Kinds of work](v0/work/README.md) | Greenfield versus brownfield projects, and a one-page card per task type: features, bug fixes, hotfixes, refactoring, maintenance, modernization, code comprehension, business documentation, research, evaluation, analysis, design and planning, prototypes. |
+| Frontend, architecture and testing | [Planned](ROADMAP.md): framework-independent frontend rules, architecture styles from monolith to microservices with event-driven, CQRS and event sourcing patterns, and a testing strategy. |
 
 ## Adopt it in a project
 
 1. Read the [overview](v0/README.md) for how to use the handbook and which guidance wins when rules conflict.
-2. Copy the [example settings file](v0/handbook.settings.example.json) to `handbook.settings.json` in the root of your project. Use it to choose your tradeoffs: URL style and length, allowed HTTP methods, where documentation lives and in which languages, and how code is commented. The [settings reference](v0/settings.md) explains every option, and a [JSON schema](v0/handbook.settings.schema.json) lets editors check the file as you type.
-3. Point both your contributors and your agents at the same handbook, for example in the project's `CONTRIBUTING.md` and `AGENTS.md`:
+2. Copy the [example settings file](v0/handbook.settings.example.json) to `handbook.settings.json` in the root of your project. Use it to describe the project (greenfield or brownfield, backend and frontend parts, architecture style, stack notes) and to choose your tradeoffs: URL style and length, allowed HTTP methods, where documentation lives and in which languages, and how code is commented. The [settings reference](v0/settings.md) explains every option, and a [JSON schema](v0/handbook.settings.schema.json) lets editors check the file as you type.
+3. For each task, start from its [card](v0/work/README.md): it lists the rules to read, what may change and when the task is done.
+4. Point both your contributors and your agents at the same handbook, for example in the project's `CONTRIBUTING.md` and `AGENTS.md`:
 
 ```text
 Follow the Software Engineering Handbook 0.x with the settings in handbook.settings.json:
