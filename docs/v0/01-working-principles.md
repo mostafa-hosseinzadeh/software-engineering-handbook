@@ -37,3 +37,28 @@ Never commit credentials, connection strings with secrets, tokens or production 
 ## GEN-09 — Keep guidance self-contained
 
 Documentation and instructions should be usable without access to private systems. When a guideline depends on external material, include the relevant content locally with its source rather than only linking to it.
+
+## GEN-10 — Fit the solution to the problem: neither over-engineered nor over-simplified
+
+Build the simplest solution that meets **all** known requirements, including the non-functional ones (correctness, security, performance, reliability, maintainability), and no more.
+
+**Over-engineering** adds cost the problem does not need. Avoid:
+
+- abstractions, extension points or configuration for cases nobody has asked for;
+- generic frameworks, base classes or plugin systems built for a single use;
+- design patterns, layers or distribution (extra services, queues, caches) without a present need;
+- optimizing before measuring.
+
+**Over-simplification** leaves out what the problem does need. Avoid:
+
+- handling only the happy path while ignoring known error, boundary, concurrency or retry cases;
+- hard-coding values or behavior that are already known to vary;
+- skipping validation, authorization, tests or documentation that the change requires;
+- copying a solution that worked elsewhere without checking that its assumptions hold here.
+
+Heuristics:
+
+- Design for today's requirements and for change that has concrete evidence (a planned feature, a known second use). Keep the code easy to change rather than predicting the future.
+- Extract an abstraction when the third real use appears, not the first.
+- State the main tradeoff in the plan or change description: what was deliberately left out and why.
+- Reviewers ask two questions: "Which requirement needs this?" (over-engineering) and "Which known case breaks this?" (over-simplification).
