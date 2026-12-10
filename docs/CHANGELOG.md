@@ -8,6 +8,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - Settings: add `testing.shape` per part (`pyramid` or `trophy`; defaults: backend `pyramid`, frontend `trophy`).
 - Backend testing rules TEST-14 to TEST-19: domain logic, integration with real dependencies, contracts, API behavior, migrations, asynchronous processing.
 - Frontend testing rules TEST-20 to TEST-25: user-facing component tests, network boundaries and UI states, accessibility, end-to-end journeys, visual regression, localization and right-to-left layouts.
+- Move the database test rules DATA-05 and DATA-06 into the testing part; their IDs are unchanged.
 
 ## 0.4.0 — 2026-12-10
 

@@ -15,7 +15,7 @@ The `documentation.location` setting ([settings](../settings.md)) decides where 
 In both cases:
 
 - Reuse the existing documentation and its organization. Report a conflicting path instead of overwriting it.
-- Executable artifacts such as schema test scripts ([DATA-06](../backend/data-and-persistence.md#data-06--maintain-a-complete-read-only-schema-test-script)) always stay in the source repository with the code.
+- Executable artifacts such as schema test scripts ([DATA-06](../testing/database.md#data-06--maintain-a-complete-read-only-schema-test-script)) always stay in the source repository with the code.
 - Moving documentation between locations is a separate, explicitly requested migration.
 - Shared standards, such as this handbook, stay in their own repository.
 
