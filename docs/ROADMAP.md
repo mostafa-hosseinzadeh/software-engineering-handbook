@@ -304,15 +304,15 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Measure the token cost of each project profile's required reading and publish it ([reading cost](v0/reading-cost.md)).
 - [ ] Bring the rule index under the 8,000-token target of design decision 5 (it is about 16,000 tokens with 324 rules; see [reading cost](v0/reading-cost.md)), for example with a shorter index per project profile.
 
-### M11 — Working with agents: challenge, autonomy and collaboration
+### M11 — Working with agents: challenge, autonomy and collaboration (done)
 
 - [x] Rules for challenging decisions ([AGT-01 to AGT-03](v0/agents/challenge-and-autonomy.md)): when to raise a concern, the concern block format, where it is shown (conversation and pull request), the always-raised categories, and not re-raising decided points. Setting `agents.challenge` (`blocking-only`, `significant`, `all`).
 - [x] Rules for autonomy ([AGT-04](v0/agents/challenge-and-autonomy.md#agt-04--act-only-within-the-configured-autonomy)): the three action levels and the actions that always stay with people. Settings `agents.autonomy` (`advise`, `implement`, `deliver`) and `agents.approvalRequiredFor` (list of change types).
 - [x] Roles and topologies ([AGT-06 to AGT-08](v0/agents/collaboration.md)): role definitions linked to task cards, the `single`, `author-reviewer` and `lead-workers` topologies with when each pays off, and handoff artifacts. Settings `agents.topology` and `agents.maxParallel`.
 - [x] Human interaction ([AGT-09 to AGT-11](v0/agents/collaboration.md#agt-09--stop-at-the-configured-checkpoints)): default checkpoints, ask-or-assume rule, the standard handoff report. Setting `agents.checkpoints`.
 - [x] Guidance ([AGT-05](v0/agents/challenge-and-autonomy.md#agt-05--enforce-autonomy-with-permissions-branch-protection-and-gates)) for mapping these settings onto agent tool permissions, branch protection and pipeline gates.
-- [ ] Export the task cards and roles as agent skills in common tool formats, generated from the handbook rather than written by hand.
-- [ ] Settings inheritance (`extends` a shared settings file; objects merge, lists replace) and per-folder settings for repositories with several codebases (nearest file wins).
+- [x] Export the task cards and roles as [agent skills](v0/adoption/skills.md) in common tool formats, generated from the handbook rather than written by hand.
+- [x] Settings inheritance ([SET-02, SET-03](v0/settings.md#set-02--share-common-settings-with-extends)) (`extends` a shared settings file; objects merge, lists replace) and per-folder settings for repositories with several codebases (nearest file wins).
 
 ### M12 — Pilot and 1.0
 

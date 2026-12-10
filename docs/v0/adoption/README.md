@@ -8,8 +8,9 @@ What a project needs to start using the handbook, for people and agents alike, a
 2. Add an `AGENTS.md` from the [template](templates/agents.md), with the repository's build and test commands.
 3. Add the [pull request template](templates/pull-request.md) and the [review guide](templates/review-guide.md).
 4. Enforce the must-hold rules with [automated gates](automated-gates.md).
-5. Give agents requests in the shape of the [task request templates](templates/task-requests.md).
-6. Build a small [evaluation](evaluations.md) set and run it whenever the instructions change.
+5. Install the handbook's [agent skills](skills.md) in agent tools that support skills.
+6. Give agents requests in the shape of the [task request templates](templates/task-requests.md).
+7. Build a small [evaluation](evaluations.md) set and run it whenever the instructions change.
 
 ## Pages
 
@@ -26,6 +27,7 @@ What a project needs to start using the handbook, for people and agents alike, a
 | [Pull request](templates/pull-request.md) | Describing a change with its requirement, verification, risks and checklist |
 | [Review guide](templates/review-guide.md) | Review passes, comment labels and the nit limit |
 | [Intent and plan](templates/plan.md) | Planning a large task |
+| [Agent skills](skills.md) | The task cards as installable agent skills, generated from the handbook |
 | [Task requests](templates/task-requests.md) | Asking for a feature, bug fix, refactoring or investigation |
 | [Requirement](../lifecycle/templates/requirement.md) | Writing a requirement |
 | [Decision record](../architecture/templates/decision-record.md) | Recording an architecture decision |
