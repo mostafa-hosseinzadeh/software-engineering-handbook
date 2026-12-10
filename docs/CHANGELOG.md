@@ -1,21 +1,32 @@
 # Changelog
 
-All notable changes to the handbook are recorded here. Each version lives in its own folder under `docs/`, and older versions stay available side by side.
+Release notes for the handbook. Changes waiting for the next release are listed under **Unreleased**. The site keeps one folder per major version, holding that major version's latest release: `v0` for 0.x.
+
+## Unreleased
+
+Nothing yet.
 
 ## 0.2.0 — 2026-12-10
 
-- Add project settings: a `handbook.settings.json` file, with an example and a JSON schema, records the tradeoffs a project selects.
-- API-01: URL style is configurable (`short` with `api.maxUrlLength`, default 79, or `long`).
-- API-02: allowed HTTP methods are configurable (`api.allowedHttpMethods`, default `GET` and `POST`).
-- DOC-01: documentation now defaults to the source repository (`documentation.path`, default `docs`); a separate repository with a configurable suffix remains an option.
-- DOC-06: documentation languages are configurable (`documentation.languages`, primary first).
-- CODE-16 (new): code comment language and policy are configurable (`codeComments.language`, `codeComments.policy`).
+Initial release: one set of software engineering guidelines for humans and AI agents alike, with no separate edition for agents.
 
-## 0.1.0 — 2026-12-10
+### Contents
 
-First version of the unified handbook for humans and AI agents.
+- **Working principles** (GEN): preserve behavior, stay in scope, follow the local dialect, treat missing evidence as uncertainty, ask before departing from a requirement, report honestly, protect secrets.
+- **Code style and structure** (CODE): visible business sequences, explicit validation, natural use of loops, queries and fluent APIs, preserved result vocabulary and save ownership, helper and class boundaries, exception handling, local naming and formatting, test conventions, and code comments.
+- **API design** (API): URL style and length, allowed HTTP methods with approval for others, project and version route prefix, error contracts, sorting, development-only API documentation, local-testing inputs, authorization and response metadata.
+- **Retries, idempotency and operation lifetime** (REL): correlating retried attempts, atomic claims before side effects, replaying outcomes through the retry window, keeping accepted work alive, and choosing a workaround.
+- **Data and persistence** (DATA): ID allocation, modification metadata and default list order, date-only filter boundaries, a single application connection, independent database test modes, a complete read-only schema test script, and keeping image content out of databases.
+- **Integrations and payments** (INT): shared provider and validation messages, a single owner for authorization checks, and no paid fulfilment without a verified payment.
+- **Documentation** (DOC) and **Persian documentation** (FA): documentation location and synchronization, resumable reviews, evidence-based writing, languages, and Persian tone, typography, numbers, dates and layout.
+- **Change workflow** (FLOW): preparation, commit hygiene, handoff, and a review checklist.
 
-- Working principles, code style and structure.
-- API design, retries and idempotency, data and persistence, integrations and payments.
-- Project documentation and Persian documentation.
-- Change workflow and review checklist.
+### Project settings
+
+A project records its tradeoffs in `handbook.settings.json`, using the provided example and JSON schema:
+
+- `api.urlStyle` (`short` or `long`) and `api.maxUrlLength` (default 79).
+- `api.allowedHttpMethods` (default `GET` and `POST`).
+- `documentation.location` (default `same-repository`), `documentation.path` and `documentation.separateRepositorySuffix`.
+- `documentation.languages` (primary first, default `en`).
+- `codeComments.language` and `codeComments.policy`.
