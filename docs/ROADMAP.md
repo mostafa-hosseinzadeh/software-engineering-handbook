@@ -128,7 +128,7 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M8) |
 | Review | Code review practice, review comment taxonomy | [`shared/`](v0/shared/code-review.md) | Done (M6) |
 | Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | [`delivery/`](v0/delivery/README.md) | Done (M7); release management and user release notes planned (M9) |
-| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | `lifecycle/` | Planned (M9) |
+| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | [`operations/`](v0/operations/README.md) | Monitoring and observability done; on-call and runbooks planned (M9) |
 | Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M9) |
 | Maintenance and evolution | Technical debt management, dependency hygiene, deprecation, data retention, decommissioning | `lifecycle/`, [task cards](v0/work/README.md) | Partly done (cards) |
 | Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | `lifecycle/` | Planned (M8) |
@@ -284,16 +284,8 @@ When backend and frontend live in separate repositories, the plan also covers th
 ### M9 — Lifecycle: release, operations and retirement
 
 - [ ] Release management: release notes for users, change approval and release communication (branching, versioning and deployment are in M7).
-- [ ] Monitoring and observability chapter (`operations/`, rule prefix `OBS`):
-  - the three signals and how they connect: logs ([LOG](v0/backend/logging.md)), metrics and traces, joined by correlation and trace IDs, preferably through OpenTelemetry;
-  - what to measure: the four golden signals (latency, traffic, errors, saturation) for every service, business metrics for key flows, and job, queue and cache health;
-  - service level indicators and objectives agreed as requirements, with error budgets;
-  - health checks and synthetic checks from outside, so outages are noticed before users report them;
-  - dashboards per service and per business flow, kept with the code;
-  - alerts on symptoms users feel rather than on every cause, each with a severity, an owner and a runbook link; no alert that nobody acts on;
-  - alert channels per severity, including **messenger bots** (for example Slack, Microsoft Teams, Telegram, Mattermost, Discord or Google Chat) that post outage alerts and recoveries to a team channel, next to email, SMS, phone calls and incident platforms;
-  - on-call, escalation and runbooks; capacity and cost monitoring.
-  - Settings: `operations.alerting.channels` (list of `email`, `sms`, `phone-call`, `slack`, `microsoft-teams`, `telegram`, `mattermost`, `discord`, `google-chat`, `webhook`, `incident-platform`) and `operations.alerting.messengerBot` (which messenger posts outage alerts, its channel name, and whether recoveries are posted too).
+- [x] Monitoring and observability chapter ([OBS-01 to OBS-08](v0/operations/monitoring-and-observability.md)) with alert channels and messenger bots (`operations.alerting`).
+- [ ] On-call, escalation and runbooks.
 - [ ] Incident management: severity levels, roles, communication, blameless post-incident reviews with tracked follow-up actions.
 - [ ] Evolution and retirement: technical debt register and paydown, dependency hygiene, deprecation and sunset of APIs and features, data retention and deletion, decommissioning a system.
 - [ ] User documentation chapter (design decision 19): what user documentation covers, writing for users rather than developers, screenshots and examples kept current, updating it in the same change as user-visible behavior, release notes for users, and generating PDF or HTML from text sources.
