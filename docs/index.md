@@ -1,13 +1,52 @@
 # Software Engineering Handbook
 
-One handbook for everyone who changes software — engineers, reviewers and AI agents read and follow the same rules.
+One set of software engineering guidelines for everyone who changes software. Engineers, reviewers and AI coding agents read the same rules, apply them the same way and are reviewed against them. There is no separate edition for agents: when a rule says "ask for approval", an agent asks the person who assigned the task, exactly as a human contributor would.
+
+## Why this handbook
+
+Most teams already have unwritten rules: how an API should look, what makes a retry safe, where documentation lives, what a reviewer checks before approving. When those rules live only in people's heads, every new contributor (human or agent) has to rediscover them, and reviews turn into debates about style instead of correctness.
+
+This handbook writes those rules down so that they are:
+
+- **Shared** — one text for people and agents, so both produce changes the team recognizes.
+- **Citable** — every rule has a stable ID, such as `API-02` or `REL-03`, that can be referenced in reviews, commit messages and agent instructions.
+- **Practical** — each rule says what to do, when it applies, what to check and where its limits are. It favors preserving working behavior and the local style of the code over rewrites.
+- **Configurable** — where reasonable projects choose differently, the choice is a setting rather than a fixed rule.
+
+## What it covers
+
+| Chapter | What you will find |
+| --- | --- |
+| [Working principles](v0/01-working-principles.md) | Preserve behavior, stay within scope, follow the local code, ask before departing from a requirement, report honestly, protect secrets. |
+| [Code style and structure](v0/02-code-style.md) | Readable business sequences, explicit validation, loops and queries in their natural place, error vocabulary, helper and class boundaries, comments. |
+| [API design](v0/03-api-design.md) | URL style and length, allowed HTTP methods, route prefixes, error contracts, sorting, development-only API documentation. |
+| [Retries and idempotency](v0/04-retries-and-idempotency.md) | Making retried requests safe: stable keys, atomic claims, replaying results and keeping accepted work alive. |
+| [Data and persistence](v0/05-data-and-persistence.md) | ID allocation, audit fields, date filters, connection configuration, safe database tests and schema checks, no images in databases. |
+| [Integrations and payments](v0/06-integrations-and-payments.md) | Provider messages, ownership of authorization checks, never delivering a paid service without payment. |
+| [Documentation](v0/07-documentation.md) and [Persian documentation](v0/07a-persian-documentation.md) | Where documentation lives, keeping it in sync with code, writing it from evidence, languages and Persian typography. |
+| [Change workflow](v0/08-change-workflow.md) | What to do before editing, commit hygiene, the handoff and a review checklist. |
+
+## Adopt it in a project
+
+1. Read the [overview](v0/README.md) for how to use the handbook and which guidance wins when rules conflict.
+2. Copy the [example settings file](v0/handbook.settings.example.json) to `handbook.settings.json` in the root of your project. Use it to choose your tradeoffs: URL style and length, allowed HTTP methods, where documentation lives and in which languages, and how code is commented. The [settings reference](v0/settings.md) explains every option, and a [JSON schema](v0/handbook.settings.schema.json) lets editors check the file as you type.
+3. Point both your contributors and your agents at the same handbook, for example in the project's `CONTRIBUTING.md` and `AGENTS.md`:
+
+```text
+Follow the Software Engineering Handbook 0.x with the settings in handbook.settings.json:
+https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/
+```
 
 ## Versions
 
-The site keeps one folder per major version. Each folder always contains the latest release of that major version.
+The handbook uses semantic version numbers. The site keeps one folder per major version, and each folder always contains the latest release of that major version. When 1.0.0 is released, the 0.x line stays available unchanged.
 
 | Major version | Latest release | Status |
 | --- | --- | --- |
 | [0.x](v0/README.md) | 0.2.0 | Current |
 
-See the [changelog](CHANGELOG.md) for release notes.
+The [changelog](CHANGELOG.md) lists the release notes for every version.
+
+## Contributing
+
+The handbook's source is on [GitHub](https://github.com/mostafa-hosseinzadeh/software-engineering-handbook) under the MIT license. Suggestions and corrections are welcome as issues or pull requests.
