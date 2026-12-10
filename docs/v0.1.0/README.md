@@ -1,0 +1,49 @@
+# Software Engineering Handbook — v0.1.0
+
+This handbook is one set of guidelines for everyone who changes software: engineers, reviewers and AI agents. There is no separate edition for people or for agents. Everyone reads the same rules, applies them the same way and is reviewed against them.
+
+## Who this is for
+
+- **Engineers** making or reviewing a change.
+- **AI coding and review agents** acting on a task. An agent follows this handbook exactly as a human contributor does. Where a rule says "ask" or "get approval", an agent asks the person who assigned the task.
+- **Maintainers** of a project that adopts the handbook.
+
+## How to use it
+
+1. Read [Working principles](01-working-principles.md) once. They apply to every change.
+2. Before a task, open the chapters that match what you are changing. Each rule has a stable ID (for example `API-03`) so it can be cited in reviews, commits and agent instructions.
+3. Before you finish, walk through the [change workflow and review checklist](08-change-workflow.md).
+
+| Chapter | Read it when you change… |
+| --- | --- |
+| [1. Working principles](01-working-principles.md) | Anything |
+| [2. Code style and structure](02-code-style.md) | Any source code |
+| [3. API design](03-api-design.md) | Routes, HTTP methods, request/response contracts, API documentation |
+| [4. Retries, idempotency and operation lifetime](04-retries-and-idempotency.md) | Endpoints that clients may retry, long-running or side-effecting operations |
+| [5. Data and persistence](05-data-and-persistence.md) | Entities, IDs, queries, filters, connection configuration, database tests, stored content |
+| [6. Integrations and payments](06-integrations-and-payments.md) | External providers, provider messages, authorization ownership, paid fulfilment |
+| [7. Documentation](07-documentation.md) | Project documentation |
+| [7a. Persian documentation](07a-persian-documentation.md) | Documentation written in Persian |
+| [8. Change workflow and review checklist](08-change-workflow.md) | Before every commit and handoff |
+
+## Order of precedence
+
+When guidance conflicts, apply it in this order:
+
+1. **Correctness, security and data safety.** No rule here justifies a defect, a vulnerability or data loss.
+2. **The task's explicit scope and the requester's explicit instructions.**
+3. **Project-specific instructions** that a project documents for itself (for example its own `AGENTS.md`, `CONTRIBUTING.md` or architecture notes).
+4. **This handbook.**
+5. **The surrounding code's established conventions**, for anything this handbook does not decide.
+
+Report a material conflict instead of silently choosing one side.
+
+## Wording
+
+- **Must / must not**: a requirement. A departure needs an explicit reason in the change description.
+- **Should / should not**: the default. Depart from it when the local context gives a concrete reason.
+- **May**: allowed, not required.
+
+## Versioning
+
+This folder is version `0.1.0`. Each version of the handbook lives in its own folder under `docs/`, so projects can pin a version and upgrade deliberately. Rule IDs are stable within a major version. See the [changelog](../CHANGELOG.md).
