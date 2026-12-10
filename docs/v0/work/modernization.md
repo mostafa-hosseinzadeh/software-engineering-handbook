@@ -1,0 +1,12 @@
+# Modernization
+
+Change task: replace or migrate a legacy area step by step.
+
+- **Typical request:** "Move invoice generation out of the legacy reporting module."
+- **Read:** [GEN-01](../shared/working-principles.md#gen-01--preserve-behavior-unless-the-task-changes-it), [GEN-10](../shared/working-principles.md#gen-10--fit-the-solution-to-the-problem-neither-over-engineered-nor-over-simplified), [GEN-11](../shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually), [WORK-04](README.md#work-04--brownfield-understand-before-changing-record-gaps), the chapters of the parts involved, [DOC-02](../shared/documentation.md#doc-02--synchronize-documentation-with-significant-changes).
+- **May change:** one agreed slice of the legacy area at a time.
+- **Must not change:** the behavior of slices not yet migrated, or the behavior seen by callers unless the plan says so.
+- **Before starting:** [code comprehension](code-comprehension.md) and, where rules are implicit, [business documentation](business-documentation.md) of the area; characterization tests; an accepted migration plan with rollback for each slice.
+- **Deliver:** slice by slice: the new implementation beside the old one, traffic or callers moved over, the old path removed once unused (the strangler fig approach). Avoid big-bang rewrites.
+- **Done when:** each slice is migrated, verified against its characterization tests and released on its own; the plan shows what remains.
+- **Review focus:** is behavior preserved, can each slice be rolled back, is the old path really unused before removal?

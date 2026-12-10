@@ -1,0 +1,12 @@
+# Refactoring
+
+Change task: improve structure without changing behavior.
+
+- **Typical request:** "Split the 900-line order service along its workflows."
+- **Read:** [GEN-01](../shared/working-principles.md#gen-01--preserve-behavior-unless-the-task-changes-it), [GEN-05](../shared/working-principles.md#gen-05--prefer-evidence-over-automatic-transformations), [GEN-10](../shared/working-principles.md#gen-10--fit-the-solution-to-the-problem-neither-over-engineered-nor-over-simplified), [GEN-11](../shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually), the [code style](../shared/code-style.md) rules, [FLOW](../shared/change-workflow.md).
+- **May change:** internal structure: names, file layout, extracted or merged functions and modules.
+- **Must not change:** observable behavior, public contracts, persisted data, and the expectations of existing tests.
+- **Before starting:** tests covering the code, all passing. If coverage is missing, first add tests that pin down current behavior (characterization tests), as a separate commit.
+- **Deliver:** small steps, each keeping all tests green; refactoring commits are never mixed with behavior changes.
+- **Done when:** the same tests pass before and after, unchanged, and the structure goal is met.
+- **Review focus:** is behavior really unchanged, is each step small, is the new structure simpler rather than more abstract?
