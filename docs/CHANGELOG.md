@@ -4,10 +4,29 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Roadmap: a monitoring and observability chapter, with alert channels including messenger bots for outage alerts.
-- Background jobs: JOB-09 keeps job run statistics in a rolling database table when `backend.jobs.statistics` is `database`; settings `backend.jobs.statistics` (`logs` or `database`) and `backend.jobs.statisticsRetentionDays` (default 30).
-- Operations part: monitoring and observability OBS-01 to OBS-08 (connected logs, metrics and traces; golden signals and business metrics; service level objectives; outside checks; symptom alerts with owners and runbooks; alert channels including messenger bots; dashboards as code; capacity and cost); settings `operations.alerting.channels` and `operations.alerting.messengerBot` (`platform`, `channel`, `minimumSeverity`, `postRecoveries`).
-- Overview, home page and roadmap link the operations part.
+Nothing yet.
+
+## 0.16.0 — 2026-12-10
+
+Monitoring and observability with messenger-bot outage alerts, and a rolling job statistics table.
+
+### Operations
+
+- New operations part with monitoring and observability OBS-01 to OBS-08: connected logs, metrics and traces; golden signals and business metrics; service level objectives; outside checks; symptom alerts with owners and runbooks; alert channels including messenger bots that post outages and recoveries; dashboards as code; capacity and cost.
+
+### Backend
+
+- JOB-09: optional rolling job statistics table in the database.
+
+### Settings
+
+- `operations.alerting.channels`: list of `email`, `sms`, `phone-call`, `slack`, `microsoft-teams`, `telegram`, `mattermost`, `discord`, `google-chat`, `webhook`, `incident-platform`.
+- `operations.alerting.messengerBot`: `platform`, `channel`, `minimumSeverity`, `postRecoveries`.
+- `backend.jobs.statistics` (`logs` or `database`) and `backend.jobs.statisticsRetentionDays` (default 30).
+
+### Roadmap
+
+- Monitoring and observability planned and implemented in the operations part.
 
 ## 0.15.0 — 2026-12-10
 
