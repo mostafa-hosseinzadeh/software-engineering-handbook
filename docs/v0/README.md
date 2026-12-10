@@ -27,6 +27,7 @@ This handbook is one set of guidelines for everyone who changes software: engine
 | [7. Documentation](07-documentation.md) | Project documentation |
 | [7a. Persian documentation](07a-persian-documentation.md) | Documentation written in Persian |
 | [8. Change workflow and review checklist](08-change-workflow.md) | Before every commit and handoff |
+| [References](references.md) | External sources behind the handbook's structure and rules |
 
 ## Order of precedence
 

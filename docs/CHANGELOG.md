@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Add a references page listing the external sources behind the handbook's structure and rules.
 
 ## 0.3.0 — 2026-12-10
 
