@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Adoption kit: templates for `AGENTS.md` (with a corrections section), pull requests, review guides, intent and plan, and task requests (feature, bug fix, refactoring, investigation).
 
 ## 0.20.0 — 2026-12-10
 
