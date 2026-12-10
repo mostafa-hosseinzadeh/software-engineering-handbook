@@ -83,3 +83,19 @@ Validation rule builders, mapping profiles, registration code, SQL scripts and t
 ## CODE-15 — Follow the local test conventions
 
 Inside an existing test suite, follow its fixtures, setup/act/assert structure, naming and assertion library. Do not introduce a new test framework or impose another suite's style without a task reason. Verification must still meet the change's correctness needs.
+
+## CODE-16 — Write comments in the configured language and policy
+
+Write code comments in the `codeComments.language` setting (default `en`), regardless of the documentation languages. Keep identifiers in the language the code already uses. Follow `codeComments.policy` ([settings](settings.md)):
+
+- **`minimal`** — comment only where the code would otherwise be misleading or non-obvious.
+- **`explain-why`** (default) — `minimal`, plus the reasons behind constraints, workarounds, ordering and non-obvious decisions.
+- **`document-public-api`** — `explain-why`, plus documentation comments (XML doc, JSDoc, docstrings, …) on every public type and member you add or change.
+
+Under every policy:
+
+- Explain *why*, not *what* the next line does. Do not narrate the code or restate names.
+- Do not leave commented-out code, change history or author notes; version control records those.
+- Update or remove a comment in the same change that makes it wrong.
+- Do not add comments to unrelated code to satisfy the policy ([GEN-02](01-working-principles.md#gen-02--stay-within-the-authorized-scope)).
+- Do not put secrets, personal data or internal ticket content that must not be published into comments.
