@@ -5,6 +5,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 ## Unreleased
 
 - Security baseline: SEC-01 to SEC-07 mapped to the OWASP ASVS 5.0 chapters (ASVS level, untrusted input, proven authentication, server-side authorization, standard cryptography, hostile files, threat modeling); setting `security.asvsLevel` (1, 2 or 3; default 2).
+- Configuration, secrets and dependencies: CONF-01 to CONF-03 and DEP-01 to DEP-03.
 
 ## 0.12.0 — 2026-12-10
 
