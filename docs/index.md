@@ -28,9 +28,8 @@ This handbook writes those rules down so that they are:
 | [Change workflow](v0/shared/change-workflow.md) | What to do before editing, commit hygiene, the handoff and a review checklist. |
 | [Kinds of work](v0/work/README.md) | Greenfield versus brownfield projects, and a one-page card per task type: features, bug fixes, hotfixes, refactoring, maintenance, modernization, code comprehension, business documentation, research, evaluation, analysis, requirements writing, design and planning, prototypes. |
 | [Testing](v0/testing/README.md) | Test sizes and shapes, deterministic tests, never weakening tests, regression and characterization tests, flaky tests, coverage, and backend, frontend and database testing. |
-| [Frontend](v0/frontend/README.md) | Frontend structure for single applications and micro-frontends, and UI and UX prototyping: when to prototype, at which fidelity, with which tool (HTML in the repository by default, or Figma, Penpot, Excalidraw or Quant-UX), and validating with users. |
+| [Frontend](v0/frontend/README.md) | Framework-independent rules: structure for single applications and micro-frontends, components and state, consuming APIs and forms, accessibility (WCAG 2.2 AA), internationalization and right-to-left layouts, performance budgets, browser security, and UI and UX prototyping with HTML, Figma, Penpot, Excalidraw or Quant-UX. |
 | [Architecture](v0/architecture/README.md) | Decision records, choosing the simplest structure, dependency rules checked by tools, and rules for monoliths, modular monoliths and microservices, with event-driven, CQRS, event sourcing and saga patterns. Projects read only the pages for their chosen style and patterns. |
-| More frontend rules | [Planned](ROADMAP.md): components, state, forms, performance and frontend security. |
 
 ## Adopt it in a project
 

@@ -1,6 +1,6 @@
 # Testing: frontend
 
-Frontend-specific testing rules, on top of the [core rules](core.md). Independent of framework and rendering technology.
+Frontend-specific testing rules, on top of the [core rules](core.md). The rules they verify are in the [frontend part](../frontend/README.md). Independent of framework and rendering technology.
 
 ## TEST-20 — Test components through what the user perceives and does
 

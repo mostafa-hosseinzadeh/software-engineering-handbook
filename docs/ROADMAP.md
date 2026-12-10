@@ -123,8 +123,8 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | Discovery and requirements | Elicitation, analysis, specification, validation and change control; acceptance criteria; non-functional requirements; traceability | [`lifecycle/`](v0/lifecycle/requirements.md) | Done (M3) |
 | Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Partly done |
 | Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | [`architecture/`](v0/architecture/README.md), `lifecycle/` | Decision records and architecture documents done (M4); design reviews and threat modeling planned (M8) |
-| UI and UX design | Prototyping at the right fidelity, prototyping tools and where prototypes live, validating with users | [`frontend/`](v0/frontend/ui-prototyping.md) | Done (UX-01 to UX-04); design systems planned (M5) |
-| Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done for backend; frontend planned (M5) |
+| UI and UX design | Prototyping at the right fidelity, prototyping tools and where prototypes live, validating with users | [`frontend/`](v0/frontend/ui-prototyping.md) | Done (UX-01 to UX-04, FE-03, FE-11) |
+| Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done (backend and frontend parts) |
 | Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M8) |
 | Review | Code review practice, review comment taxonomy | `shared/` | Partly done (checklist); planned (M6) |
 | Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | `delivery/` | Planned (M7) |
@@ -241,12 +241,14 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Patterns: event-driven (EVT: kinds of events, envelope, outbox, idempotent consumers, schema evolution, event catalog), CQRS, event sourcing (ES: immutable events, concurrency, projections, upcasting, snapshots, personal data), sagas.
 - [x] Frontend structure: single application organized by feature, and micro-frontends (FE-01 to FE-06).
 
-### M5 — Frontend part
+### M5 — Frontend part (done)
 
 - [x] UI and UX prototyping: fidelity, tool and location settings (`frontend.prototyping`), prototypes kept out of production, validation with users.
-- [ ] Design systems and design tokens: one source for colors, type and spacing shared by prototypes and code.
-- [ ] Structure and components, state and data fetching, consuming APIs (timeouts, retries with idempotency keys, error display), forms and validation.
-- [ ] Accessibility (WCAG 2.2 level AA as default), performance (Core Web Vitals targets), internationalization and right-to-left layouts, frontend security (XSS, token storage, content security policy).
+- [x] Structure: feature-based organization, presentation separate from data access, shared design system, micro-frontends (FE-01 to FE-06).
+- [x] Components and state, including design tokens as the single source of visual values (FE-07 to FE-11).
+- [x] Consuming APIs and forms: timeouts, safe retries with idempotency keys, no double submit, every data state, client and server validation (FE-12 to FE-16).
+- [x] Accessibility (WCAG 2.2 level AA by default) and internationalization with right-to-left layouts (FE-17 to FE-21).
+- [x] Performance (Core Web Vitals budgets) and frontend security: cross-site scripting, token storage, content security policy, third-party code (FE-22 to FE-26).
 
 ### M6 — Shared engineering foundations
 
