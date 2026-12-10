@@ -4,9 +4,20 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Backend database change management: DBC-01 to DBC-07 (versioned migrations only, never editing applied migrations, expand then contract, separate data migrations in batches, a planned way back, migrations through the pipeline, versioned reference data).
-- Backend background jobs: JOB-01 to JOB-08 (kinds and hosting, safe to rerun, one run per schedule in an explicit time zone, bounded runs and clean stops, limited retries and visible failures, concurrency limits, alerts on failures and missing runs, configuration, owner and runbook); setting `backend.jobs.hosting` (`in-process` or `separate-worker`).
-- Overview, home page, backend testing and roadmap link the new backend chapters.
+Nothing yet.
+
+## 0.11.0 — 2026-12-10
+
+Database change management and background jobs, the first part of the shared engineering foundations (M6).
+
+### Backend
+
+- Database change management DBC-01 to DBC-07: versioned migrations only, never editing applied migrations, expand then contract, separate data migrations in batches, a planned way back, migrations through the pipeline, versioned reference data.
+- Background jobs JOB-01 to JOB-08: kinds and hosting, safe to rerun, one run per schedule in an explicit time zone, bounded runs and clean stops, limited retries and visible failures, concurrency limits, alerts on failures and missing runs, configuration, owner and runbook.
+
+### Settings
+
+- `backend.jobs.hosting`: `in-process` (default) or `separate-worker`.
 
 ## 0.10.0 — 2026-12-10
 
