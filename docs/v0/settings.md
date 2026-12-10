@@ -15,7 +15,7 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 
 | Setting | Values | Default | Used by |
 | --- | --- | --- | --- |
-| `handbookVersion` | Handbook version, such as `0.2.0` | Latest version | All chapters |
+| `handbookVersion` | Handbook version, such as `0.3.0` | Latest version | All chapters |
 | `api.urlStyle` | `short`, `long` | `short` | [API-01](03-api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.maxUrlLength` | Integer, inclusive, at least 20 | `79` | [API-01](03-api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](03-api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
@@ -64,7 +64,7 @@ A project with long REST-style URLs, full verb set, Persian primary documentatio
 ```json
 {
   "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/handbook.settings.schema.json",
-  "handbookVersion": "0.2.0",
+  "handbookVersion": "0.3.0",
   "api": {
     "urlStyle": "long",
     "allowedHttpMethods": ["GET", "POST", "PUT", "PATCH", "DELETE"]

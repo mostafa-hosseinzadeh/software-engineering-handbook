@@ -4,6 +4,10 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.3.0 — 2026-12-10
+
 - Expand the site home page: why the handbook exists, what each chapter covers, how to adopt it in a project, how versions work and how to contribute.
 
 ## 0.2.0 — 2026-12-10

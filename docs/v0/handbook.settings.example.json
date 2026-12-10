@@ -1,6 +1,6 @@
 {
   "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/handbook.settings.schema.json",
-  "handbookVersion": "0.2.0",
+  "handbookVersion": "0.3.0",
   "api": {
     "urlStyle": "short",
     "maxUrlLength": 79,

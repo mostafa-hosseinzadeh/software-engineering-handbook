@@ -43,7 +43,7 @@ The handbook uses semantic version numbers. The site keeps one folder per major 
 
 | Major version | Latest release | Status |
 | --- | --- | --- |
-| [0.x](v0/README.md) | 0.2.0 | Current |
+| [0.x](v0/README.md) | 0.3.0 | Current |
 
 The [changelog](CHANGELOG.md) lists the release notes for every version.
 
