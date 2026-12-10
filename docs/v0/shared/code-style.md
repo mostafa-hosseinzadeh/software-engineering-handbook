@@ -110,7 +110,7 @@ Validation rule builders, mapping profiles, registration code, SQL scripts and t
 
 **Applies when:** writing tests in an existing suite · **Enforcement:** review · **Check:** new tests follow the suite's fixtures, structure and naming.
 
-Inside an existing test suite, follow its fixtures, setup/act/assert structure, naming and assertion library. Do not introduce a new test framework or impose another suite's style without a task reason. Verification must still meet the change's correctness needs.
+Inside an existing test suite, follow its fixtures, setup/act/assert structure, naming and assertion library. Do not introduce a new test framework or impose another suite's style without a task reason. Verification must still meet the change's correctness needs; the [testing part](../testing/README.md) says which tests a change needs.
 
 ## CODE-16 — Write comments in the configured language and policy
 

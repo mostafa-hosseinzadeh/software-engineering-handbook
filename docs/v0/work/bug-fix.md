@@ -3,7 +3,7 @@
 Change task: correct behavior that does not match the requirement.
 
 - **Typical request:** "Totals are wrong when an order has a refunded line."
-- **Read:** [GEN-01](../shared/working-principles.md#gen-01--preserve-behavior-unless-the-task-changes-it), [GEN-02](../shared/working-principles.md#gen-02--stay-within-the-authorized-scope), [CODE-11](../shared/code-style.md#code-11--handle-exceptions-at-the-boundary-already-responsible-for-them), the rules of the area the bug is in, [FLOW](../shared/change-workflow.md).
+- **Read:** [GEN-01](../shared/working-principles.md#gen-01--preserve-behavior-unless-the-task-changes-it), [GEN-02](../shared/working-principles.md#gen-02--stay-within-the-authorized-scope), [CODE-11](../shared/code-style.md#code-11--handle-exceptions-at-the-boundary-already-responsible-for-them), the rules of the area the bug is in, [TEST-08](../testing/core.md#test-08--never-weaken-a-test-to-make-a-change-pass), [TEST-09](../testing/core.md#test-09--start-every-bug-fix-with-a-failing-regression-test), [FLOW](../shared/change-workflow.md).
 - **May change:** the code that causes the defect, and tests.
 - **Must not change:** anything else. No refactoring, renaming, reformatting or "while I'm here" improvements; propose them as follow-up tasks.
 - **Before starting:** reproduce the bug. Write a test that fails because of it and commit that test first.

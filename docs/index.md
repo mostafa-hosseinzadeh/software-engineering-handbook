@@ -26,7 +26,8 @@ This handbook writes those rules down so that they are:
 | [Documentation](v0/shared/documentation.md) and [Persian documentation](v0/shared/persian-documentation.md) | Where documentation lives, keeping it in sync with code, writing it from evidence, languages and Persian typography. |
 | [Change workflow](v0/shared/change-workflow.md) | What to do before editing, commit hygiene, the handoff and a review checklist. |
 | [Kinds of work](v0/work/README.md) | Greenfield versus brownfield projects, and a one-page card per task type: features, bug fixes, hotfixes, refactoring, maintenance, modernization, code comprehension, business documentation, research, evaluation, analysis, design and planning, prototypes. |
-| Frontend, architecture and testing | [Planned](ROADMAP.md): framework-independent frontend rules, architecture styles from monolith to microservices with event-driven, CQRS and event sourcing patterns, and a testing strategy. |
+| [Testing](v0/testing/README.md) | Test sizes and shapes, deterministic tests, never weakening tests, regression and characterization tests, flaky tests, coverage, and backend, frontend and database testing. |
+| Frontend and architecture | [Planned](ROADMAP.md): framework-independent frontend rules, and architecture styles from monolith to microservices with event-driven, CQRS and event sourcing patterns. |
 
 ## Adopt it in a project
 

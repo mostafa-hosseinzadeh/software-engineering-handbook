@@ -3,7 +3,7 @@
 Change task: upgrade dependencies, configuration or tooling.
 
 - **Typical request:** "Upgrade the HTTP client library to the next major version."
-- **Read:** [GEN-01](../shared/working-principles.md#gen-01--preserve-behavior-unless-the-task-changes-it), [GEN-02](../shared/working-principles.md#gen-02--stay-within-the-authorized-scope), [GEN-08](../shared/working-principles.md#gen-08--protect-secrets-and-sensitive-data), [FLOW](../shared/change-workflow.md).
+- **Read:** [GEN-01](../shared/working-principles.md#gen-01--preserve-behavior-unless-the-task-changes-it), [GEN-02](../shared/working-principles.md#gen-02--stay-within-the-authorized-scope), [GEN-08](../shared/working-principles.md#gen-08--protect-secrets-and-sensitive-data), [TEST-08](../testing/core.md#test-08--never-weaken-a-test-to-make-a-change-pass), [FLOW](../shared/change-workflow.md).
 - **May change:** dependency versions, configuration, build and CI tooling, and the code changes the upgrade strictly requires.
 - **Must not change:** application behavior, beyond what the upgrade forces and is documented.
 - **Before starting:** the upstream release notes, especially breaking changes and security fixes.
