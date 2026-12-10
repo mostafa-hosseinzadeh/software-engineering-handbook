@@ -19,6 +19,7 @@ Each task type has a one-page **card**. Read the card for your task and the rule
 | [Refactoring](refactoring.md) | Improve structure without changing behavior |
 | [Maintenance](maintenance.md) | Upgrade dependencies, configuration or tooling |
 | [Modernization](modernization.md) | Replace or migrate a legacy area step by step |
+| [Release](release.md) | Publish a new version of a part to its users |
 
 **Knowledge tasks** produce understanding, a decision or a plan, and change no code:
 

@@ -18,7 +18,7 @@ Read the project's `handbook.settings.json` ([settings](../settings.md)); withou
 
 **Applies when:** every commit · **Enforcement:** tool · **Check:** `git diff --check` and `git diff --cached --check` pass; each commit is one logical change.
 
-- Commit in small, meaningful steps: one logical change per commit, with a message that explains what changed and why.
+- Commit in small, meaningful steps: one logical change per commit, with a message that explains what changed and why, in the configured convention ([VER-04](../delivery/versioning.md#ver-04--write-commit-messages-in-the-configured-convention)), on a branch named as [BR-03](../delivery/branching.md#br-03--name-branches-by-type-and-requirement) describes.
 - Commit messages, branch names and pull request descriptions must not contain secrets or private information ([GEN-08](working-principles.md#gen-08--protect-secrets-and-sensitive-data)).
 - Before every commit, `git diff --check` must pass. After staging the final changes, `git diff --cached --check` must also pass. Fix every reported problem and rerun both checks.
 - Preserve unrelated local edits; do not stage them.

@@ -127,7 +127,7 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done (backend and frontend parts) |
 | Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M8) |
 | Review | Code review practice, review comment taxonomy | [`shared/`](v0/shared/code-review.md) | Done (M6) |
-| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | `delivery/` | Planned (M7) |
+| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | [`delivery/`](v0/delivery/README.md) | Done (M7); release management and user release notes planned (M9) |
 | Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | `lifecycle/` | Planned (M9) |
 | Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M9) |
 | Maintenance and evolution | Technical debt management, dependency hygiene, deprecation, data retention, decommissioning | `lifecycle/`, [task cards](v0/work/README.md) | Partly done (cards) |
@@ -263,16 +263,14 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Delivery workflow: requirement, plan, change and review, plan settings, verification before "done" ([FLOW-04 and FLOW-05](v0/shared/change-workflow.md), design decisions 9 and 10).
 - [x] Refactoring and legacy modernization chapter ([REF-01 to REF-06](v0/shared/refactoring-and-modernization.md), design decision 12).
 
-### M7 — Delivery: branching, versioning and DevOps
+### M7 — Delivery: branching, versioning and DevOps (done)
 
-- [ ] Branching chapter: the four strategies with when each fits, branch naming, short-lived branches, merge method, protected main branch, keeping branches current, and how agents create and name branches (design decision 20).
-- [ ] Versioning chapter: semantic and calendar versions and build numbers, what a breaking change is for an API, a database, a library and a user interface, where the version lives, tagging releases, commit message conventions, and changelogs.
-- [ ] DevOps chapter: pipeline stages and quality gates, build once and promote the same artifact, environments and configuration per environment, deployment modes and rollout strategies, rollback and roll-forward, feature flags and their removal, infrastructure as code, secrets in pipelines, and pipeline speed.
-- [ ] Backend specifics: ordering database migrations with deployments (expand, deploy, contract), zero-downtime deployment, API version support periods.
-- [ ] Frontend specifics: cache-busted static files, atomic switch and instant rollback, service worker updates, showing the version in the interface, mobile store releases and forced upgrades.
-- [ ] Coordinating releases across separate backend and frontend repositories, and recording which versions work together.
-- [ ] Settings per part, with shared defaults: `delivery.<part>.branching` (`strategy`, `namePattern`, `mergeMethod`, `maxBranchAgeDays`), `delivery.<part>.versioning` (`scheme`, `source`, `commitConvention`, `changelog`) and `delivery.<part>.deployment` (`mode`, `strategy`, `environments`, `featureFlags`).
-- [ ] Task card for release.
+- [x] Branching: four strategies, short-lived branches, naming, protected main line, merge method, agents' branches ([BR-01 to BR-06](v0/delivery/branching.md), design decision 20).
+- [x] Versioning: schemes, breaking changes per artifact, version source and tags, commit conventions, changelogs ([VER-01 to VER-05](v0/delivery/versioning.md)).
+- [x] Pipelines and deployment: gates, build once and promote, deployment modes, rollout strategies and rollback, feature flags, infrastructure as code ([CD-01 to CD-06](v0/delivery/pipelines-and-deployment.md)).
+- [x] Backend and frontend specifics, and coordinating releases across repositories (CD-07 to CD-09).
+- [x] Settings per part: `delivery.<part>.branching`, `delivery.<part>.versioning`, `delivery.<part>.deployment`.
+- [x] Release task card.
 
 ### M8 — Lifecycle: from idea to plan
 
