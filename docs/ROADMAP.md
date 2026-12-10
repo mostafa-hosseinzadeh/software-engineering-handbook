@@ -69,7 +69,7 @@ A rule checked by a formatter, linter, API linter, architecture test or CI job c
 
 ### 8. Prevent unwanted changes explicitly
 
-The most expensive review comments are about changes nobody asked for. Planned shared rules make the existing principles concrete: no drive-by edits, formatting-only changes in separate commits, no renames or moves without a task reason, generated files untouched, and a review comment taxonomy (blocking, suggestion, nit) so authors know what must change.
+The most expensive review comments are about changes nobody asked for. Shared rules ([REV](v0/shared/code-review.md)) make the existing principles concrete: no drive-by edits, formatting-only changes in separate commits, no renames or moves without a task reason, generated files untouched, and a review comment taxonomy (blocking, suggestion, nit) so authors know what must change.
 
 ### 9. Plan before code, and review against the plan
 
@@ -127,10 +127,10 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done (backend and frontend parts) |
 | Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Done (M2, M8) |
 | Review | Code review practice, review comment taxonomy | [`shared/`](v0/shared/code-review.md) | Done (M6) |
-| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | [`delivery/`](v0/delivery/README.md) | Done (M7); release management and user release notes planned (M9) |
-| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | [`operations/`](v0/operations/README.md) | Monitoring and observability done; on-call and runbooks planned (M9) |
-| Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M9) |
-| Maintenance and evolution | Technical debt management, dependency hygiene, deprecation, data retention, decommissioning | `lifecycle/`, [task cards](v0/work/README.md) | Partly done (cards) |
+| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | [`delivery/`](v0/delivery/README.md) | Done (M7); release management and user release notes done (M9) |
+| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | [`operations/`](v0/operations/README.md) | Monitoring and observability done; on-call, runbooks done (M9) |
+| Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | [`operations/`](v0/operations/incident-management.md) | Done (M9) |
+| Maintenance and evolution | Technical debt management, dependency hygiene, deprecation, data retention, decommissioning | `lifecycle/`, [task cards](v0/work/README.md) | Done (M9) |
 | Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | [`lifecycle/`](v0/lifecycle/team-practices.md) | Done (M8) |
 
 The task cards grow with the lifecycle: non-code task types such as requirements writing, estimation, release, incident response and post-incident review get their own cards.
@@ -280,16 +280,15 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Team practices: issues, status updates, knowledge sharing and onboarding, decisions and escalation, responsible use of AI tools ([TEAM-01 to TEAM-05](v0/lifecycle/team-practices.md)).
 - [x] Task card for estimation.
 
-### M9 — Lifecycle: release, operations and retirement
+### M9 — Lifecycle: release, operations and retirement (done)
 
 - [x] Release management: approval by risk, release timing and communication ([RM-01 to RM-03](v0/lifecycle/release-management.md)).
-- [x] Monitoring and observability chapter ([OBS-01 to OBS-08](v0/operations/monitoring-and-observability.md)) with alert channels and messenger bots (`operations.alerting`).
-- [ ] On-call, escalation and runbooks.
-- [ ] Incident management: severity levels, roles, communication, blameless post-incident reviews with tracked follow-up actions.
-- [ ] Evolution and retirement: technical debt register and paydown, dependency hygiene, deprecation and sunset of APIs and features, data retention and deletion, decommissioning a system.
-- [x] User documentation chapter ([UDOC-01 to UDOC-06](v0/shared/user-documentation.md), design decision 19) and the user documentation update card.
-- [x] User documentation settings: `userDocumentation.formats`, `repository`, `path`, `serveInApp` and `languages`.
-- [ ] Task cards for incident response and post-incident review.
+- [x] Monitoring and observability ([OBS-01 to OBS-08](v0/operations/monitoring-and-observability.md)) with alert channels and messenger bots (`operations.alerting`).
+- [x] On-call, escalation, runbooks and recovery rehearsals ([OPS-01 to OPS-04](v0/operations/on-call-and-runbooks.md)).
+- [x] Incident management: severity levels, roles, restoring service first, communication, blameless reviews, tracked follow-up actions ([INC-01 to INC-06](v0/operations/incident-management.md)).
+- [x] Evolution and retirement: debt register, platform currency, deprecation, data retention, retiring systems ([EVO-01 to EVO-05](v0/lifecycle/evolution-and-retirement.md)).
+- [x] User documentation ([UDOC-01 to UDOC-06](v0/shared/user-documentation.md)) with its settings.
+- [x] Task cards for incident response, post-incident review and user documentation updates.
 
 ### M10 — Agent efficiency and adoption kit
 

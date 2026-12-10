@@ -1,0 +1,15 @@
+# Incident response
+
+Operations task: restore service when users are affected, and keep everyone informed.
+
+- **Typical request:** "Checkout is failing for most users."
+- **Requirement:** the alert or report, the affected function, and the severity ([INC-01](../operations/incident-management.md#inc-01--classify-incidents-by-impact)).
+- **Read:** [INC-01](../operations/incident-management.md#inc-01--classify-incidents-by-impact) to [INC-04](../operations/incident-management.md#inc-04--communicate-early-regularly-and-honestly), the alert's runbook ([OPS-03](../operations/on-call-and-runbooks.md#ops-03--write-a-runbook-for-every-alert-and-routine-task)), [CD-04](../delivery/pipelines-and-deployment.md#cd-04--roll-out-gradually-and-know-how-to-go-back).
+- **May change:** what restores service fastest and most safely: rolling back, switching off a feature flag, failing over, scaling, or runbook steps. Code changes only as a [hotfix](hotfix.md).
+- **Must not change:** anything not needed to restore service; data, without a recorded decision by the incident lead; evidence (logs, data, configuration) that the review will need.
+- **Before starting:** declare the incident with its severity, name the lead, open one shared channel, and start the timeline.
+- **Deliver:** restored service; a timeline of observations, decisions and actions; regular status updates; a resolution notice; and a post-incident review task for SEV1 and SEV2.
+- **Done when:** users are no longer affected, monitoring confirms recovery, the resolution is announced, and follow-up tasks exist.
+- **Review focus:** was service restored by the fastest safe means, was communication timely and honest, was evidence preserved?
+
+For agents: an agent may gather evidence and propose actions during an incident, but actions that change production are taken or approved by the people responsible, within the agent's configured autonomy.
