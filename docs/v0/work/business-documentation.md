@@ -3,6 +3,7 @@
 Knowledge task: describe the business rules that existing code implements.
 
 - **Typical request:** "Document how discounts are calculated, from the code."
+- **Requirement:** The business area and the audience. The result can seed requirement files for existing behavior.
 - **Read:** [WORK-05](README.md#work-05--knowledge-tasks-change-nothing-and-show-their-evidence), [DOC-04](../shared/documentation.md#doc-04--document-what-is-true-and-how-you-know-it), [DOC-05](../shared/documentation.md#doc-05--write-for-the-readers-task), [DOC-06](../shared/documentation.md#doc-06--documentation-languages).
 - **May change:** documentation only.
 - **Before starting:** the business area, the audience (product, support, engineering) and the documentation language.

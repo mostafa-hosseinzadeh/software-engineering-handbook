@@ -29,10 +29,11 @@ Each task type has a one-page **card**. Read the card for your task and the rule
 | [Research](research.md) | Answer a question from external sources, including best practices and heuristics |
 | [Evaluation](evaluation.md) | Compare candidate solutions against criteria, with benchmarks where needed |
 | [Analysis](analysis.md) | Examine a problem in an existing system: root cause, impact, performance or risk |
+| [Requirements writing](requirements-writing.md) | Turn a need into an agreed, testable requirement file |
 | [Design and planning](design-and-planning.md) | Turn a goal into a design and an ordered plan |
 | [Prototype](prototype.md) | Test an idea with throwaway code |
 
-Knowledge tasks are often the first phase of a change task: code comprehension before changing brownfield code, design and planning before a large feature ([GEN-11](../shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually)). Run them as separate steps with their own output, so the change task starts from an agreed result.
+Knowledge tasks are often the first phase of a change task: requirements writing before a feature, code comprehension before changing brownfield code, design and planning before a large feature ([GEN-11](../shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually)). Run them as separate steps with their own output, so the change task starts from an agreed result.
 
 ## WORK-01 — Name the task type before starting
 

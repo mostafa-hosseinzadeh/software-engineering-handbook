@@ -3,6 +3,7 @@
 Knowledge task: understand how existing code works.
 
 - **Typical request:** "Explain how a payment moves from checkout to confirmation."
+- **Requirement:** The question to answer and the area in scope.
 - **Read:** [WORK-05](README.md#work-05--knowledge-tasks-change-nothing-and-show-their-evidence), [GEN-04](../shared/working-principles.md#gen-04--missing-evidence-is-uncertainty-not-permission), [GEN-07](../shared/working-principles.md#gen-07--report-honestly).
 - **May change:** nothing.
 - **Before starting:** the question to answer and its boundary (which feature, flow or component).

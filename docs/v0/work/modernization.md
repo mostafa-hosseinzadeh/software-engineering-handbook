@@ -3,6 +3,7 @@
 Change task: replace or migrate a legacy area step by step.
 
 - **Typical request:** "Move invoice generation out of the legacy reporting module."
+- **Requirement:** The target state, the behavior to preserve and the migration steps. Any new behavior gets its own requirement file.
 - **Read:** [GEN-01](../shared/working-principles.md#gen-01--preserve-behavior-unless-the-task-changes-it), [GEN-10](../shared/working-principles.md#gen-10--fit-the-solution-to-the-problem-neither-over-engineered-nor-over-simplified), [GEN-11](../shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually), [WORK-04](README.md#work-04--brownfield-understand-before-changing-record-gaps), the chapters of the parts involved, [TEST-10](../testing/core.md#test-10--characterize-untested-code-before-changing-it), [TEST-18](../testing/backend.md#test-18--test-schema-migrations-and-compatibility), [DOC-02](../shared/documentation.md#doc-02--synchronize-documentation-with-significant-changes).
 - **May change:** one agreed slice of the legacy area at a time.
 - **Must not change:** the behavior of slices not yet migrated, or the behavior seen by callers unless the plan says so.

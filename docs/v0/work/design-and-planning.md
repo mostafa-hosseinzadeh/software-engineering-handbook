@@ -3,6 +3,7 @@
 Knowledge task: turn a goal into a design and an ordered plan.
 
 - **Typical request:** "Plan how we add multi-currency support to invoicing."
+- **Requirement:** An agreed requirement file; the design and plan cite its IDs.
 - **Read:** [GEN-10](../shared/working-principles.md#gen-10--fit-the-solution-to-the-problem-neither-over-engineered-nor-over-simplified), [GEN-11](../shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually), [WORK-05](README.md#work-05--knowledge-tasks-change-nothing-and-show-their-evidence), the chapters of the parts involved.
 - **May change:** nothing; the plan itself is the output.
 - **Before starting:** the goal, constraints and the people who accept the plan. In brownfield code, [code comprehension](code-comprehension.md) of the affected area.
