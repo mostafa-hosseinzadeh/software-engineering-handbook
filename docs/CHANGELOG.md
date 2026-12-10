@@ -10,6 +10,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - Frontend testing rules TEST-20 to TEST-25: user-facing component tests, network boundaries and UI states, accessibility, end-to-end journeys, visual regression, localization and right-to-left layouts.
 - Move the database test rules DATA-05 and DATA-06 into the testing part; their IDs are unchanged.
 - Link the testing rules from the task cards, code style, the review checklist, the overview and the home page.
+- Roadmap: mark testing (M2) as done, and extend the plan to the whole software lifecycle, including stages without code: requirements, planning, design reviews, release, operations, incidents, retirement and team practices.
 
 ## 0.4.0 — 2026-12-10
 

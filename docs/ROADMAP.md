@@ -4,7 +4,9 @@ This roadmap plans how the handbook grows from the current 0.x line into a compl
 
 ## Goal
 
-Keep code quality high while reducing the effort, for humans and AI agents alike, spent on:
+The handbook is a **software engineering** handbook, not only a coding guide. It covers the whole software development lifecycle, from the first idea to retiring a system, including the many steps that involve no code: requirements, planning, design decisions, release, operations, incidents and team practices.
+
+Keep quality high across that lifecycle while reducing the effort, for humans and AI agents alike, spent on:
 
 - **Reading** — an agent or engineer loads only the rules that apply to the project and the task.
 - **Rework** — fewer review rounds caused by out-of-scope edits, style drift or unexpected changes.
@@ -112,6 +114,26 @@ Knowledge tasks (code comprehension, business documentation, research, evaluatio
 
 Each task type gets a one-page **card** that lists its reading list (only the rule IDs that matter for that work), its allowed scope, its required artifacts, its done criteria and the review focus. An agent given a bug fix reads the bug-fix card and the rules it lists, not the whole handbook, which serves the token goal directly. Reviewers check the diff against the card: a bug fix that also renames variables is out of scope by definition.
 
+### 14. Cover the whole lifecycle, not only code
+
+Most of the cost and risk of software sits outside the code: unclear requirements, unplanned work, unrecorded decisions, risky releases, slow incident response and lost knowledge. Each lifecycle stage gets its own rules, written for whoever does that work (product owners, engineers, operators, reviewers or agents), and the stages connect through the artifacts they hand over: intent, requirements, plan, decision records, the change, release notes, runbooks, incident reports.
+
+| Stage | What the handbook covers | Where | Status |
+| --- | --- | --- | --- |
+| Discovery and requirements | Problem statements, user stories and acceptance criteria, non-functional requirements, quality of requirements, sign-off | `lifecycle/` | Planned (M6) |
+| Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Partly done |
+| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | `architecture/`, `lifecycle/` | Planned (M3, M6) |
+| Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done for backend; frontend planned (M4) |
+| Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M6) |
+| Review | Code review practice, review comment taxonomy | `shared/` | Partly done (checklist); planned (M5) |
+| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | `lifecycle/` | Planned (M7) |
+| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | `lifecycle/` | Planned (M7) |
+| Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M7) |
+| Maintenance and evolution | Technical debt management, dependency hygiene, deprecation, data retention, decommissioning | `lifecycle/`, [task cards](v0/work/README.md) | Partly done (cards) |
+| Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | `lifecycle/` | Planned (M6) |
+
+The task cards grow with the lifecycle: non-code task types such as requirements writing, estimation, release, incident response and post-incident review get their own cards.
+
 ## Milestones
 
 ### M1 — Structure and format (done)
@@ -124,16 +146,15 @@ Each task type gets a one-page **card** that lists its reading list (only the ru
 - [x] Add [kinds of work](v0/work/README.md): greenfield and brownfield guidance, rules WORK-01 to WORK-06, and a card for each change task and knowledge task.
 - [x] Add GEN-10 (right-sized solutions) and GEN-11 (plan large tasks, implement gradually).
 - [x] Add a references page.
-- [ ] Task request and plan templates that state the task type (moved to M6 with the adoption kit).
+- [ ] Task request and plan templates that state the task type (moved to M8 with the adoption kit).
 
-### M2 — Testing
+### M2 — Testing (done)
 
-- [ ] Strategy: classify tests by size (resources used) and scope, not by ambiguous names; choose a test shape per project and record it.
-- [ ] Rules: deterministic and isolated tests, test data, naming and structure, what each layer must test, regression tests for every bug fix, flaky-test handling, coverage as a signal not a target.
-- [ ] Move the database test rules (DATA-05, DATA-06) into this part.
-- [ ] Backend specifics: contract tests between services, integration tests against real dependencies, migration tests.
-- [ ] Frontend specifics: behavior-oriented component tests, accessibility checks, visual regression where useful, end-to-end tests kept few.
-- [ ] Possible setting: `testing.shape` (`pyramid` or `trophy`).
+- [x] Strategy: classify tests by size and scope, not by ambiguous names; choose a test shape per part and record it in the `testing.shape` setting.
+- [x] Core rules: behavior over implementation, deterministic and isolated tests, synthetic test data, structure and naming, test doubles at boundaries, never weakening tests, regression tests for every bug fix, characterization tests, flaky-test handling, coverage as a signal, when to run each size.
+- [x] Move the database test rules (DATA-05, DATA-06) into this part.
+- [x] Backend specifics: domain logic, integration with real dependencies, contracts, API behavior, migrations, asynchronous processing.
+- [x] Frontend specifics: user-facing component tests, network fakes and UI states, accessibility, end-to-end journeys, visual regression, localization and right-to-left layouts.
 
 ### M3 — Architecture styles
 
@@ -147,17 +168,34 @@ Each task type gets a one-page **card** that lists its reading list (only the ru
 - [ ] Structure and components, state and data fetching, consuming APIs (timeouts, retries with idempotency keys, error display), forms and validation.
 - [ ] Accessibility (WCAG 2.2 level AA as default), performance (Core Web Vitals targets), internationalization and right-to-left layouts, frontend security (XSS, token storage, content security policy).
 
-### M5 — Shared foundations
+### M5 — Shared engineering foundations
 
 - [ ] Security baseline mapped to OWASP ASVS chapters.
-- [ ] Observability: structured logs, correlation IDs, metrics, alerts.
 - [ ] Configuration and secrets, dependency management, error handling across boundaries.
 - [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
 - [ ] Optional default error format based on RFC 9457 for projects without an established contract.
 - [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).
 - [ ] Refactoring and legacy modernization chapter: characterization tests, strangler fig, small reversible steps, separating refactoring from behavior changes (design decision 12).
 
-### M6 — Agent efficiency and adoption kit
+### M6 — Lifecycle: from idea to plan
+
+- [ ] Add a `lifecycle/` part for stages that involve no code.
+- [ ] Discovery and requirements: problem statements, user stories with acceptance criteria, non-functional requirements (performance, security, accessibility, availability), requirement quality checks (clear, testable, consistent), and sign-off.
+- [ ] Planning and estimation: work breakdown into small deliverable steps, sizing, dependencies, risks, definition of ready and definition of done.
+- [ ] Design reviews, threat modeling and privacy by design; when an architecture decision record is required.
+- [ ] Manual quality assurance: exploratory testing, acceptance testing and sign-off.
+- [ ] Team practices: writing issues, pull request descriptions and status updates; knowledge sharing and onboarding; decision making and escalation; responsible use of AI tools (what data may be shared, human accountability for AI output).
+- [ ] Task cards for requirements writing and estimation.
+
+### M7 — Lifecycle: release, operations and retirement
+
+- [ ] Release and deployment: versioning and release notes, environments and promotion, pipeline gates, feature flags, rollout strategies (gradual, blue-green, canary), rollback, change approval and release communication.
+- [ ] Operations: observability (structured logs, correlation IDs, metrics, traces), service level objectives and alerting, on-call, runbooks, capacity and cost.
+- [ ] Incident management: severity levels, roles, communication, blameless post-incident reviews with tracked follow-up actions.
+- [ ] Evolution and retirement: technical debt register and paydown, dependency hygiene, deprecation and sunset of APIs and features, data retention and deletion, decommissioning a system.
+- [ ] Task cards for release, incident response and post-incident review.
+
+### M8 — Agent efficiency and adoption kit
 
 - [ ] Generate the rule index (Markdown and JSON) from the chapters, with a CI check that it is current.
 - [ ] Adoption kit: `AGENTS.md` template that points to the settings and the rule index, with a "corrections" section for repeated mistakes; review guide template (review passes, blocking versus nit, nit cap); pull request template with the checklist; intent and plan templates; architecture decision record template.
@@ -167,9 +205,9 @@ Each task type gets a one-page **card** that lists its reading list (only the ru
 - [ ] Handbook quality checks in CI: link and anchor check, settings schema validation, Markdown lint.
 - [ ] Measure the token cost of each project profile's required reading and publish it.
 
-### M7 — Pilot and 1.0
+### M9 — Pilot and 1.0
 
-- [ ] Apply the handbook to at least one backend and one frontend project; record review comments that the handbook should have prevented.
+- [ ] Apply the handbook to at least one backend and one frontend project, through at least one full cycle from requirements to release; record review comments that the handbook should have prevented.
 - [ ] Close gaps, freeze rule IDs, and release 1.0.0 in a new `v1` folder, keeping `v0` unchanged.
 
 ## Measuring progress
