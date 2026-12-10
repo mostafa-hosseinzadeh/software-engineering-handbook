@@ -26,8 +26,8 @@ For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, ta
 | Starting a task | The project settings, the task's [card](work/README.md) and the rules it lists |
 | Reviewing a change | The task's card (its scope and review focus), then the [review checklist](shared/change-workflow.md#review-checklist) |
 | An AI agent | The same as a human in the same role. Start with the settings, the [rule index](rule-index.md) or [cheatsheet](cheatsheet.md), and the task's card; open full rules by ID only when they apply |
-| Setting up a new project | [Project settings](settings.md), [WORK-03](work/README.md#work-03--greenfield-establish-conventions-first), then the parts the project uses |
-| Adopting the handbook in an existing project | [Project settings](settings.md), [WORK-04](work/README.md#work-04--brownfield-understand-before-changing-record-gaps) |
+| Setting up a new project | [Adoption kit](adoption/README.md), [Project settings](settings.md), [WORK-03](work/README.md#work-03--greenfield-establish-conventions-first), then the parts the project uses |
+| Adopting the handbook in an existing project | [Adoption kit](adoption/README.md), [Project settings](settings.md), [WORK-04](work/README.md#work-04--brownfield-understand-before-changing-record-gaps) |
 
 ## Contents
 
@@ -58,6 +58,7 @@ For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, ta
 | [Delivery](delivery/README.md) | [Branching](delivery/branching.md), [versioning and release notes](delivery/versioning.md), [pipelines and deployment](delivery/pipelines-and-deployment.md), with options per part — applies to every project |
 | [Operations](operations/README.md) | [Monitoring and observability](operations/monitoring-and-observability.md), [on-call and runbooks](operations/on-call-and-runbooks.md), [incident management](operations/incident-management.md) — applies to every project that runs in production |
 | [Testing](testing/README.md) | [Strategy and core rules](testing/core.md), [backend](testing/backend.md), [frontend](testing/frontend.md), [databases](testing/database.md) — read the backend and frontend pages for the listed parts |
+| [Adoption kit](adoption/README.md) | [Automated gates](adoption/automated-gates.md), [evaluations](adoption/evaluations.md), and templates for `AGENTS.md`, pull requests, review guides, plans and task requests |
 
 **Supporting pages:** [Kinds of work](work/README.md), [Project settings](settings.md), [Cheatsheet](cheatsheet.md), [Rule index](rule-index.md), [Reading cost](reading-cost.md), [Stack notes](stacks/README.md), [References](references.md), [Roadmap](../ROADMAP.md).
 

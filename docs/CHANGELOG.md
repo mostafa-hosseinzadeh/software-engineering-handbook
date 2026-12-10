@@ -6,6 +6,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 - Adoption kit: templates for `AGENTS.md` (with a corrections section), pull requests, review guides, intent and plan, and task requests (feature, bug fix, refactoring, investigation).
 - Adoption: automated gates GATE-01 to GATE-04 and evaluations EVAL-01 to EVAL-03.
+- Overview, home page, README and roadmap link the adoption kit.
 
 ## 0.20.0 — 2026-12-10
 
