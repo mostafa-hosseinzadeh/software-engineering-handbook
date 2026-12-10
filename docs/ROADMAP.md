@@ -213,7 +213,7 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Add [kinds of work](v0/work/README.md): greenfield and brownfield guidance, rules WORK-01 to WORK-06, and a card for each change task and knowledge task.
 - [x] Add GEN-10 (right-sized solutions) and GEN-11 (plan large tasks, implement gradually).
 - [x] Add a references page.
-- [ ] Task request and plan templates that state the task type (moved to M10 with the adoption kit).
+- [x] Task request and plan templates that state the task type ([adoption kit](v0/adoption/README.md)).
 
 ### M2 — Testing (done)
 
@@ -300,9 +300,9 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Evaluation method for projects ([EVAL-01 to EVAL-03](v0/adoption/evaluations.md)).
 - [ ] Handbook evaluations: a small set of real tasks run whenever rules or templates change, to check that agents following the handbook still produce in-scope, in-style changes.
 - [x] Handbook quality checks in CI: generated pages current, unique rule IDs with card lines, link and anchor check, settings validation against the schema.
-- [ ] Markdown lint in CI.
+- [x] Markdown lint in CI (built into `tools/handbook.py check`).
 - [x] Measure the token cost of each project profile's required reading and publish it ([reading cost](v0/reading-cost.md)).
-- [ ] Bring the rule index under the 8,000-token target of design decision 5 (it is about 16,000 tokens with 324 rules; see [reading cost](v0/reading-cost.md)), for example with a shorter index per project profile.
+- [x] A [compact rule index](v0/rule-index-compact.md) under the 8,000-token target of design decision 5 (about 5,500 tokens; see [reading cost](v0/reading-cost.md)).
 
 ### M11 — Working with agents: challenge, autonomy and collaboration (done)
 

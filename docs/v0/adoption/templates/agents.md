@@ -11,8 +11,8 @@ https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/
 ## Start here
 
 1. Read `handbook.settings.json` in this repository. Settings that are not there use the handbook defaults.
-2. Read the handbook's rule index or cheatsheet:
-   https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/rule-index.html
+2. Read the handbook's compact rule index:
+   https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/rule-index-compact.html
 3. Name the task type and open its card; read the rules the card lists. Open other rules by ID only when they apply.
 4. Before saying a change is done, run the checks below and walk through the review checklist.
 

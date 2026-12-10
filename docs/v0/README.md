@@ -17,7 +17,7 @@ This handbook is one set of guidelines for everyone who changes software: engine
 
 Each rule has a stable ID (for example `API-03`) that can be cited in plans, reviews, commits and agent instructions.
 
-For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, task type, review item and setting default, and the [rule index](rule-index.md) (also as [JSON](rule-index.json)) adds when each rule applies. Both are generated from the chapters; [reading cost](reading-cost.md) shows how much each costs an agent to read.
+For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, task type, review item and setting default, the [compact rule index](rule-index-compact.md) lists every rule by ID and title in about 5,000 tokens, and the [rule index](rule-index.md) (also as [JSON](rule-index.json)) adds when each rule applies. Both are generated from the chapters; [reading cost](reading-cost.md) shows how much each costs an agent to read.
 
 ## Reading paths
 
@@ -25,7 +25,7 @@ For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, ta
 | --- | --- |
 | Starting a task | The project settings, the task's [card](work/README.md) and the rules it lists |
 | Reviewing a change | The task's card (its scope and review focus), then the [review checklist](shared/change-workflow.md#review-checklist) |
-| An AI agent | The same as a human in the same role. Start with the settings, the [rule index](rule-index.md) or [cheatsheet](cheatsheet.md), and the task's card; open full rules by ID only when they apply. [Working with agents](agents/README.md) adds the limits the project sets on challenge, autonomy and collaboration |
+| An AI agent | The same as a human in the same role. Start with the settings, the [compact rule index](rule-index-compact.md) and the task's card; open full rules by ID only when they apply. [Working with agents](agents/README.md) adds the limits the project sets on challenge, autonomy and collaboration |
 | Setting up a new project | [Adoption kit](adoption/README.md), [Project settings](settings.md), [WORK-03](work/README.md#work-03--greenfield-establish-conventions-first), then the parts the project uses |
 | Adopting the handbook in an existing project | [Adoption kit](adoption/README.md), [Project settings](settings.md), [WORK-04](work/README.md#work-04--brownfield-understand-before-changing-record-gaps) |
 
