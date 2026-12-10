@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- User documentation: UDOC-01 to UDOC-06 (update with every user-visible change, configured place and formats, one source with generated formats, written for user tasks, served in the application when selected, user release notes); settings `userDocumentation.formats`, `repository`, `path`, `serveInApp`, `languages`; new user documentation update card.
 
 ## 0.17.0 — 2026-12-10
 

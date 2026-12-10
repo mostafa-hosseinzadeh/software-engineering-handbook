@@ -574,6 +574,49 @@
         }
       }
     },
+    "userDocumentation": {
+      "description": "Documentation for the people who use the system (UDOC rules).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "formats": {
+          "description": "Formats used (UDOC-02). Text formats are the source; html and pdf are generated.",
+          "type": "array",
+          "items": {
+            "enum": ["markdown", "asciidoc", "html", "pdf", "database"]
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "default": ["markdown"]
+        },
+        "repository": {
+          "description": "Repository that holds user documentation (UDOC-02).",
+          "enum": ["backend", "frontend", "documentation"],
+          "default": "backend"
+        },
+        "path": {
+          "description": "Folder in that repository, with one subfolder per language.",
+          "type": "string",
+          "minLength": 1,
+          "default": "user-docs"
+        },
+        "serveInApp": {
+          "description": "The application serves its own user documentation (UDOC-05).",
+          "type": "boolean",
+          "default": false
+        },
+        "languages": {
+          "description": "Languages as BCP 47 tags; defaults to documentation.languages.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
     "codeComments": {
       "type": "object",
       "additionalProperties": false,

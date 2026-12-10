@@ -66,6 +66,11 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `documentation.languages` | Non-empty list of BCP 47 tags, primary first | `["en"]` | [DOC-06](shared/documentation.md#doc-06--documentation-languages) |
 | `documentation.diagrams.architecture` | `mermaid`, `plantuml`, `structurizr`, `d2` | `mermaid` | [DOC-07](shared/documentation.md#doc-07--draw-architecture-with-c4-and-design-with-uml-as-text) |
 | `documentation.diagrams.design` | `mermaid`, `plantuml`, `d2` | `mermaid` | [DOC-07](shared/documentation.md#doc-07--draw-architecture-with-c4-and-design-with-uml-as-text) |
+| `userDocumentation.formats` | List of `markdown`, `asciidoc`, `html`, `pdf`, `database` | `["markdown"]` | [UDOC-02](shared/user-documentation.md#udoc-02--keep-user-documentation-where-and-how-the-settings-say) |
+| `userDocumentation.repository` | `backend`, `frontend`, `documentation` | `backend` | [UDOC-02](shared/user-documentation.md#udoc-02--keep-user-documentation-where-and-how-the-settings-say) |
+| `userDocumentation.path` | Folder in that repository | `user-docs` | [UDOC-02](shared/user-documentation.md#udoc-02--keep-user-documentation-where-and-how-the-settings-say) |
+| `userDocumentation.serveInApp` | `true`, `false` | `false` | [UDOC-05](shared/user-documentation.md#udoc-05--serve-documentation-in-the-application-when-selected) |
+| `userDocumentation.languages` | List of language tags | `documentation.languages` | [UDOC-01](shared/user-documentation.md#udoc-01--update-user-documentation-with-every-user-visible-change) |
 | `codeComments.language` | BCP 47 tag | `en` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
 | `codeComments.policy` | `minimal`, `explain-why`, `document-public-api` | `explain-why` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
 
@@ -197,6 +202,10 @@ The model is fixed (C4 for architecture, UML for design); only the text notation
 | C4 | Experimental syntax; or flowcharts with C4 conventions | Mature, through the C4-PlantUML library | Built for C4: one model, many consistent views | No dedicated C4 support; drawn by convention |
 | UML | Sequence, state, class, entity-relationship; activity as flowchart | The widest UML coverage | Not for UML (architecture only) | General diagrams, not UML-specific |
 | Choose when | You want zero setup and diagrams that agents write reliably | You need full UML or mature C4 and can run a renderer | Several teams share one architecture model that must stay consistent | The team already uses it |
+
+### User documentation
+
+User documentation is for the people who use the system; project documentation (`documentation`) is for the people who build and run it. Keep user documentation in the `backend` repository (default) when it describes behavior the backend owns, so both change in one commit; in the `frontend` repository when it is mostly about screens; or in the `documentation` repository when writers who do not work in code maintain it. Add `pdf` or `html` to `formats` when users need manuals or a documentation site, generated from the Markdown or AsciiDoc source. Add `database` when the application shows help from its own tables. Set `serveInApp` when users should find help inside the application, for the exact version they use.
 
 ### Comment policy
 

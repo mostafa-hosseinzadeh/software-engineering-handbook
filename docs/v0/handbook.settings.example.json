@@ -110,6 +110,13 @@
       "design": "mermaid"
     }
   },
+  "userDocumentation": {
+    "formats": ["markdown", "pdf"],
+    "repository": "backend",
+    "path": "user-docs",
+    "serveInApp": true,
+    "languages": ["fa", "en"]
+  },
   "codeComments": {
     "language": "en",
     "policy": "explain-why"
