@@ -1,8 +1,11 @@
 # Software Engineering Handbook
 
-Welcome to the handbook used by both human contributors and AI agents.
+One handbook for everyone who changes software — engineers, reviewers and AI agents read and follow the same rules.
 
-## Sections
+## Versions
 
-- [Guidelines for Humans](./for-humans.md)
-- [Guidelines for AI Agents](./for-ai-agents.md)
+| Version | Status |
+| --- | --- |
+| [0.1.0](v0.1.0/README.md) | Current |
+
+See the [changelog](CHANGELOG.md) for what changed between versions.
