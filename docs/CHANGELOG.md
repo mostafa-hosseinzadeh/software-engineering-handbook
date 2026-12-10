@@ -4,15 +4,33 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Roadmap: user documentation as part of the product, with planned settings for format (Markdown, AsciiDoc, HTML, PDF or database tables), repository (backend by default), path, serving in the application and languages (decision 19).
-- Roadmap: a logging chapter in the backend plan, covering file, database, console, syslog and central log platform sinks.
-- Roadmap: a one-page handbook cheatsheet, generated from the chapters.
-- Architecture overview: rules ARCH-01 to ARCH-05 (decision records, simplest structure that meets the requirements, dependency rules checked by tools, architecture document with C4 views, gradual architecture changes), a style comparison, a decision record template and an architecture document template based on arc42.
-- Architecture styles: monolith (MONO-01 to MONO-04), modular monolith (MOD-01 to MOD-06) and microservices (MSVC-01 to MSVC-07), each with when it fits, signals to change and anti-patterns.
-- Architecture patterns: event-driven communication (EVT-01 to EVT-06), CQRS (CQRS-01 to CQRS-05), event sourcing (ES-01 to ES-06) and sagas (SAGA-01 to SAGA-05).
-- Frontend structure: FE-01 to FE-06 for single applications and micro-frontends.
-- Settings, overview, home page, frontend index, task cards and roadmap link the architecture part; M4 is done.
-- References: strangler fig, transactional outbox, saga and MADR.
+Nothing yet.
+
+## 0.9.0 — 2026-12-10
+
+The architecture part, frontend structure, and plans for user documentation, logging and a cheatsheet.
+
+### Architecture
+
+- Overview rules ARCH-01 to ARCH-05: decision records, the simplest structure that meets the requirements, dependency rules checked by tools, an architecture document with C4 views, gradual architecture changes. A style comparison, a decision record template and an architecture document template based on arc42.
+- Structural styles: monolith (MONO-01 to MONO-04), modular monolith (MOD-01 to MOD-06), microservices (MSVC-01 to MSVC-07).
+- Patterns: event-driven communication (EVT-01 to EVT-06), CQRS (CQRS-01 to CQRS-05), event sourcing (ES-01 to ES-06), sagas (SAGA-01 to SAGA-05).
+- Projects read only the pages selected by `architecture.style` and `architecture.patterns`.
+
+### Frontend
+
+- Frontend structure FE-01 to FE-06 for single applications and micro-frontends, selected by `frontend.style`.
+
+### Roadmap
+
+- Architecture (M4) is done.
+- User documentation as part of the product, with planned settings for format, repository, path, serving in the application and languages (decision 19).
+- A logging chapter in the backend plan, covering file, database, console, syslog and central log platform sinks.
+- A one-page handbook cheatsheet generated from the chapters.
+
+### References
+
+- Strangler fig, transactional outbox, saga and MADR.
 
 ## 0.8.0 — 2026-12-10
 
