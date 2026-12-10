@@ -9,6 +9,8 @@ Every rule in version 0.22.0, one line each: its ID, what it says, and when it a
 ### [Project settings](settings.md)
 
 - [SET-01](settings.md#set-01--where-the-settings-live) Where the settings live. *When:* setting up or changing a repository that follows the handbook
+- [SET-02](settings.md#set-02--share-common-settings-with-extends) Share common settings with `extends`. *When:* several repositories or teams share most of their settings
+- [SET-03](settings.md#set-03--use-the-nearest-settings-file-in-repositories-with-several-codebases) Use the nearest settings file in repositories with several codebases. *When:* one repository holds several codebases, for example a backend and a frontend
 
 ## Shared
 

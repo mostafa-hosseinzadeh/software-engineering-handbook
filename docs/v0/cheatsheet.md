@@ -58,6 +58,8 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 ### Settings
 
 - [SET-01](settings.md#set-01--where-the-settings-live) Where the settings live
+- [SET-02](settings.md#set-02--share-common-settings-with-extends) Share common settings with `extends`
+- [SET-03](settings.md#set-03--use-the-nearest-settings-file-in-repositories-with-several-codebases) Use the nearest settings file in repositories with several codebases
 
 ### Shared
 
@@ -430,6 +432,7 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 
 | Setting | Default |
 | --- | --- |
+| `extends` | None |
 | `handbookVersion` | Latest version |
 | `project.stage` | `brownfield` |
 | `repositories.backend` | `main` |

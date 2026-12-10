@@ -9,6 +9,11 @@
     "$schema": {
       "type": "string"
     },
+    "extends": {
+      "description": "Path (relative to this file) or https URL of a shared settings file this file builds on (SET-02). Objects merge; lists and single values replace.",
+      "type": "string",
+      "minLength": 1
+    },
     "handbookVersion": {
       "description": "Handbook version the project follows.",
       "type": "string",

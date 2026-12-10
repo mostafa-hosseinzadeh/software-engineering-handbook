@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Settings: SET-02 shares common settings through `extends` (objects merge, lists and single values replace) and SET-03 applies the nearest settings file in repositories with several codebases; new `extends` key.
 
 ## 0.22.0 — 2026-12-10
 

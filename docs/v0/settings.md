@@ -13,10 +13,29 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 - Change the file like any other contract: in its own commit, with a reason, and with the affected code and documentation updated or listed as migration gaps.
 - JSON has no comments. Explain non-default choices in the project's documentation or in the commit message.
 
+## SET-02 — Share common settings with `extends`
+
+**Applies when:** several repositories or teams share most of their settings · **Enforcement:** tool + review · **Check:** shared values live in one file that the others extend; the resolved settings validate against the schema.
+
+Put the shared values in one settings file, for example in the documentation repository or an organization-wide repository, and point to it from each repository's file with `extends`: a path relative to the file, or an `https` URL. The extending file then contains only what differs. Settings resolve in this order:
+
+1. Start from the handbook defaults.
+2. Apply the extended file, after resolving its own `extends`, if it has one.
+3. Apply the file itself. **Objects merge** key by key; **lists and single values replace** the inherited value as a whole, so a list never grows by accident.
+
+A chain of `extends` must not loop. Pin URLs to a version or commit, so a change to the shared file reaches each repository through a reviewed change, not silently.
+
+## SET-03 — Use the nearest settings file in repositories with several codebases
+
+**Applies when:** one repository holds several codebases, for example a backend and a frontend · **Enforcement:** review · **Check:** each codebase folder that needs different settings has its own `handbook.settings.json`; it extends the root file instead of copying it.
+
+A `handbook.settings.json` in a subfolder applies to everything under that folder. For a file being changed, the **nearest** settings file, walking up from the file's folder to the repository root, is the one that applies. Give the subfolder file `"extends": "../handbook.settings.json"` (or the right relative path) so that it holds only its differences and the shared values stay in one place.
+
 ## Settings
 
 | Setting | Values | Default | Used by |
 | --- | --- | --- | --- |
+| `extends` | Relative path or `https` URL of a settings file | None | [SET-02](#set-02--share-common-settings-with-extends) |
 | `handbookVersion` | Handbook version, such as `0.22.0` | Latest version | All chapters |
 | `project.stage` | `greenfield`, `brownfield` | `brownfield` | [Kinds of work](work/README.md), [GEN-03](shared/working-principles.md#gen-03--follow-the-local-dialect-first) |
 | `repositories.backend` | Repository name | `main` | [Where content lives](#repositories) |

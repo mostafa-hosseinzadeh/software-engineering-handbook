@@ -13,6 +13,28 @@
       "selectedBy": ""
     },
     {
+      "id": "SET-02",
+      "title": "Share common settings with `extends`",
+      "part": "",
+      "page": "settings.md",
+      "anchor": "set-02--share-common-settings-with-extends",
+      "appliesWhen": "several repositories or teams share most of their settings",
+      "enforcement": "tool + review",
+      "check": "shared values live in one file that the others extend; the resolved settings validate against the schema.",
+      "selectedBy": ""
+    },
+    {
+      "id": "SET-03",
+      "title": "Use the nearest settings file in repositories with several codebases",
+      "part": "",
+      "page": "settings.md",
+      "anchor": "set-03--use-the-nearest-settings-file-in-repositories-with-several-codebases",
+      "appliesWhen": "one repository holds several codebases, for example a backend and a frontend",
+      "enforcement": "review",
+      "check": "each codebase folder that needs different settings has its own `handbook.settings.json`; it extends the root file instead of copying it.",
+      "selectedBy": ""
+    },
+    {
       "id": "FLOW-01",
       "title": "Before editing",
       "part": "shared",
