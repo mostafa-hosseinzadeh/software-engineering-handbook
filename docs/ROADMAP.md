@@ -106,22 +106,25 @@ How the handbook applies depends on two things that change at different speeds.
 | Refactoring | Structure | Observable behavior, public contracts, tests' expectations | Green tests covering the code; characterization tests if missing | Same tests pass before and after, refactoring commits separate from behavior changes |
 | Maintenance | Dependencies, configuration, tooling | Application behavior | Release notes of what is upgraded | Build, tests and security checks pass; changelog updated |
 | Modernization | One slice of a legacy area at a time | Behavior of slices not yet migrated | Characterization tests, migration plan with rollback | Each slice migrated and verified independently |
-| Investigation | Nothing (read-only) | Source, configuration, data | A question to answer | A written finding with evidence and recommended next tasks |
+| Knowledge tasks | Nothing (documentation only) | Source, configuration, data | A question and, when open-ended, a time box | A written artifact with evidence and recommended next tasks |
 
-Each task type gets a one-page **mode card** that lists its reading list (only the rule IDs that matter for that work), its allowed scope, its required artifacts, its done criteria and the review focus. An agent given a bug fix reads the bug-fix card and the rules it lists, not the whole handbook, which serves the token goal directly. Reviewers check the diff against the card: a bug fix that also renames variables is out of scope by definition.
+Knowledge tasks (code comprehension, business documentation, research, evaluation, analysis, design and planning, prototype) produce a written artifact instead of a code change, share rules about evidence and time boxes, and often form the first phase of a change task.
+
+Each task type gets a one-page **card** that lists its reading list (only the rule IDs that matter for that work), its allowed scope, its required artifacts, its done criteria and the review focus. An agent given a bug fix reads the bug-fix card and the rules it lists, not the whole handbook, which serves the token goal directly. Reviewers check the diff against the card: a bug fix that also renames variables is out of scope by definition.
 
 ## Milestones
 
-### M1 — Structure and format
+### M1 — Structure and format (done)
 
-- [ ] Reorganize `docs/v0/` into `shared/`, `backend/`, `frontend/`, `architecture/` and `testing/` folders. Rule IDs stay the same; only file paths change.
-- [ ] Introduce the rule card format and convert existing rules.
-- [ ] Add settings `project.parts`, `architecture.style`, `architecture.patterns`, `frontend.style` and `stackNotes`, with schema and example.
-- [ ] Move stack-specific details into stack notes.
-- [ ] Add reading paths to the overview: by role (author, reviewer, agent) and by project profile.
-- [ ] Add the `project.stage` setting and the greenfield and brownfield guidance (design decision 13), including how brownfield projects record gaps against the handbook.
-- [ ] Add a mode card for each task type (feature, bug fix, hotfix, refactoring, maintenance, modernization, investigation), and make the task type part of the task request and plan templates.
+- [x] Reorganize `docs/v0/` into `shared/` and `backend/` folders, with placeholder pages for `frontend/`, `architecture/` and `testing/`. Rule IDs stay the same; only file paths change.
+- [x] Introduce the rule card format: every rule has a one-line header stating when it applies, how it is enforced and how it is checked.
+- [x] Add settings `project.stage`, `project.parts`, `architecture.style`, `architecture.patterns`, `frontend.style` and `stackNotes`, with schema and example.
+- [x] Make the core stack-neutral and move .NET details into a stack note.
+- [x] Add reading paths to the overview: by role, project stage and task type.
+- [x] Add [kinds of work](v0/work/README.md): greenfield and brownfield guidance, rules WORK-01 to WORK-06, and a card for each change task and knowledge task.
+- [x] Add GEN-10 (right-sized solutions) and GEN-11 (plan large tasks, implement gradually).
 - [x] Add a references page.
+- [ ] Task request and plan templates that state the task type (moved to M6 with the adoption kit).
 
 ### M2 — Testing
 
