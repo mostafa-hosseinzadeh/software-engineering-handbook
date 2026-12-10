@@ -4,9 +4,21 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Generated rule index (Markdown and JSON), one-page cheatsheet and reading cost pages, built from the chapters by `tools/handbook.py`; SET-01 gains its card line.
-- CI checks on every push and pull request: generated pages current, unique rule IDs with card lines, links and anchors, settings against the schema; maintenance steps in the README and AGENTS.md.
-- Overview, home page and roadmap link the cheatsheet, rule index and reading cost.
+Nothing yet.
+
+## 0.20.0 — 2026-12-10
+
+Generated rule index, cheatsheet and reading cost, with CI checks.
+
+### Agent efficiency
+
+- Rule index in Markdown and JSON: every rule with its ID, title, when it applies, enforcement, check and the setting that selects its page.
+- One-page cheatsheet: order of precedence, task types with what each may change, the review checklist, every rule by ID, and setting defaults.
+- Reading cost page: estimated tokens for the cheatsheet, the rule index, a task card and four project profiles.
+
+### Tooling
+
+- `tools/handbook.py generate` builds the index, cheatsheet and reading cost from the chapters; `tools/handbook.py check` fails on stale generated pages, duplicate rule IDs, rules without card lines, broken links or anchors, and settings examples that do not match the schema. It runs in CI on every push and pull request.
 
 ## 0.19.0 — 2026-12-10
 
