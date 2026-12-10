@@ -24,6 +24,11 @@ https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/
 - Architecture document: `[link]`
 - Requirements: `[link or path]`
 
+## Agent limits
+
+- Autonomy, approvals, topology and checkpoints are in `handbook.settings.json` (`agents`); see the handbook's "Working with agents" part.
+- [How they are enforced here, for example: agents have no push credentials; branch protection requires a human review.]
+
 ## Rules that are enforced automatically
 
 - [For example: formatting and lint run in a pre-commit hook and in CI; do not skip them.]

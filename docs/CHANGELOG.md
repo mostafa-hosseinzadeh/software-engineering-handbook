@@ -5,6 +5,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 ## Unreleased
 
 - Working with agents: challenge and autonomy AGT-01 to AGT-05, collaboration and human interaction AGT-06 to AGT-11; settings `agents.challenge`, `autonomy`, `approvalRequiredFor`, `topology`, `maxParallel`, `checkpoints`.
+- Overview, home page, AGENTS.md template and roadmap link the working with agents part.
 
 ## 0.21.0 — 2026-12-10
 
