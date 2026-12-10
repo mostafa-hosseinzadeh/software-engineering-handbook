@@ -4,10 +4,23 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Security baseline: SEC-01 to SEC-07 mapped to the OWASP ASVS 5.0 chapters (ASVS level, untrusted input, proven authentication, server-side authorization, standard cryptography, hostile files, threat modeling); setting `security.asvsLevel` (1, 2 or 3; default 2).
+Nothing yet.
+
+## 0.13.0 — 2026-12-10
+
+Security, configuration, dependencies and error handling.
+
+### Shared
+
+- Security baseline SEC-01 to SEC-07, mapped to the OWASP ASVS 5.0 chapters: ASVS level, untrusted input, proven authentication, server-side authorization, standard cryptography, hostile files, threat modeling.
 - Configuration, secrets and dependencies: CONF-01 to CONF-03 and DEP-01 to DEP-03.
-- Error handling across boundaries: ERR-01 to ERR-05 (expected outcomes versus failures, translating at boundaries, one error format per API, retryable errors, never swallowing errors); setting `api.errorFormat` (`project` or `rfc9457`).
-- Overview, home page, review checklist and roadmap link the security, configuration and error handling chapters.
+- Error handling across boundaries ERR-01 to ERR-05: expected outcomes versus failures, translating at boundaries, one error format per API, retryable errors, never swallowing errors.
+- The review checklist's security item covers input validation, authorization and dependencies.
+
+### Settings
+
+- `security.asvsLevel`: `1`, `2` (default) or `3`.
+- `api.errorFormat`: `project` (default) or `rfc9457`.
 
 ## 0.12.0 — 2026-12-10
 

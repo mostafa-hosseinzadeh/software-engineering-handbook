@@ -15,7 +15,7 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 
 | Setting | Values | Default | Used by |
 | --- | --- | --- | --- |
-| `handbookVersion` | Handbook version, such as `0.12.0` | Latest version | All chapters |
+| `handbookVersion` | Handbook version, such as `0.13.0` | Latest version | All chapters |
 | `project.stage` | `greenfield`, `brownfield` | `brownfield` | [Kinds of work](work/README.md), [GEN-03](shared/working-principles.md#gen-03--follow-the-local-dialect-first) |
 | `repositories.backend` | Repository name | `main` | [Where content lives](#repositories) |
 | `repositories.frontend` | Repository name | `main` | [Where content lives](#repositories) |
@@ -173,7 +173,7 @@ A project with separate backend, frontend and documentation repositories, long R
 ```json
 {
   "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/handbook.settings.schema.json",
-  "handbookVersion": "0.12.0",
+  "handbookVersion": "0.13.0",
   "api": {
     "urlStyle": "long",
     "allowedHttpMethods": ["GET", "POST", "PUT", "PATCH", "DELETE"]
