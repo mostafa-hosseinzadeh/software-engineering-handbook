@@ -1,0 +1,9 @@
+title: Software Engineering Handbook
+description: One set of software engineering guidelines for humans and AI agents.
+theme: jekyll-theme-primer
+plugins:
+  - jekyll-relative-links
+  - jekyll-readme-index
+relative_links:
+  enabled: true
+  collections: false
