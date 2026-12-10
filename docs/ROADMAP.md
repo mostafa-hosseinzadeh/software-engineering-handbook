@@ -254,19 +254,8 @@ When backend and frontend live in separate repositories, the plan also covers th
 
 - [ ] Security baseline mapped to OWASP ASVS chapters.
 - [ ] Configuration and secrets, dependency management, error handling across boundaries.
-- [ ] Database change management in the backend repository: every schema change as a versioned migration committed with the code that needs it; never editing a migration that has been applied; expand-and-contract changes so the running version keeps working; data migrations separate from schema migrations; reversible changes or a documented forward fix; migrations reviewed like code, applied by the pipeline to a disposable database first and then promoted through environments; backups before risky changes; seed and reference data versioned; schema test script updated in the same change (TEST-27, TEST-18).
-- [ ] Background jobs chapter in the backend part (`backend/background-jobs.md`, rule prefix `JOB`):
-  - kinds of jobs: scheduled (recurring), queued (triggered by an event or request), long-running workers and batch jobs, and when to use each;
-  - every job is idempotent and safe to run again, because runs can be duplicated, retried or interrupted;
-  - scheduled jobs run once per schedule even with several application instances (a lock or a single scheduler), use an explicit time zone and handle daylight-saving changes, and follow a stated policy for missed runs (skip or catch up);
-  - timeouts, cancellation and graceful shutdown; checkpoints so long batches resume instead of restarting;
-  - limited retries with backoff, and a visible place for jobs that keep failing;
-  - concurrency limits and throttling so jobs do not overload the database or external services;
-  - observability: start, end, duration, outcome and items processed for every run; alerts when a job fails **and** when it does not run at all;
-  - schedules and on-off switches in configuration, an owner and a runbook for every job;
-  - running jobs in the web process versus a separate worker process;
-  - testing through [TEST-19](v0/testing/backend.md#test-19--test-asynchronous-processing-for-duplicates-order-and-failure).
-  - Possible setting: `backend.jobs.hosting` (`in-process` or `separate-worker`).
+- [x] Database change management in the backend repository ([DBC-01 to DBC-07](v0/backend/database-changes.md)).
+- [x] Background jobs chapter ([JOB-01 to JOB-08](v0/backend/background-jobs.md)) and the `backend.jobs.hosting` setting.
 - [ ] Caching chapter in the backend part (`backend/caching.md`, rule prefix `CACHE`):
   - cache only with a measured reason (a slow or costly read, a rate-limited dependency), never by default; record what is cached and why;
   - where to cache: HTTP caching headers and content delivery networks, an in-process cache, or a shared distributed cache, and the trade-offs of each with several instances;

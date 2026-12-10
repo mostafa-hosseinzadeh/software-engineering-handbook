@@ -33,6 +33,7 @@ For each endpoint, test through the HTTP boundary at medium size: the success re
 
 **Applies when:** a change alters the database schema · **Enforcement:** tool + test · **Check:** migrations apply cleanly to a disposable copy and the schema test script passes.
 
+- Follow [database change management](../backend/database-changes.md) for how migrations are written and released.
 - Apply every migration in the pipeline to a disposable database that starts from the last released schema, and run the schema test script afterwards ([TEST-27](database.md#test-27--maintain-a-complete-read-only-schema-test-script)).
 - When deployments roll gradually, verify that the previous application version still works against the new schema (expand first, contract later).
 - Test data migrations with representative synthetic data, including empty, null and boundary values ([TEST-05](core.md#test-05--keep-test-data-minimal-explicit-and-synthetic)).
