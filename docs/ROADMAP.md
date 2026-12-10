@@ -292,14 +292,16 @@ When backend and frontend live in separate repositories, the plan also covers th
 
 ### M10 — Agent efficiency and adoption kit
 
-- [ ] Generate the rule index (Markdown and JSON) from the chapters, with a CI check that it is current.
-- [ ] Handbook cheatsheet: one page, printable, generated from the chapters like the rule index: each rule's ID and one-line summary grouped by part, the task types with what each may change, the settings with their defaults, the review checklist in short form, and the order of precedence. For people it is a quick reminder; for agents it is the cheapest starting point, from which they open full rules by ID only when needed.
+- [x] Generate the rule index ([Markdown](v0/rule-index.md) and [JSON](v0/rule-index.json)) from the chapters with `tools/handbook.py`, with a CI check that it is current.
+- [x] Handbook [cheatsheet](v0/cheatsheet.md): one page, printable, generated from the chapters like the rule index: each rule's ID and one-line summary grouped by part, the task types with what each may change, the settings with their defaults, the review checklist in short form, and the order of precedence. For people it is a quick reminder; for agents it is the cheapest starting point, from which they open full rules by ID only when needed.
 - [ ] Adoption kit: `AGENTS.md` template that points to the settings and the rule index, with a "corrections" section for repeated mistakes; review guide template (review passes, blocking versus nit, nit cap); pull request template with the checklist; intent and plan templates; architecture decision record template.
 - [ ] Task request templates for common work (feature, bug fix, refactoring, investigation), so requests to agents state scope, constraints and done criteria up front.
 - [ ] Guidance on turning must-hold rules into automated gates (pre-commit checks, agent hooks, CI), since written instructions are advisory.
 - [ ] Handbook evaluations: a small set of real tasks run whenever rules or templates change, to check that agents following the handbook still produce in-scope, in-style changes.
-- [ ] Handbook quality checks in CI: link and anchor check, settings schema validation, Markdown lint.
-- [ ] Measure the token cost of each project profile's required reading and publish it.
+- [x] Handbook quality checks in CI: generated pages current, unique rule IDs with card lines, link and anchor check, settings validation against the schema.
+- [ ] Markdown lint in CI.
+- [x] Measure the token cost of each project profile's required reading and publish it ([reading cost](v0/reading-cost.md)).
+- [ ] Bring the rule index under the 8,000-token target of design decision 5 (it is about 15,500 tokens with 317 rules), for example with a shorter index per project profile.
 
 ### M11 — Working with agents: challenge, autonomy and collaboration
 

@@ -44,7 +44,7 @@ This handbook writes those rules down so that they are:
 
 1. Read the [overview](v0/README.md) for how to use the handbook and which guidance wins when rules conflict.
 2. Copy the [example settings file](v0/handbook.settings.example.json) to `handbook.settings.json` in the root of each of your repositories. Use it to describe the project (greenfield or brownfield, backend and frontend parts, architecture style, stack notes) and to choose your tradeoffs: URL style and length, allowed HTTP methods, where documentation lives and in which languages, and how code is commented. The [settings reference](v0/settings.md) explains every option, and a [JSON schema](v0/handbook.settings.schema.json) lets editors check the file as you type.
-3. For each task, start from its [card](v0/work/README.md): it lists the rules to read, what may change and when the task is done.
+3. For each task, start from its [card](v0/work/README.md): it lists the rules to read, what may change and when the task is done. Keep the one-page [cheatsheet](v0/cheatsheet.md) or the [rule index](v0/rule-index.md) at hand to find any rule by ID.
 4. Point both your contributors and your agents at the same handbook, for example in the project's `CONTRIBUTING.md` and `AGENTS.md`:
 
 ```text

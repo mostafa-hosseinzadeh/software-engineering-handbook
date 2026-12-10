@@ -6,6 +6,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 - Generated rule index (Markdown and JSON), one-page cheatsheet and reading cost pages, built from the chapters by `tools/handbook.py`; SET-01 gains its card line.
 - CI checks on every push and pull request: generated pages current, unique rule IDs with card lines, links and anchors, settings against the schema; maintenance steps in the README and AGENTS.md.
+- Overview, home page and roadmap link the cheatsheet, rule index and reading cost.
 
 ## 0.19.0 — 2026-12-10
 

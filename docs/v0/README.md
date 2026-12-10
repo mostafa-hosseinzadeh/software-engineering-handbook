@@ -17,13 +17,15 @@ This handbook is one set of guidelines for everyone who changes software: engine
 
 Each rule has a stable ID (for example `API-03`) that can be cited in plans, reviews, commits and agent instructions.
 
+For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, task type, review item and setting default, and the [rule index](rule-index.md) (also as [JSON](rule-index.json)) adds when each rule applies. Both are generated from the chapters; [reading cost](reading-cost.md) shows how much each costs an agent to read.
+
 ## Reading paths
 
 | You are… | Read |
 | --- | --- |
 | Starting a task | The project settings, the task's [card](work/README.md) and the rules it lists |
 | Reviewing a change | The task's card (its scope and review focus), then the [review checklist](shared/change-workflow.md#review-checklist) |
-| An AI agent | The same as a human in the same role. Read only what the settings and the task's card select; open other rules by ID when the card or the code points to them |
+| An AI agent | The same as a human in the same role. Start with the settings, the [rule index](rule-index.md) or [cheatsheet](cheatsheet.md), and the task's card; open full rules by ID only when they apply |
 | Setting up a new project | [Project settings](settings.md), [WORK-03](work/README.md#work-03--greenfield-establish-conventions-first), then the parts the project uses |
 | Adopting the handbook in an existing project | [Project settings](settings.md), [WORK-04](work/README.md#work-04--brownfield-understand-before-changing-record-gaps) |
 
@@ -57,7 +59,7 @@ Each rule has a stable ID (for example `API-03`) that can be cited in plans, rev
 | [Operations](operations/README.md) | [Monitoring and observability](operations/monitoring-and-observability.md), [on-call and runbooks](operations/on-call-and-runbooks.md), [incident management](operations/incident-management.md) — applies to every project that runs in production |
 | [Testing](testing/README.md) | [Strategy and core rules](testing/core.md), [backend](testing/backend.md), [frontend](testing/frontend.md), [databases](testing/database.md) — read the backend and frontend pages for the listed parts |
 
-**Supporting pages:** [Kinds of work](work/README.md), [Project settings](settings.md), [Stack notes](stacks/README.md), [References](references.md), [Roadmap](../ROADMAP.md).
+**Supporting pages:** [Kinds of work](work/README.md), [Project settings](settings.md), [Cheatsheet](cheatsheet.md), [Rule index](rule-index.md), [Reading cost](reading-cost.md), [Stack notes](stacks/README.md), [References](references.md), [Roadmap](../ROADMAP.md).
 
 ## Order of precedence
 
