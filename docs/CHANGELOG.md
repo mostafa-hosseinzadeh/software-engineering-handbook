@@ -10,6 +10,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - Architecture overview: rules ARCH-01 to ARCH-05 (decision records, simplest structure that meets the requirements, dependency rules checked by tools, architecture document with C4 views, gradual architecture changes), a style comparison, a decision record template and an architecture document template based on arc42.
 - Architecture styles: monolith (MONO-01 to MONO-04), modular monolith (MOD-01 to MOD-06) and microservices (MSVC-01 to MSVC-07), each with when it fits, signals to change and anti-patterns.
 - Architecture patterns: event-driven communication (EVT-01 to EVT-06), CQRS (CQRS-01 to CQRS-05), event sourcing (ES-01 to ES-06) and sagas (SAGA-01 to SAGA-05).
+- Frontend structure: FE-01 to FE-06 for single applications and micro-frontends.
 
 ## 0.8.0 — 2026-12-10
 
