@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Operations: on-call and runbooks OPS-01 to OPS-04, incident management INC-01 to INC-06.
 
 ## 0.18.0 — 2026-12-10
 
