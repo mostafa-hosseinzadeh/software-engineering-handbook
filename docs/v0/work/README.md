@@ -31,6 +31,7 @@ Each task type has a one-page **card**. Read the card for your task and the rule
 | [Evaluation](evaluation.md) | Compare candidate solutions against criteria, with benchmarks where needed |
 | [Analysis](analysis.md) | Examine a problem in an existing system: root cause, impact, performance or risk |
 | [Requirements writing](requirements-writing.md) | Turn a need into an agreed, testable requirement file |
+| [Estimation](estimation.md) | Estimate the size, effort or duration of work |
 | [Design and planning](design-and-planning.md) | Turn a goal into a design and an ordered plan |
 | [Prototype](prototype.md) | Test an idea with throwaway code |
 

@@ -121,17 +121,17 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | Stage | What the handbook covers | Where | Status |
 | --- | --- | --- | --- |
 | Discovery and requirements | Elicitation, analysis, specification, validation and change control; acceptance criteria; non-functional requirements; traceability | [`lifecycle/`](v0/lifecycle/requirements.md) | Done (M3) |
-| Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Partly done |
-| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | [`architecture/`](v0/architecture/README.md), `lifecycle/` | Decision records and architecture documents done (M4); design reviews and threat modeling planned (M8) |
+| Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Done (M8) |
+| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | [`architecture/`](v0/architecture/README.md), `lifecycle/` | Decision records and architecture documents done (M4); design reviews and threat modeling done (M8) |
 | UI and UX design | Prototyping at the right fidelity, prototyping tools and where prototypes live, validating with users | [`frontend/`](v0/frontend/ui-prototyping.md) | Done (UX-01 to UX-04, FE-03, FE-11) |
 | Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done (backend and frontend parts) |
-| Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M8) |
+| Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Done (M2, M8) |
 | Review | Code review practice, review comment taxonomy | [`shared/`](v0/shared/code-review.md) | Done (M6) |
 | Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | [`delivery/`](v0/delivery/README.md) | Done (M7); release management and user release notes planned (M9) |
 | Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | [`operations/`](v0/operations/README.md) | Monitoring and observability done; on-call and runbooks planned (M9) |
 | Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M9) |
 | Maintenance and evolution | Technical debt management, dependency hygiene, deprecation, data retention, decommissioning | `lifecycle/`, [task cards](v0/work/README.md) | Partly done (cards) |
-| Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | `lifecycle/` | Planned (M8) |
+| Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | [`lifecycle/`](v0/lifecycle/team-practices.md) | Done (M8) |
 
 The task cards grow with the lifecycle: non-code task types such as requirements writing, estimation, release, incident response and post-incident review get their own cards.
 
@@ -272,14 +272,13 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Settings per part: `delivery.<part>.branching`, `delivery.<part>.versioning`, `delivery.<part>.deployment`.
 - [x] Release task card.
 
-### M8 — Lifecycle: from idea to plan
+### M8 — Lifecycle: from idea to plan (done)
 
-- [ ] Add a `lifecycle/` part for stages that involve no code.
-- [ ] Planning and estimation: work breakdown into small deliverable steps, sizing, dependencies, risks, definition of ready and definition of done.
-- [ ] Design reviews, threat modeling and privacy by design; when an architecture decision record is required.
-- [ ] Manual quality assurance: exploratory testing, acceptance testing and sign-off.
-- [ ] Team practices: writing issues, pull request descriptions and status updates; knowledge sharing and onboarding; decision making and escalation; responsible use of AI tools (what data may be shared, human accountability for AI output).
-- [ ] Task card for estimation.
+- [x] Planning and estimation: slices, estimates with ranges, dependencies and risks, definitions of ready and done, re-planning ([PLAN-01 to PLAN-06](v0/lifecycle/planning-and-estimation.md)) and the `planning.estimationUnit` setting.
+- [x] Design reviews, threat modeling and privacy by design ([DES-01 to DES-04](v0/lifecycle/design-reviews.md), with [SEC-07](v0/shared/security.md#sec-07--threat-model-significant-changes)).
+- [x] Manual quality assurance: exploratory testing, acceptance and sign-off ([QA-01 to QA-04](v0/lifecycle/quality-assurance.md)).
+- [x] Team practices: issues, status updates, knowledge sharing and onboarding, decisions and escalation, responsible use of AI tools ([TEAM-01 to TEAM-05](v0/lifecycle/team-practices.md)).
+- [x] Task card for estimation.
 
 ### M9 — Lifecycle: release, operations and retirement
 

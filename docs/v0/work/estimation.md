@@ -1,0 +1,13 @@
+# Estimation
+
+Knowledge task: estimate the size, effort or duration of work. It changes no code.
+
+- **Typical request:** "How long would multi-currency checkout take?"
+- **Requirement:** the work to estimate, ideally an agreed requirement, and what the estimate will be used for (go or no-go, scheduling, budget).
+- **Read:** [PLAN-01](../lifecycle/planning-and-estimation.md#plan-01--break-work-into-small-valuable-slices) to [PLAN-03](../lifecycle/planning-and-estimation.md#plan-03--make-dependencies-and-risks-visible), [WORK-05](README.md#work-05--knowledge-tasks-change-nothing-and-show-their-evidence), [WORK-06](README.md#work-06--time-box-open-ended-work). In brownfield systems, [code comprehension](code-comprehension.md) of the affected areas.
+- **May change:** nothing in code; the estimate is a document or a comment on the work item.
+- **Must not change:** code, tests, configuration or agreed requirements.
+- **Before starting:** the estimation unit (`planning.estimationUnit`) and a time box for the estimate itself.
+- **Deliver:** the work broken into slices, each with an estimate as a range in the project's unit; assumptions; dependencies; risks and the unknowns that would change the estimate most; and, where uncertainty is too high, a proposed research or prototype task to reduce it.
+- **Done when:** the person who asked can make their decision with the estimate, and its uncertainty is stated.
+- **Review focus:** are all parts of the work included (tests, migration, documentation, release, monitoring), is uncertainty shown honestly, are assumptions explicit?
