@@ -1,6 +1,6 @@
 # Code style and structure
 
-These rules describe how to express a change so that reviewers can follow it. They are defaults within the local dialect ([GEN-03](working-principles.md#gen-03--follow-the-local-dialect-first)), not a mandatory template. Examples use C#, but the rules are language-neutral.
+These rules describe how to express a change so that reviewers can follow it. They are defaults within the local dialect ([GEN-03](working-principles.md#gen-03--follow-the-local-dialect-first)), not a mandatory template. Examples are language-neutral pseudo-code; stack-specific idioms are in the optional [stack notes](../stacks/README.md).
 
 ## CODE-01 — Keep the business sequence visible
 
@@ -8,10 +8,10 @@ Write a typical operation as a readable sequence: obtain context, validate or lo
 
 Introduce meaningful intermediate values such as `validation`, `customer`, `providerRequest`, `result` or `response`. A value used once can still be a useful inspection point. Keep distinct calls and state changes visible rather than folding them into a fluent chain or a return expression merely to shorten the method.
 
-```csharp
-var entity = await repository.FindOrderAsync(request.Id);
-var result = mapper.Map<OrderDto>(entity);
-return Response.Ok(result);
+```text
+order  = repository.findOrder(request.id)
+result = mapper.toOrderDto(order)
+return Response.ok(result)
 ```
 
 Do not invent a variable for every property access or a helper for every statement. Thin controller delegation, simple repository returns and compact mapping rules can stay short.
@@ -20,21 +20,19 @@ Do not invent a variable for every property access or a helper for every stateme
 
 Place guards before the work they protect. Keep related checks separate when each selects its own error, message code or outcome; a null check followed by an inactive check is not interchangeable with one combined predicate when the failures differ.
 
-```csharp
-var validation = await validator.ValidateAsync(input);
-if (validation.IsValid == false)
-{
-    return new Result(validation);
-}
+```text
+validation = validator.validate(input)
+if validation is not valid:
+    return Result.from(validation)
 ```
 
 Preserve nested `if`/`else if` when it expresses a hierarchy of business cases. Separate `if` statements may deliberately re-inspect state after an awaited update; do not merge them into `else if` because the cases look exclusive. Do not introduce a new common validation framework to replace a working local pattern.
 
 ## CODE-03 — Use ordinary loops for stepwise work
 
-Use `foreach` when each item involves several property changes, an accumulator, awaited work or per-item decisions. Use an indexed `for` when position matters, and verify its bounds. Use `while` for polling or queue consumption with the existing cancellation, scope and delay conventions.
+Use a plain for-each loop when each item involves several property changes, an accumulator, awaited work or per-item decisions. Use an indexed loop when position matters, and verify its bounds. Use a while loop for polling or queue consumption with the existing cancellation, scope and delay conventions.
 
-Higher-order iteration such as `List.ForEach` is fine for short enrichments and should be kept when extending an existing block that uses it. Do not put asynchronous side effects inside a synchronous `ForEach`, and do not mechanically convert existing calls in either direction.
+Higher-order iteration helpers (a collection's for-each method, map or similar) are fine for short enrichments and should be kept when extending an existing block that uses them. Do not put asynchronous side effects inside a synchronous iteration helper, and do not mechanically convert existing calls in either direction.
 
 ## CODE-04 — Keep queries and fluent APIs in their natural contexts
 
@@ -42,7 +40,7 @@ Query expressions (LINQ, stream APIs, ORM queries), projections, mapping profile
 
 ## CODE-05 — Match decision complexity to the neighbors
 
-Use explicit branches for distinct business actions or several assignments; use a simple ternary to choose one value. `switch` statements and switch expressions can both be appropriate. Preserve the existing grouping of compound predicates, even when operands commute, because the grouping often mirrors the domain. Keep comparison style (`== false`, `!value`, `is null`, `?.`, `??`) consistent with the surrounding method family.
+Use explicit branches for distinct business actions or several assignments; use a simple ternary to choose one value. Switch statements and pattern-matching expressions can both be appropriate. Preserve the existing grouping of compound predicates, even when operands commute, because the grouping often mirrors the domain. Keep comparison and null-handling style (explicit `== false` versus negation, null checks, null-safe operators) consistent with the surrounding method family.
 
 ## CODE-06 — Preserve each project's result and error vocabulary
 
@@ -66,15 +64,15 @@ Typical layering: controllers delegate, services orchestrate, repositories query
 
 ## CODE-11 — Handle exceptions at the boundary already responsible for them
 
-Keep the existing distinction between expected validation failures, provider failures and unexpected exceptions. Log beside the external call or in its failure path. Rethrow with `throw;` to preserve the stack. Do not wrap every method in `try/catch`. Never copy existing defects as style: swallowed exceptions, hardcoded secrets, insecure randomness or missing null guards are not conventions.
+Keep the existing distinction between expected validation failures, provider failures and unexpected exceptions. Log beside the external call or in its failure path. Rethrow in the way that preserves the original stack trace. Do not wrap every method in `try/catch`. Never copy existing defects as style: swallowed exceptions, hardcoded secrets, insecure randomness or missing null guards are not conventions.
 
 ## CODE-12 — Keep null handling and async expression local
 
-Use the null-handling and async idioms of the surrounding code. Await important sequential operations visibly. Preserve cancellation and disposal contracts. Do not add or remove `ConfigureAwait(false)` across unrelated code as a cleanup. The compiler target, language version and build checks still decide which syntax is allowed.
+Use the null-handling and async idioms of the surrounding code. Await important sequential operations visibly. Preserve cancellation and disposal contracts. Do not add or remove async context settings across unrelated code as a cleanup. The compiler target, language version and build checks still decide which syntax is allowed.
 
 ## CODE-13 — Preserve the local naming and formatting dialect
 
-Keep the containing file's brace style, indentation, namespace style, field naming (`_field`, `field`, `this.field`), `var` versus explicit types and async suffix habits. Keep a neighbor's braceless single-statement guard if that is the local shape; use braces for multi-statement blocks. Preserve file encoding and line endings. Do not reproduce accidental double semicolons or trailing whitespace.
+Keep the containing file's brace style, indentation, namespace style, field naming (prefixes or none), inferred versus explicit types and async suffix habits. Keep a neighbor's braceless single-statement guard if that is the local shape; use braces for multi-statement blocks. Preserve file encoding and line endings. Do not reproduce accidental double semicolons or trailing whitespace.
 
 ## CODE-14 — Let supporting DSLs keep their own expression
 

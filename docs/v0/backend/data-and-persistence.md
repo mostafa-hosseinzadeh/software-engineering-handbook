@@ -1,12 +1,12 @@
 # Data and persistence
 
-Examples use .NET and EF Core. Apply the same intent with the equivalent mechanisms of other stacks.
+These rules are independent of language, framework and database. Stack-specific mechanisms are in the optional [stack notes](../stacks/README.md).
 
 ## DATA-01 — Allocate IDs through the data-access layer
 
-Prefer database-generated identities or sequences. Where an existing design assigns IDs in the application, express the query through the ORM (for example a typed `DbSet` with nullable `MaxAsync`), handle an empty table and numeric overflow, and avoid hand-written SQL strings such as `SELECT ISNULL(MAX(Id), 0) + 1`. Do not replace existing generated identities with application-side `MAX + 1`, and do not change public IDs to apply this rule.
+Prefer database-generated identities or sequences. Where an existing design assigns IDs in the application, express the query through the project's data-access layer or ORM rather than hand-written SQL strings, handle an empty table and numeric overflow, and avoid queries such as `SELECT MAX(Id) + 1` assembled as strings. Do not replace existing generated identities with application-side `MAX + 1`, and do not change public IDs to apply this rule.
 
-`MAX + 1` is not safe under concurrency by itself. Keep allocation and its write in the same transaction, preserve uniqueness constraints, and when the ORM retries transient failures, run the whole unit inside its execution strategy (in EF Core, `Database.CreateExecutionStrategy().ExecuteAsync(...)`). Keep external calls such as payments outside the retried delegate so a database retry does not repeat them.
+`MAX + 1` is not safe under concurrency by itself. Keep allocation and its write in the same transaction, preserve uniqueness constraints, and when the ORM retries transient failures, run the whole unit of work inside its retry mechanism so a retry repeats the complete unit, not a part of it. Keep external calls such as payments outside the retried delegate so a database retry does not repeat them.
 
 ## DATA-02 — Record modification metadata on creation and list recent changes first
 
@@ -49,9 +49,9 @@ Support two independent Boolean settings, both `false` by default:
 | false | true | Read-only metadata checks validate each distinct application database once. |
 | true | true | Both run independently against their own targets. |
 
-**Disposable tests** use a separate test connection supplied only through test configuration (for example `ConnectionStrings:TestWriteConnection`). Create uniquely named databases per run and clean them up. Never fall back to an application connection, and reject a test target that resolves to an existing application database. If the required engine is unavailable on the runner (for example SQL Server LocalDB, which runs only on Windows), fail clearly instead of reporting success.
+**Disposable tests** use a separate test connection supplied only through test configuration (for example a `TestWriteConnection` entry). Create uniquely named databases per run and clean them up. Never fall back to an application connection, and reject a test target that resolves to an existing application database. If the required engine is unavailable on the runner (for example a database engine that runs only on one operating system), fail clearly instead of reporting success.
 
-**Existing-database schema validation** uses the application connection and is strictly non-destructive: no migrations, `EnsureCreated`/`EnsureDeleted`, `SaveChanges`, DDL, data-changing SQL, seeds or rolled-back write probes. It compares mapped tables and views, columns, store types, lengths, precision and scale, nullability, keys, relationships and value generation against the actual schema, and flags extra requirements that would block model-defined writes (for example an unmapped required column without a default). Unrelated extra objects are allowed. Identify a target by its resolved server and database, not by raw connection-string text; validate each distinct target once. Report an unreachable database or missing metadata permission as a failure or inconclusive result, never as success. Reports name the target and mismatch without connection strings, credentials or row data.
+**Existing-database schema validation** uses the application connection and is strictly non-destructive: no migrations, schema creation or deletion, saving changes, DDL, data-changing SQL, seeds or rolled-back write probes. It compares mapped tables and views, columns, store types, lengths, precision and scale, nullability, keys, relationships and value generation against the actual schema, and flags extra requirements that would block model-defined writes (for example an unmapped required column without a default). Unrelated extra objects are allowed. Identify a target by its resolved server and database, not by raw connection-string text; validate each distinct target once. Report an unreachable database or missing metadata permission as a failure or inconclusive result, never as success. Reports name the target and mismatch without connection strings, credentials or row data.
 
 Neither setting enables the other. A mode with missing configuration reports a configuration failure rather than using another mode's connection. Verify all four combinations.
 
