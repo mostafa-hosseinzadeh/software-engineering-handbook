@@ -2,7 +2,7 @@
 """Maintenance tool for the handbook. Standard library only.
 
 Usage:
-  python3 tools/handbook.py generate   # write the rule index, cheatsheet and reading-cost pages
+  python3 tools/handbook.py generate   # write the rule index, cheatsheet, reading-cost pages and agent skills
   python3 tools/handbook.py check      # fail if generated pages are stale, links or anchors are
                                        # broken, or the settings example does not match the schema
 """
@@ -298,6 +298,64 @@ def render_cost(rules):
     return "\n".join(out).rstrip() + "\n"
 
 
+SITE = "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/"
+
+
+def absolute_links(text, page_dir):
+    """Turn relative Markdown links into site URLs, so skills work outside the handbook."""
+
+    def fix(m):
+        link = m.group(1)
+        if link.startswith(("http://", "https://", "mailto:")):
+            return m.group(0)
+        path, _, anchor = link.partition("#")
+        target = os.path.normpath(os.path.join(page_dir, path)) if path else page_dir
+        target = target.replace(os.sep, "/")
+        if target.endswith("README.md"):
+            target = target[: -len("README.md")]
+        elif target.endswith(".md"):
+            target = target[:-3] + ".html"
+        url = SITE + ("" if target in (".", "") else target)
+        return "](" + url + ("#" + anchor if anchor else "") + ")"
+
+    return re.sub(r"\]\(([^)]+)\)", fix, text)
+
+
+def skill(name, description, body):
+    description = description.replace('"', "'")
+    return f'---\nname: {name}\ndescription: "{description}"\n---\n\n{GENERATED_NOTE}\n\n{body.strip()}\n'
+
+
+def render_skills(rules):
+    files = {}
+    base = f"""# Software Engineering Handbook {version()}
+
+Follow the Software Engineering Handbook in every task: {SITE}
+
+1. Read `handbook.settings.json` in the repository (the nearest one above the files you change). Missing settings use the handbook defaults.
+2. Use the [rule index]({SITE}rule-index.html) or the [cheatsheet]({SITE}cheatsheet.html) to find rules by ID; open a rule only when it applies.
+3. Name the task type and use its handbook skill, or its [card]({SITE}work/).
+4. Respect the `agents` settings: raise concerns before implementing, act only within `agents.autonomy`, get approval for `agents.approvalRequiredFor`, and stop at `agents.checkpoints` ([working with agents]({SITE}agents/)).
+5. Before saying done, run the checks, walk through the [review checklist]({SITE}shared/change-workflow.html#review-checklist), and end with the handoff report: done, verified, not done, risks, decisions needed.
+
+Order of precedence: correctness, security and data safety; the task's explicit scope and instructions; project settings and instructions; this handbook; the surrounding code's conventions.
+"""
+    files["skills/handbook/SKILL.md"] = skill(
+        "handbook",
+        "Use for any software engineering task in a repository that has a handbook.settings.json or follows the Software Engineering Handbook: how to read settings, find rules, respect agent limits and hand work over.",
+        base,
+    )
+    for name, target, purpose, _ in task_rows():
+        card = read(os.path.join(V, "work", target))
+        body = absolute_links(card, "work")
+        m = re.search(r"^- \*\*Typical request:\*\* (.+)$", card, re.M)
+        typical = f" Typical request: {plain(m.group(1))}" if m else ""
+        sname = "handbook-" + target[:-3]
+        desc = f"Use when the task is a {name.lower()} task: {purpose[0].lower() + purpose[1:]}.{typical} Follow the handbook skill as well."
+        files[f"skills/{sname}/SKILL.md"] = skill(sname, desc, body.strip() + "\n\nAlso follow the `handbook` skill.")
+    return files
+
+
 GENERATED = {
     "rule-index.md": render_index,
     "rule-index.json": render_json,
@@ -377,10 +435,22 @@ def check_rules(rules):
 def main():
     command = sys.argv[1] if len(sys.argv) > 1 else "check"
     rules = collect_rules()
+    skills = render_skills(rules)
     if command == "generate":
         for name, render in GENERATED.items():
             write(os.path.join(V, name), render(rules))
-        print(f"generated {', '.join(GENERATED)} from {len(rules)} rules")
+        skills_dir = os.path.join(V, "skills")
+        if os.path.isdir(skills_dir):
+            for dirpath, _, names in os.walk(skills_dir):
+                for n in names:
+                    rel = os.path.relpath(os.path.join(dirpath, n), V).replace(os.sep, "/")
+                    if n == "SKILL.md" and rel not in skills:
+                        os.remove(os.path.join(dirpath, n))
+                        os.rmdir(dirpath)
+        for rel, content in skills.items():
+            os.makedirs(os.path.dirname(os.path.join(V, rel)), exist_ok=True)
+            write(os.path.join(V, rel), content)
+        print(f"generated {', '.join(GENERATED)} and {len(skills)} skills from {len(rules)} rules")
         return 0
     if command == "check":
         problems = []
@@ -388,6 +458,10 @@ def main():
             path = os.path.join(V, name)
             if not os.path.exists(path) or read(path) != render(rules):
                 problems.append(f"docs/v0/{name} is out of date: run python3 tools/handbook.py generate")
+        for rel, content in skills.items():
+            path = os.path.join(V, rel)
+            if not os.path.exists(path) or read(path) != content:
+                problems.append(f"docs/v0/{rel} is out of date: run python3 tools/handbook.py generate")
         problems += check_rules(rules)
         problems += check_links()
         problems += check_settings()
