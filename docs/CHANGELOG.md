@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Generated rule index (Markdown and JSON), one-page cheatsheet and reading cost pages, built from the chapters by `tools/handbook.py`; SET-01 gains its card line.
 
 ## 0.19.0 — 2026-12-10
 

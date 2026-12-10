@@ -4,6 +4,8 @@ Some rules in this handbook are tradeoffs that reasonable projects decide differ
 
 ## SET-01 — Where the settings live
 
+**Applies when:** setting up or changing a repository that follows the handbook · **Enforcement:** tool + review · **Check:** the repository root has a `handbook.settings.json` that validates against the schema.
+
 Put a file named `handbook.settings.json` in the root of **each** repository, so every codebase carries its own settings and anyone who opens it, person or agent, finds them without looking elsewhere. When a project spans several repositories, the shared values (such as `repositories`) are the same in every file, and part-specific values may differ. Start from the [example](handbook.settings.example.json) and validate it against the [JSON schema](handbook.settings.schema.json); the example's `$schema` line lets most editors validate it as you type.
 
 - Every setting is optional. An omitted setting, or a missing file, means the default shown below.
