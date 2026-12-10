@@ -68,6 +68,22 @@ A rule checked by a formatter, linter, API linter, architecture test or CI job c
 
 The most expensive review comments are about changes nobody asked for. Planned shared rules make the existing principles concrete: no drive-by edits, formatting-only changes in separate commits, no renames or moves without a task reason, generated files untouched, and a review comment taxonomy (blocking, suggestion, nit) so authors know what must change.
 
+### 9. Plan before code, and review against the plan
+
+Non-trivial changes follow a short chain of committed artifacts: the intent (problem, outcome, constraints, open questions), a plan (files to change, order of work, tests that prove it), then the diff with its tests and the reviewed pull request. Reviewing a plan is cheap because no code exists yet; reviewing the diff against an accepted plan makes unrequested changes visible immediately. The size threshold, the location of these files and whether a spec step is needed become project settings, so small fixes stay lightweight.
+
+### 10. Verify before claiming done
+
+Authors, human or agent, run build, tests and lint before reporting a change as finished and include the actual output. A bug fix starts with a failing test that is committed first; the fix changes the code, not the test. The author of a change never approves it, and an agent's review findings never replace a human approval.
+
+### 11. Turn repeated corrections into rules
+
+When a reviewer gives the same correction twice, it becomes a line in the project's agent instructions; when many projects need the same line, it becomes a handbook rule or a tool check. This feedback loop is how the handbook stays small and still prevents recurring review comments.
+
+### 12. Treat comprehension as part of quality
+
+Cheap code generation moves the cost to verification and understanding. Every change must be explainable by its author, legacy code gets characterization tests before it is changed, and large migrations proceed in small reversible steps (for example the strangler fig pattern) instead of rewrites.
+
 ## Milestones
 
 ### M1 — Structure and format
@@ -107,11 +123,16 @@ The most expensive review comments are about changes nobody asked for. Planned s
 - [ ] Configuration and secrets, dependency management, error handling across boundaries.
 - [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
 - [ ] Optional default error format based on RFC 9457 for projects without an established contract.
+- [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).
+- [ ] Refactoring and legacy modernization chapter: characterization tests, strangler fig, small reversible steps, separating refactoring from behavior changes (design decision 12).
 
 ### M6 — Agent efficiency and adoption kit
 
 - [ ] Generate the rule index (Markdown and JSON) from the chapters, with a CI check that it is current.
-- [ ] Adoption kit: `AGENTS.md` template that points to the settings and the rule index, pull request template with the checklist, architecture decision record template.
+- [ ] Adoption kit: `AGENTS.md` template that points to the settings and the rule index, with a "corrections" section for repeated mistakes; review guide template (review passes, blocking versus nit, nit cap); pull request template with the checklist; intent and plan templates; architecture decision record template.
+- [ ] Task request templates for common work (feature, bug fix, refactoring, investigation), so requests to agents state scope, constraints and done criteria up front.
+- [ ] Guidance on turning must-hold rules into automated gates (pre-commit checks, agent hooks, CI), since written instructions are advisory.
+- [ ] Handbook evaluations: a small set of real tasks run whenever rules or templates change, to check that agents following the handbook still produce in-scope, in-style changes.
 - [ ] Handbook quality checks in CI: link and anchor check, settings schema validation, Markdown lint.
 - [ ] Measure the token cost of each project profile's required reading and publish it.
 
@@ -128,3 +149,6 @@ The most expensive review comments are about changes nobody asked for. Planned s
 | Rules with a stated enforcement method | 100% |
 | Rules enforceable by a tool that have a tool mapping | 100% |
 | Pilot review comments about scope or style drift | Clearly lower than before adoption |
+| Changes merged after the first implementation pass | Rising during the pilot |
+| Merged diffs that match their accepted plan | Most non-trivial changes |
+| The same correction given twice without becoming a rule | Zero |
