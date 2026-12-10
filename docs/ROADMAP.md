@@ -157,6 +157,21 @@ The `repositories` setting records whether backend, frontend and documentation s
 
 When repositories are separate, changes that span them are linked by requirement ID and released in a documented order.
 
+### 17. Diagrams and settings live with the code
+
+Architecture is drawn with the C4 model and design with a small subset of UML, as text diagrams (Mermaid by default) committed next to the documentation they belong to ([DOC-07](v0/shared/documentation.md#doc-07--draw-architecture-with-c4-and-design-with-uml-as-text)). The models are fixed, so every project reads the same way; only the notation is a setting, because tooling differs. Image-only diagrams are not allowed as sources: they cannot be reviewed as diffs, and agents cannot read or update them.
+
+Each repository carries its own `handbook.settings.json` in its root. Two gaps remain: values shared by several repositories are copied (risk of drift), and a repository with several codebases has only one file. Both are planned as settings inheritance (an `extends` reference to a shared file) and per-folder settings files where the nearest one wins.
+
+### 18. Agents challenge, act and collaborate by explicit policy
+
+How far an agent may go, and how loudly it should disagree, are project decisions, not agent habits. They become settings, each backed by a rule, and are enforced by the agent tool's permissions, branch protection and the pipeline, because a settings file alone is advisory (decision 7).
+
+- **Challenge.** An agent that sees a better solution than the one requested says so **before** implementing: the concern, the alternative, the trade-off and a recommendation, in one short block, shown to the user in the conversation and repeated in the pull request description so it is not lost in unattended runs. The setting chooses which concerns are raised (`blocking-only`, `significant` as the default, or `all`). Concerns about correctness, security, data loss and legal obligations are always raised, whatever the setting. Once the person decides, the agent follows the decision, records significant ones (a decision record for architecture), and does not raise the same point again.
+- **Autonomy.** Defined by actions, not by a vague level: `advise` (read and propose only), `implement` (edit, run checks and commit locally) or `deliver` (also push a branch and open a pull request). Merging, deploying and touching production stay with people at every level. A separate list names changes that always need approval first, such as new dependencies, schema changes, public API changes, security-sensitive code, deleting files, calls to external services and scope changes.
+- **Collaboration.** The handbook does not prescribe a number of agents or name tool-specific skills: those change with every tool and model release, and several agents cost several times the tokens of one, while most coding work is hard to split without conflicts. It defines **roles** and **topologies** instead. Roles (implementer, reviewer, tester, researcher, documenter) are tied to the task cards and state what each role may change. Topologies are `single` (default), `author-reviewer` (a second agent with a fresh context reviews the change; cheap and effective) and `lead-workers` (a lead splits independent subtasks with non-overlapping files, for research or multi-repository work). Agents hand work to each other through the same artifacts people use: requirement, plan, change, review notes.
+- **Human interaction.** Checkpoints say where an agent stops for a person (by default: unclear requirements, the plan of a large task, and before merge). Between checkpoints, an agent asks only when the answer changes the outcome; otherwise it makes a reasonable assumption and states it. Every handoff ends with the same report: what was done, how it was verified, what was not done, risks, and decisions needed. People stay accountable for what is merged.
+
 ## Milestones
 
 ### M1 — Structure and format (done)
@@ -191,6 +206,7 @@ When repositories are separate, changes that span them are linked by requirement
 
 ### M4 — Architecture styles
 
+- [ ] Architecture documentation template: a trimmed arc42 structure whose views are C4 diagrams ([DOC-07](v0/shared/documentation.md#doc-07--draw-architecture-with-c4-and-design-with-uml-as-text)).
 - [ ] Overview: how to choose, how to record the choice (architecture decision records), how to migrate between styles.
 - [ ] Monolith, modular monolith (module boundaries, public module APIs, no shared tables across modules, dependency rules that can be tested), microservices (service boundaries, data ownership, synchronous versus asynchronous calls, versioning, sagas, observability).
 - [ ] Patterns: event-driven (event notification versus event-carried state, ordering, duplicates, schema evolution), CQRS, event sourcing (immutable events, projections, snapshots, upcasting).
@@ -238,10 +254,20 @@ When repositories are separate, changes that span them are linked by requirement
 - [ ] Handbook quality checks in CI: link and anchor check, settings schema validation, Markdown lint.
 - [ ] Measure the token cost of each project profile's required reading and publish it.
 
-### M10 — Pilot and 1.0
+### M10 — Working with agents: challenge, autonomy and collaboration
+
+- [ ] Rules for challenging decisions: when to raise a concern, the concern block format, where it is shown (conversation and pull request), the always-raised categories, and not re-raising decided points. Setting `agents.challenge` (`blocking-only`, `significant`, `all`).
+- [ ] Rules for autonomy: the three action levels and the actions that always stay with people. Settings `agents.autonomy` (`advise`, `implement`, `deliver`) and `agents.approvalRequiredFor` (list of change types).
+- [ ] Roles and topologies: role definitions linked to task cards, the `single`, `author-reviewer` and `lead-workers` topologies with when each pays off, and handoff artifacts. Settings `agents.topology` and `agents.maxParallel`.
+- [ ] Human interaction: default checkpoints, ask-or-assume rule, the standard handoff report. Setting `agents.checkpoints`.
+- [ ] Guidance for mapping these settings onto agent tool permissions, branch protection and pipeline gates.
+- [ ] Export the task cards and roles as agent skills in common tool formats, generated from the handbook rather than written by hand.
+- [ ] Settings inheritance (`extends` a shared settings file; objects merge, lists replace) and per-folder settings for repositories with several codebases (nearest file wins).
+
+### M11 — Pilot and 1.0
 
 - [ ] Apply the handbook to at least one backend and one frontend project, through at least one full cycle from requirements to release; record review comments that the handbook should have prevented.
-- [ ] Close gaps, freeze rule IDs, and release 1.0.0 in a new `v1` folder, keeping `v0` unchanged.
+- [ ] Close gaps and freeze rule IDs and settings. The maintainer decides when to release 1.0.0 in a new `v1` folder, keeping `v0` unchanged. Until then, no backward compatibility is kept.
 
 ## Measuring progress
 

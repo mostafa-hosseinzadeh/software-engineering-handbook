@@ -7,6 +7,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - DOC-07: draw architecture with the C4 model and design with UML, as text diagrams; new settings `documentation.diagrams.architecture` (`mermaid`, `plantuml`, `structurizr`, `d2`) and `documentation.diagrams.design` (`mermaid`, `plantuml`, `d2`), default `mermaid`.
 - Settings: each repository keeps its own `handbook.settings.json` in its root.
 - Versioning: before 1.0.0, rules, IDs and settings may change in any release without backward compatibility.
+- Roadmap: diagrams and settings live with the code (decision 17); agents challenge, act and collaborate by explicit policy, with planned settings for challenge level, autonomy, approvals, topology and human checkpoints (decision 18, milestone M10); settings inheritance and per-folder settings; an arc42-based architecture template.
 
 ## 0.5.0 — 2026-12-10
 

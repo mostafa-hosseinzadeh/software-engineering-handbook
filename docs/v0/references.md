@@ -16,6 +16,8 @@ External sources consulted while designing and extending this handbook. They inf
 - **Anthropic: Equipping agents for the real world with Agent Skills** — <https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills>; open specification: <https://agentskills.io/>. Progressive disclosure: a short index is always loaded, full instructions and references only when relevant.
 - **Using CLAUDE.md files** — <https://claude.com/blog/using-claude-md-files>. Keeping always-loaded agent instructions short and moving detail into referenced documents.
 
+- **How we built our multi-agent research system (Anthropic)** — <https://www.anthropic.com/engineering/multi-agent-research-system>. Multi-agent systems use several times the tokens of a single agent and suit parallel, independent work better than tightly coupled coding; used for the collaboration topologies in the roadmap.
+
 ## AI-native delivery
 
 - **Anthropic: The AI-native SDLC playbook** — <https://claude.com/blog/the-ai-native-sdlc-playbook>. A chain of committed artifacts (intent, spec, plan, diff with tests, reviewed pull request, incident record); no implementation without an accepted plan; failing test first for bug fixes; short agent instruction files that collect repeated corrections; hooks for policies that must always hold; review passes with a cap on nits; the authoring agent never approves its own change; metrics such as first-pass merge rate and plan-to-diff match.
