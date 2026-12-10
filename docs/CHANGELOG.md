@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Roadmap: branching strategy, versioning and DevOps as a milestone (M7), with options per part because backend and frontend are released differently (decision 20). Later milestones are renumbered.
 
 ## 0.9.0 — 2026-12-10
 

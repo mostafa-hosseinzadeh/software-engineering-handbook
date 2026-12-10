@@ -122,16 +122,16 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | --- | --- | --- | --- |
 | Discovery and requirements | Elicitation, analysis, specification, validation and change control; acceptance criteria; non-functional requirements; traceability | [`lifecycle/`](v0/lifecycle/requirements.md) | Done (M3) |
 | Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Partly done |
-| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | [`architecture/`](v0/architecture/README.md), `lifecycle/` | Decision records and architecture documents done (M4); design reviews and threat modeling planned (M7) |
+| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | [`architecture/`](v0/architecture/README.md), `lifecycle/` | Decision records and architecture documents done (M4); design reviews and threat modeling planned (M8) |
 | UI and UX design | Prototyping at the right fidelity, prototyping tools and where prototypes live, validating with users | [`frontend/`](v0/frontend/ui-prototyping.md) | Done (UX-01 to UX-04); design systems planned (M5) |
 | Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done for backend; frontend planned (M5) |
-| Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M7) |
+| Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M8) |
 | Review | Code review practice, review comment taxonomy | `shared/` | Partly done (checklist); planned (M6) |
-| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | `lifecycle/` | Planned (M8) |
-| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | `lifecycle/` | Planned (M8) |
-| Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M8) |
+| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | `delivery/` | Planned (M7) |
+| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | `lifecycle/` | Planned (M9) |
+| Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M9) |
 | Maintenance and evolution | Technical debt management, dependency hygiene, deprecation, data retention, decommissioning | `lifecycle/`, [task cards](v0/work/README.md) | Partly done (cards) |
-| Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | `lifecycle/` | Planned (M7) |
+| Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | `lifecycle/` | Planned (M8) |
 
 The task cards grow with the lifecycle: non-code task types such as requirements writing, estimation, release, incident response and post-incident review get their own cards.
 
@@ -182,6 +182,25 @@ Project documentation ([DOC](v0/shared/documentation.md)) is written for the peo
 - **Serving:** optionally served by the application itself (a help endpoint or in-app help pages), when the developer selects it; otherwise published separately.
 - **Languages:** the same languages as `documentation.languages` unless the project sets its own.
 
+### 20. Delivery is configured per part
+
+Branching, versioning and delivery are where backend and frontend differ most, so each part has its own options, with shared defaults:
+
+| Concern | Backend | Frontend |
+| --- | --- | --- |
+| What is released | A service or application, often with database migrations and a public API | Static files or an application bundle; for mobile apps, a store release |
+| Compatibility | Database changes in expand-then-contract steps; APIs never break consumers | Must work with the backend versions that are live at the same time; mobile apps live on in old versions for months |
+| Rollback | Code rolls back; data does not, so migrations must allow it | Switch back to the previous build; caches and service workers must not keep a broken version alive |
+| Versioning | Semantic versions for APIs and libraries; a build or release number for deployed services | A build number or calendar version shown in the interface; semantic versions for shared component libraries |
+
+The settings choose, per part:
+
+- **Branching strategy:** `trunk-based` (default: short-lived branches merged daily, unfinished work behind feature flags), `github-flow` (feature branches merged to main and deployed from main), `gitflow` (develop and release branches, for scheduled releases of versioned products), or `release-branches` (main plus a maintained branch per supported release). Also the branch naming pattern (for example `<type>/<requirement ID>-<short-title>`), the merge method (squash, rebase or merge commit) and the maximum branch age.
+- **Versioning:** `semver` (default), `calver` or `build-number`; where the version comes from (Git tags or a file); the commit message convention (`conventional` or free form); and whether the changelog is written by hand or generated.
+- **DevOps:** the pipeline stages and gates every change passes (build, static checks, tests by size, security scans, packaging), environments and how a build is promoted through them (the same artifact in every environment), deployment mode (`continuous-deployment` or `continuous-delivery` with a manual approval), rollout strategy (`rolling`, `blue-green`, `canary` or `recreate`; for frontends, atomic switch of static files), feature flags, and infrastructure as code.
+
+When backend and frontend live in separate repositories, the plan also covers the order of releases for changes that span them (backend first, with additive changes) and a record of which versions work together.
+
 ## Milestones
 
 ### M1 — Structure and format (done)
@@ -194,7 +213,7 @@ Project documentation ([DOC](v0/shared/documentation.md)) is written for the peo
 - [x] Add [kinds of work](v0/work/README.md): greenfield and brownfield guidance, rules WORK-01 to WORK-06, and a card for each change task and knowledge task.
 - [x] Add GEN-10 (right-sized solutions) and GEN-11 (plan large tasks, implement gradually).
 - [x] Add a references page.
-- [ ] Task request and plan templates that state the task type (moved to M9 with the adoption kit).
+- [ ] Task request and plan templates that state the task type (moved to M10 with the adoption kit).
 
 ### M2 — Testing (done)
 
@@ -272,7 +291,18 @@ Project documentation ([DOC](v0/shared/documentation.md)) is written for the peo
 - [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).
 - [ ] Refactoring and legacy modernization chapter: characterization tests, strangler fig, small reversible steps, separating refactoring from behavior changes (design decision 12).
 
-### M7 — Lifecycle: from idea to plan
+### M7 — Delivery: branching, versioning and DevOps
+
+- [ ] Branching chapter: the four strategies with when each fits, branch naming, short-lived branches, merge method, protected main branch, keeping branches current, and how agents create and name branches (design decision 20).
+- [ ] Versioning chapter: semantic and calendar versions and build numbers, what a breaking change is for an API, a database, a library and a user interface, where the version lives, tagging releases, commit message conventions, and changelogs.
+- [ ] DevOps chapter: pipeline stages and quality gates, build once and promote the same artifact, environments and configuration per environment, deployment modes and rollout strategies, rollback and roll-forward, feature flags and their removal, infrastructure as code, secrets in pipelines, and pipeline speed.
+- [ ] Backend specifics: ordering database migrations with deployments (expand, deploy, contract), zero-downtime deployment, API version support periods.
+- [ ] Frontend specifics: cache-busted static files, atomic switch and instant rollback, service worker updates, showing the version in the interface, mobile store releases and forced upgrades.
+- [ ] Coordinating releases across separate backend and frontend repositories, and recording which versions work together.
+- [ ] Settings per part, with shared defaults: `delivery.<part>.branching` (`strategy`, `namePattern`, `mergeMethod`, `maxBranchAgeDays`), `delivery.<part>.versioning` (`scheme`, `source`, `commitConvention`, `changelog`) and `delivery.<part>.deployment` (`mode`, `strategy`, `environments`, `featureFlags`).
+- [ ] Task card for release.
+
+### M8 — Lifecycle: from idea to plan
 
 - [ ] Add a `lifecycle/` part for stages that involve no code.
 - [ ] Planning and estimation: work breakdown into small deliverable steps, sizing, dependencies, risks, definition of ready and definition of done.
@@ -281,17 +311,17 @@ Project documentation ([DOC](v0/shared/documentation.md)) is written for the peo
 - [ ] Team practices: writing issues, pull request descriptions and status updates; knowledge sharing and onboarding; decision making and escalation; responsible use of AI tools (what data may be shared, human accountability for AI output).
 - [ ] Task card for estimation.
 
-### M8 — Lifecycle: release, operations and retirement
+### M9 — Lifecycle: release, operations and retirement
 
-- [ ] Release and deployment: versioning and release notes, environments and promotion, pipeline gates, feature flags, rollout strategies (gradual, blue-green, canary), rollback, change approval and release communication.
+- [ ] Release management: release notes for users, change approval and release communication (branching, versioning and deployment are in M7).
 - [ ] Operations: observability (structured logs, correlation IDs, metrics, traces), service level objectives and alerting, on-call, runbooks, capacity and cost.
 - [ ] Incident management: severity levels, roles, communication, blameless post-incident reviews with tracked follow-up actions.
 - [ ] Evolution and retirement: technical debt register and paydown, dependency hygiene, deprecation and sunset of APIs and features, data retention and deletion, decommissioning a system.
 - [ ] User documentation chapter (design decision 19): what user documentation covers, writing for users rather than developers, screenshots and examples kept current, updating it in the same change as user-visible behavior, release notes for users, and generating PDF or HTML from text sources.
 - [ ] User documentation settings: `userDocumentation.formats` (`markdown`, `asciidoc`, `html`, `pdf`, `database`), `userDocumentation.repository` (`backend` default, `frontend`, `documentation`), `userDocumentation.path` (default `user-docs`), `userDocumentation.serveInApp` (default `false`) and `userDocumentation.languages`.
-- [ ] Task cards for release, incident response, post-incident review and user documentation updates.
+- [ ] Task cards for incident response, post-incident review and user documentation updates.
 
-### M9 — Agent efficiency and adoption kit
+### M10 — Agent efficiency and adoption kit
 
 - [ ] Generate the rule index (Markdown and JSON) from the chapters, with a CI check that it is current.
 - [ ] Handbook cheatsheet: one page, printable, generated from the chapters like the rule index: each rule's ID and one-line summary grouped by part, the task types with what each may change, the settings with their defaults, the review checklist in short form, and the order of precedence. For people it is a quick reminder; for agents it is the cheapest starting point, from which they open full rules by ID only when needed.
@@ -302,7 +332,7 @@ Project documentation ([DOC](v0/shared/documentation.md)) is written for the peo
 - [ ] Handbook quality checks in CI: link and anchor check, settings schema validation, Markdown lint.
 - [ ] Measure the token cost of each project profile's required reading and publish it.
 
-### M10 — Working with agents: challenge, autonomy and collaboration
+### M11 — Working with agents: challenge, autonomy and collaboration
 
 - [ ] Rules for challenging decisions: when to raise a concern, the concern block format, where it is shown (conversation and pull request), the always-raised categories, and not re-raising decided points. Setting `agents.challenge` (`blocking-only`, `significant`, `all`).
 - [ ] Rules for autonomy: the three action levels and the actions that always stay with people. Settings `agents.autonomy` (`advise`, `implement`, `deliver`) and `agents.approvalRequiredFor` (list of change types).
@@ -312,7 +342,7 @@ Project documentation ([DOC](v0/shared/documentation.md)) is written for the peo
 - [ ] Export the task cards and roles as agent skills in common tool formats, generated from the handbook rather than written by hand.
 - [ ] Settings inheritance (`extends` a shared settings file; objects merge, lists replace) and per-folder settings for repositories with several codebases (nearest file wins).
 
-### M11 — Pilot and 1.0
+### M12 — Pilot and 1.0
 
 - [ ] Apply the handbook to at least one backend and one frontend project, through at least one full cycle from requirements to release; record review comments that the handbook should have prevented.
 - [ ] Close gaps and freeze rule IDs and settings. The maintainer decides when to release 1.0.0 in a new `v1` folder, keeping `v0` unchanged. Until then, no backward compatibility is kept.
