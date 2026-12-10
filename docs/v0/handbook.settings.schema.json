@@ -95,6 +95,197 @@
         }
       }
     },
+    "delivery": {
+      "description": "Branching, versioning and deployment per part (delivery part).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "branching": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "strategy": {
+                  "description": "BR-01.",
+                  "enum": ["trunk-based", "github-flow", "gitflow", "release-branches"],
+                  "default": "trunk-based"
+                },
+                "namePattern": {
+                  "description": "Branch name pattern (BR-03).",
+                  "type": "string",
+                  "minLength": 1,
+                  "default": "<type>/<requirement>-<short-title>"
+                },
+                "mergeMethod": {
+                  "description": "BR-05.",
+                  "enum": ["squash", "rebase", "merge"],
+                  "default": "squash"
+                },
+                "maxBranchAgeDays": {
+                  "description": "BR-02.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 3
+                }
+              }
+            },
+            "versioning": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "scheme": {
+                  "description": "VER-01.",
+                  "enum": ["semver", "calver", "build-number"],
+                  "default": "semver"
+                },
+                "source": {
+                  "description": "VER-03.",
+                  "enum": ["git-tag", "file"],
+                  "default": "git-tag"
+                },
+                "commitConvention": {
+                  "description": "VER-04.",
+                  "enum": ["conventional", "free"],
+                  "default": "conventional"
+                },
+                "changelog": {
+                  "description": "VER-05. generated requires the conventional commit convention.",
+                  "enum": ["manual", "generated"],
+                  "default": "manual"
+                }
+              }
+            },
+            "deployment": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "description": "CD-03.",
+                  "enum": ["continuous-delivery", "continuous-deployment"],
+                  "default": "continuous-delivery"
+                },
+                "strategy": {
+                  "description": "CD-04.",
+                  "enum": ["rolling", "blue-green", "canary", "recreate", "atomic"],
+                  "default": "rolling"
+                },
+                "environments": {
+                  "description": "Environments a build is promoted through, in order (CD-02).",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "default": ["development", "staging", "production"]
+                },
+                "featureFlags": {
+                  "description": "CD-05.",
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            }
+          }
+        },
+        "frontend": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "branching": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "strategy": {
+                  "description": "BR-01.",
+                  "enum": ["trunk-based", "github-flow", "gitflow", "release-branches"],
+                  "default": "trunk-based"
+                },
+                "namePattern": {
+                  "description": "Branch name pattern (BR-03).",
+                  "type": "string",
+                  "minLength": 1,
+                  "default": "<type>/<requirement>-<short-title>"
+                },
+                "mergeMethod": {
+                  "description": "BR-05.",
+                  "enum": ["squash", "rebase", "merge"],
+                  "default": "squash"
+                },
+                "maxBranchAgeDays": {
+                  "description": "BR-02.",
+                  "type": "integer",
+                  "minimum": 1,
+                  "default": 3
+                }
+              }
+            },
+            "versioning": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "scheme": {
+                  "description": "VER-01.",
+                  "enum": ["semver", "calver", "build-number"],
+                  "default": "semver"
+                },
+                "source": {
+                  "description": "VER-03.",
+                  "enum": ["git-tag", "file"],
+                  "default": "git-tag"
+                },
+                "commitConvention": {
+                  "description": "VER-04.",
+                  "enum": ["conventional", "free"],
+                  "default": "conventional"
+                },
+                "changelog": {
+                  "description": "VER-05. generated requires the conventional commit convention.",
+                  "enum": ["manual", "generated"],
+                  "default": "manual"
+                }
+              }
+            },
+            "deployment": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "mode": {
+                  "description": "CD-03.",
+                  "enum": ["continuous-delivery", "continuous-deployment"],
+                  "default": "continuous-delivery"
+                },
+                "strategy": {
+                  "description": "CD-04.",
+                  "enum": ["rolling", "blue-green", "canary", "recreate", "atomic"],
+                  "default": "atomic"
+                },
+                "environments": {
+                  "description": "Environments a build is promoted through, in order (CD-02).",
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]*$"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "default": ["development", "staging", "production"]
+                },
+                "featureFlags": {
+                  "description": "CD-05.",
+                  "type": "boolean",
+                  "default": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "architecture": {
       "type": "object",
       "additionalProperties": false,

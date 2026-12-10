@@ -5,6 +5,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 ## Unreleased
 
 - Fix a roadmap link to the shared engineering foundations milestone.
+- Delivery part: branching BR-01 to BR-06 (strategy per part, short-lived branches, naming, protected main line, merge method, agents on their own branches) and versioning VER-01 to VER-05 (scheme per part, breaking changes per artifact, one version source and tags, commit conventions, release notes); `delivery.<part>.branching` and `delivery.<part>.versioning` settings for `backend` and `frontend`.
 
 ## 0.14.0 — 2026-12-10
 

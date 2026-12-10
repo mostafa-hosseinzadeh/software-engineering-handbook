@@ -24,6 +24,18 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `requirements.idPrefix` | Upper-case letters and digits, starting with a letter | `R` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
 | `workflow.planRequired` | `large-tasks`, `all-changes`, `on-request` | `large-tasks` | [FLOW-04](shared/change-workflow.md#flow-04--move-from-requirement-to-plan-to-change-to-review) |
 | `workflow.planLocation` | `pull-request`, `documentation-repository` | `pull-request` | [FLOW-04](shared/change-workflow.md#flow-04--move-from-requirement-to-plan-to-change-to-review) |
+| `delivery.<part>.branching.strategy` | `trunk-based`, `github-flow`, `gitflow`, `release-branches` | `trunk-based` | [BR](delivery/branching.md) |
+| `delivery.<part>.branching.namePattern` | Pattern with `<type>`, `<requirement>`, `<short-title>` | `<type>/<requirement>-<short-title>` | [BR](delivery/branching.md) |
+| `delivery.<part>.branching.mergeMethod` | `squash`, `rebase`, `merge` | `squash` | [BR](delivery/branching.md) |
+| `delivery.<part>.branching.maxBranchAgeDays` | Whole number of days | `3` | [BR](delivery/branching.md) |
+| `delivery.<part>.versioning.scheme` | `semver`, `calver`, `build-number` | `semver` | [VER](delivery/versioning.md) |
+| `delivery.<part>.versioning.source` | `git-tag`, `file` | `git-tag` | [VER](delivery/versioning.md) |
+| `delivery.<part>.versioning.commitConvention` | `conventional`, `free` | `conventional` | [VER](delivery/versioning.md) |
+| `delivery.<part>.versioning.changelog` | `manual`, `generated` | `manual` | [VER](delivery/versioning.md) |
+| `delivery.<part>.deployment.mode` | `continuous-delivery`, `continuous-deployment` | `continuous-delivery` | [CD](delivery/pipelines-and-deployment.md) |
+| `delivery.<part>.deployment.strategy` | `rolling`, `blue-green`, `canary`, `recreate`, `atomic` | backend `rolling`, frontend `atomic` | [CD](delivery/pipelines-and-deployment.md) |
+| `delivery.<part>.deployment.environments` | Ordered list of environment names | `["development", "staging", "production"]` | [CD](delivery/pipelines-and-deployment.md) |
+| `delivery.<part>.deployment.featureFlags` | `true`, `false` | `false` | [CD](delivery/pipelines-and-deployment.md) |
 | `project.parts` | List of `backend`, `frontend` | `["backend", "frontend"]` | Which part folders to read; `shared/` always applies |
 | `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | [Architecture](architecture/README.md) |
 | `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | [Architecture](architecture/README.md) |
@@ -115,6 +127,10 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 ### Workflow
 
 `workflow.planRequired` sets how much planning happens before code. `large-tasks` keeps small fixes lightweight while large changes get a reviewed plan; `all-changes` suits teams where agents do most of the work and every change should be reviewed as a plan first; `on-request` leaves it to the person assigning the task. `workflow.planLocation` keeps plans in the pull request description, where they are reviewed with the code, or as files in the documentation repository, where they outlive the pull request and can be resumed by anyone.
+
+### Delivery
+
+`<part>` is `backend` or `frontend`: each part has its own branching, versioning and deployment options, because they are released differently ([delivery](delivery/README.md)). A part that is not listed uses the defaults. For example, a backend with a public API may use `semver`, `trunk-based` and `rolling`, while its web frontend uses `build-number`, `github-flow`, `atomic` deployment and feature flags.
 
 ### Security level
 

@@ -18,6 +18,35 @@
     "planRequired": "large-tasks",
     "planLocation": "pull-request"
   },
+  "delivery": {
+    "backend": {
+      "branching": {
+        "strategy": "trunk-based",
+        "mergeMethod": "squash"
+      },
+      "versioning": {
+        "scheme": "semver",
+        "commitConvention": "conventional"
+      },
+      "deployment": {
+        "mode": "continuous-delivery",
+        "strategy": "rolling",
+        "environments": ["development", "staging", "production"]
+      }
+    },
+    "frontend": {
+      "branching": {
+        "strategy": "github-flow"
+      },
+      "versioning": {
+        "scheme": "build-number"
+      },
+      "deployment": {
+        "strategy": "atomic",
+        "featureFlags": true
+      }
+    }
+  },
   "architecture": {
     "style": "monolith",
     "patterns": []
