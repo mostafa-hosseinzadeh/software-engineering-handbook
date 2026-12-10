@@ -24,7 +24,7 @@ A familiar, slightly longer implementation is often better than a concise altern
 
 ## GEN-06 — Ask before departing from a "must"
 
-When a rule requires approval (for example [API-02](03-api-design.md#api-02--prefer-get-and-post-obtain-approval-for-other-verbs)), ask the person responsible for the task before implementing the departure. Show the concrete proposal and the precedent. Approval already given for the specific task covers it; do not ask again. Precedent alone is not approval.
+When a rule requires approval (for example [API-02](03-api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others)), ask the person responsible for the task before implementing the departure. Show the concrete proposal and the precedent. Approval already given for the specific task covers it; do not ask again. Precedent alone is not approval.
 
 ## GEN-07 — Report honestly
 

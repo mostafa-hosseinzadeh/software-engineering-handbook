@@ -1,27 +1,35 @@
 # 3. API design
 
-## API-01 — Keep URLs short; prefer request bodies for parameters
+## API-01 — Keep URLs within the configured style
 
-Keep every URL **strictly shorter than 80 characters** (79 at most). Also check the limits of the actual gateway, reverse proxy or web server that serves the route, including any deployment prefix that is part of the request path; infrastructure limits may be stricter than this budget.
+Apply the project's `api.urlStyle` setting ([settings](settings.md)); the default is `short`.
 
-Prefer passing parameters in a request DTO in a **POST body**. When a parameterized GET would exceed the budget or a confirmed infrastructure limit, convert that operation to POST with body binding within the task, and update its callers, API documentation and tests. Never put a body on a GET. GET remains right for operations whose URLs stay within the limit. Do not migrate unrelated endpoints as part of another task.
+**`short` (default).** Keep every URL at most `api.maxUrlLength` characters (default 79, that is, strictly shorter than 80). Prefer passing parameters in a request DTO in a **POST body**. When a parameterized GET would exceed the limit, convert that operation to POST with body binding within the task, and update its callers, API documentation and tests. GET remains right for operations whose URLs stay within the limit.
 
-## API-02 — Prefer GET and POST; obtain approval for other verbs
+**`long`.** There is no project length budget. Reads may take parameters in the query string. Use a body when parameters are large or structured.
 
-Use **GET** for safe reads and **POST** for everything else. Introduce another verb (PUT, PATCH, DELETE, …) only when both conditions hold:
+In both styles:
 
-1. The same project already uses that verb for a comparable operation.
+- Check the limits of the actual gateway, reverse proxy or web server that serves the route, including any deployment prefix that is part of the request path; infrastructure limits may be stricter than the setting.
+- Never put a body on a GET, and never put secrets or personal data in a URL.
+- Do not migrate unrelated endpoints as part of another task.
+
+## API-02 — Use the allowed HTTP methods; obtain approval for others
+
+Use the methods listed in `api.allowedHttpMethods` (default `GET` and `POST`): GET for safe reads, and the other listed methods for their usual semantics. Introduce a method outside the list only when both conditions hold:
+
+1. The same project already uses that method for a comparable operation.
 2. The person responsible for the task explicitly approves the departure **before implementation**.
 
-When asking, show the comparable usage and the concrete proposed operation. Existing precedent by itself is not approval ([GEN-06](01-working-principles.md#gen-06--ask-before-departing-from-a-must)). An external provider's required HTTP method stays as the provider defines it.
+When asking, show the comparable usage and the concrete proposed operation. Existing precedent by itself is not approval ([GEN-06](01-working-principles.md#gen-06--ask-before-departing-from-a-must)). An external provider's required HTTP method stays as the provider defines it. Adding a method to the list is a project-level decision recorded in the settings file, not a per-task shortcut.
 
-Check the method allowlist of the route in the gateway or proxy as well: a controller attribute does not make a method reachable through a route that only forwards POST.
+Check the method allowlist of the route in the gateway or proxy as well: a controller attribute does not make a method reachable through a route that only forwards some methods.
 
 ## API-03 — Use a project and version prefix for routes
 
 New API routes follow `/api/{project}/{version}/{resource-or-action}`, for example `/api/inventory/v1/orders`. Use the same project segment throughout the project and an explicit version such as `v1`.
 
-When a project documents a different established routing convention, follow that convention consistently instead. Migrating existing routes is a contract change: coordinate it with gateway mappings, callers, API documentation and project documentation, and keep [API-01](#api-01--keep-urls-short-prefer-request-bodies-for-parameters) and [API-02](#api-02--prefer-get-and-post-obtain-approval-for-other-verbs). Record nonconforming routes as migration gaps rather than claiming compliance.
+When a project documents a different established routing convention, follow that convention consistently instead. Migrating existing routes is a contract change: coordinate it with gateway mappings, callers, API documentation and project documentation, and keep [API-01](#api-01--keep-urls-within-the-configured-style) and [API-02](#api-02--use-the-allowed-http-methods-obtain-approval-for-others). Record nonconforming routes as migration gaps rather than claiming compliance.
 
 ## API-04 — Preserve the public error contract
 
