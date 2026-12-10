@@ -16,6 +16,19 @@ External sources consulted while designing and extending this handbook. They inf
 - **Anthropic: Equipping agents for the real world with Agent Skills** — <https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills>; open specification: <https://agentskills.io/>. Progressive disclosure: a short index is always loaded, full instructions and references only when relevant.
 - **Using CLAUDE.md files** — <https://claude.com/blog/using-claude-md-files>. Keeping always-loaded agent instructions short and moving detail into referenced documents.
 
+## AI-native delivery
+
+- **Anthropic: The AI-native SDLC playbook** — <https://claude.com/blog/the-ai-native-sdlc-playbook>. A chain of committed artifacts (intent, spec, plan, diff with tests, reviewed pull request, incident record); no implementation without an accepted plan; failing test first for bug fixes; short agent instruction files that collect repeated corrections; hooks for policies that must always hold; review passes with a cap on nits; the authoring agent never approves its own change; metrics such as first-pass merge rate and plan-to-diff match.
+- **Thoughtworks: AI-first software delivery** — <https://www.thoughtworks.com/engineering/ai-first-software-delivery>. AI across the whole delivery process from inception to maintenance, not only coding; productivity claims are hard to measure.
+- **IBM: AI in the SDLC** — <https://www.ibm.com/think/topics/ai-in-sdlc>. AI support at every lifecycle phase, with a caution against over-reliance.
+- **White et al.: ChatGPT Prompt Patterns for Improving Code Quality, Refactoring, Requirements Elicitation, and Software Design** — <https://arxiv.org/abs/2303.07839>. Reusable request patterns; basis for the planned task request templates.
+- **AlOmar et al.: ChatGPT for Code Refactoring: Analyzing Topics, Interaction, and Effective Prompts** — <https://arxiv.org/abs/2509.08090>. In 715 refactoring conversations, a structured request template produced concise, accurate answers in fewer rounds.
+
+## Refactoring, modernization and technical debt
+
+- **Sourcegraph: Legacy Code Modernization: A Practical Guide for Engineering Teams** — <https://sourcegraph.com/blog/legacy-code-modernization>. Characterization tests before changing legacy code, the strangler fig pattern, and where AI helps or hurts.
+- **Sonar: Reduce technical debt** — <https://www.sonarsource.com/solutions/reduce-technical-debt/>. Quality gates on every pull request that stop new debt before merge (vendor page).
+
 ## Architecture styles
 
 - **Azure Architecture Center: architecture styles** — <https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/>; event-driven style: <https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/event-driven>. Vendor-neutral catalog of styles with their fit, benefits and challenges.
