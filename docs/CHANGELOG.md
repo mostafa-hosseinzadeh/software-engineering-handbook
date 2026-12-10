@@ -4,9 +4,30 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Lifecycle: planning and estimation PLAN-01 to PLAN-06, design reviews and privacy by design DES-01 to DES-04, manual quality assurance QA-01 to QA-04; setting `planning.estimationUnit` (`t-shirt`, `story-points`, `ideal-days`, `none`).
-- Lifecycle: team practices TEAM-01 to TEAM-05 (issues, status updates, knowledge sharing and onboarding, decisions and escalation, responsible use of AI tools).
-- New estimation task card; the lifecycle index, overview, home page, design and planning card and roadmap link the new chapters; M8 is done.
+Nothing yet.
+
+## 0.17.0 — 2026-12-10
+
+Planning, design reviews, manual quality assurance and team practices.
+
+### Lifecycle
+
+- Planning and estimation PLAN-01 to PLAN-06: small slices, estimates with ranges, dependencies and risks, definition of ready, definition of done, re-planning.
+- Design reviews and privacy by design DES-01 to DES-04: when a review is required, the review questions, privacy by design, recording the outcome.
+- Manual quality assurance QA-01 to QA-04: exploratory testing, acceptance and sign-off, realistic and safe test environments, handling findings.
+- Team practices TEAM-01 to TEAM-05: issues, status updates, knowledge sharing and onboarding, decisions and escalation, responsible use of AI tools.
+
+### Kinds of work
+
+- New estimation task card.
+
+### Settings
+
+- `planning.estimationUnit`: `t-shirt` (default), `story-points`, `ideal-days` or `none`.
+
+### Roadmap
+
+- Lifecycle from idea to plan (M8) is done.
 
 ## 0.16.0 — 2026-12-10
 
