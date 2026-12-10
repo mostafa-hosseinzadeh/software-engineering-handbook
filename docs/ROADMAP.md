@@ -123,6 +123,7 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | Discovery and requirements | Elicitation, analysis, specification, validation and change control; acceptance criteria; non-functional requirements; traceability | `lifecycle/` | Planned first (M3, decision 15) |
 | Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Partly done |
 | Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | `architecture/`, `lifecycle/` | Planned (M4, M7) |
+| UI and UX design | Prototyping at the right fidelity, prototyping tools and where prototypes live, validating with users | [`frontend/`](v0/frontend/ui-prototyping.md) | Done (UX-01 to UX-04); design systems planned (M5) |
 | Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done for backend; frontend planned (M5) |
 | Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M7) |
 | Review | Code review practice, review comment taxonomy | `shared/` | Partly done (checklist); planned (M6) |
@@ -214,6 +215,8 @@ How far an agent may go, and how loudly it should disagree, are project decision
 
 ### M5 — Frontend part
 
+- [x] UI and UX prototyping: fidelity, tool and location settings (`frontend.prototyping`), prototypes kept out of production, validation with users.
+- [ ] Design systems and design tokens: one source for colors, type and spacing shared by prototypes and code.
 - [ ] Structure and components, state and data fetching, consuming APIs (timeouts, retries with idempotency keys, error display), forms and validation.
 - [ ] Accessibility (WCAG 2.2 level AA as default), performance (Core Web Vitals targets), internationalization and right-to-left layouts, frontend security (XSS, token storage, content security policy).
 
