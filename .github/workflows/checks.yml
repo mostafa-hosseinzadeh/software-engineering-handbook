@@ -20,5 +20,5 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Check generated pages, links, anchors and settings
+      - name: Check generated pages, rules, links, anchors, settings and Markdown
         run: python3 tools/handbook.py check

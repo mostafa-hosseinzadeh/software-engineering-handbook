@@ -29,7 +29,7 @@ python3 tools/handbook.py generate
 python3 tools/handbook.py check
 ```
 
-`check` fails when a generated page is stale, a rule ID is duplicated or has no card line, a link or anchor is broken, or the settings examples do not match the schema. The same check runs in CI on every push and pull request.
+`check` fails when a generated page is stale, a rule ID is duplicated or has no card line, a link or anchor is broken, the settings examples do not match the schema, or Markdown has trailing spaces, double blank lines, skipped heading levels, uneven tables or a wrong number of top-level headings. The same check runs in CI on every push and pull request.
 
 ## GitHub Pages
 

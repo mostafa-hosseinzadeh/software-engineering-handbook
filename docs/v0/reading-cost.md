@@ -7,10 +7,11 @@ How much text an agent reads for version 0.23.0, estimated at about four charact
 | What | Estimated tokens |
 | --- | --- |
 | [Cheatsheet](cheatsheet.md) | 13,644 |
+| [Compact rule index](rule-index-compact.md) | 5,455 |
 | [Rule index](rule-index.md) | 16,650 |
 | A task card | about 405 |
 
-The recommended start is the cheatsheet or the rule index plus the task's card; rules are then opened one by one. Reading every page a project's settings select costs much more:
+The recommended start is the compact rule index plus the task's card; rules are then opened one by one. Reading every page a project's settings select costs much more:
 
 | Project profile | Pages | Estimated tokens for all selected pages |
 | --- | --- | --- |

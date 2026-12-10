@@ -14,5 +14,4 @@ Software engineering is more than code. This part covers the stages of the softw
 | [Non-functional requirements catalog](non-functional-requirements.md) | — | Qualities to consider for every feature, with example targets and how each is checked |
 | [Requirement template](templates/requirement.md) | — | The structure of a requirement file |
 
-
 Delivery and operations have their own parts: [delivery](../delivery/README.md) and [operations](../operations/README.md).

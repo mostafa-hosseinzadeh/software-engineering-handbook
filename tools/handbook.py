@@ -162,6 +162,31 @@ def render_index(rules):
     return "\n".join(out).rstrip() + "\n"
 
 
+def render_compact(rules):
+    out = [
+        GENERATED_NOTE,
+        "",
+        "# Compact rule index",
+        "",
+        f"Every rule in version {version()} by ID and title only, one line per page: the cheapest start for an agent. "
+        "Open a page by its link to read a rule; the [rule index](rule-index.md) adds when each rule applies.",
+        "",
+    ]
+    pages = []
+    for r in rules:
+        if not pages or pages[-1][0] != r["page"]:
+            pages.append((r["page"], r["pageTitle"], r["selectedBy"], r["partName"], []))
+        pages[-1][4].append(f"{r['id']} {r['title']}")
+    part = None
+    for page, title, sel, part_name, items in pages:
+        if part_name != part:
+            part = part_name
+            out += ["", f"## {part}", ""] if out[-1] else [f"## {part}", ""]
+        note = f" (when {sel})" if sel else ""
+        out.append(f"- [{title}]({page}){note}: " + "; ".join(items) + ".")
+    return "\n".join(out).rstrip() + "\n"
+
+
 def render_json(rules):
     keys = ["id", "title", "part", "page", "anchor", "appliesWhen", "enforcement", "check", "selectedBy"]
     data = {"version": version(), "rules": [{k: r[k] for k in keys} for r in rules]}
@@ -283,10 +308,11 @@ def render_cost(rules):
         "| What | Estimated tokens |",
         "| --- | --- |",
         f"| [Cheatsheet](cheatsheet.md) | {cheat_tokens:,} |",
+        f"| [Compact rule index](rule-index-compact.md) | {tokens(render_compact(rules)):,} |",
         f"| [Rule index](rule-index.md) | {index_tokens:,} |",
         f"| A task card | about {round(sum(page_tokens('work/' + t) for _, t, _, _ in task_rows()) / max(1, len(task_rows()))):,} |",
         "",
-        "The recommended start is the cheatsheet or the rule index plus the task's card; rules are then opened one by one. "
+        "The recommended start is the compact rule index plus the task's card; rules are then opened one by one. "
         "Reading every page a project's settings select costs much more:",
         "",
         "| Project profile | Pages | Estimated tokens for all selected pages |",
@@ -333,7 +359,7 @@ def render_skills(rules):
 Follow the Software Engineering Handbook in every task: {SITE}
 
 1. Read `handbook.settings.json` in the repository (the nearest one above the files you change). Missing settings use the handbook defaults.
-2. Use the [rule index]({SITE}rule-index.html) or the [cheatsheet]({SITE}cheatsheet.html) to find rules by ID; open a rule only when it applies.
+2. Read the [compact rule index]({SITE}rule-index-compact.html) to find rules by ID; open a rule only when it applies. The [rule index]({SITE}rule-index.html) adds when each rule applies.
 3. Name the task type and use its handbook skill, or its [card]({SITE}work/).
 4. Respect the `agents` settings: raise concerns before implementing, act only within `agents.autonomy`, get approval for `agents.approvalRequiredFor`, and stop at `agents.checkpoints` ([working with agents]({SITE}agents/)).
 5. Before saying done, run the checks, walk through the [review checklist]({SITE}shared/change-workflow.html#review-checklist), and end with the handoff report: done, verified, not done, risks, decisions needed.
@@ -359,6 +385,7 @@ Order of precedence: correctness, security and data safety; the task's explicit 
 GENERATED = {
     "rule-index.md": render_index,
     "rule-index.json": render_json,
+    "rule-index-compact.md": render_compact,
     "cheatsheet.md": render_cheatsheet,
     "reading-cost.md": render_cost,
 }
@@ -420,6 +447,57 @@ def check_settings():
     return errors
 
 
+def lint_markdown():
+    """Small Markdown lint: whitespace, blank lines, headings, table shape, final newline."""
+    problems = []
+    files = []
+    for dirpath, _, names in os.walk(DOCS):
+        files += [os.path.join(dirpath, n) for n in names if n.endswith(".md")]
+    files += [os.path.join(ROOT, n) for n in ("README.md", "AGENTS.md")]
+    for f in sorted(files):
+        rel = os.path.relpath(f, ROOT)
+        text = read(f)
+        if not text.endswith("\n") or text.endswith("\n\n"):
+            problems.append(f"{rel}: must end with exactly one newline")
+        in_code = False
+        blank = 0
+        level = 0
+        h1 = 0
+        table_cols = None
+        for n, line in enumerate(text.splitlines(), 1):
+            if line.lstrip().startswith(("```", "~~~")):
+                in_code = not in_code
+                table_cols = None
+                blank = 0
+                continue
+            if in_code:
+                continue
+            if line != line.rstrip():
+                problems.append(f"{rel}:{n}: trailing whitespace")
+            blank = blank + 1 if not line.strip() else 0
+            if blank == 2:
+                problems.append(f"{rel}:{n}: more than one blank line")
+            m = re.match(r"^(#+) ", line)
+            if m:
+                new = len(m.group(1))
+                if new == 1:
+                    h1 += 1
+                if level and new > level + 1:
+                    problems.append(f"{rel}:{n}: heading jumps from level {level} to {new}")
+                level = new
+            if line.startswith("|"):
+                cols = len(re.findall(r"(?<!\\)\|", line.replace("`|`", ""))) - 1
+                if table_cols is None:
+                    table_cols = cols
+                elif cols != table_cols:
+                    problems.append(f"{rel}:{n}: table row has {cols} cells, header has {table_cols}")
+            else:
+                table_cols = None
+        if h1 != 1:
+            problems.append(f"{rel}: has {h1} level-1 headings, expected 1")
+    return problems
+
+
 def check_rules(rules):
     problems = []
     seen = {}
@@ -463,6 +541,7 @@ def main():
             if not os.path.exists(path) or read(path) != content:
                 problems.append(f"docs/v0/{rel} is out of date: run python3 tools/handbook.py generate")
         problems += check_rules(rules)
+        problems += lint_markdown()
         problems += check_links()
         problems += check_settings()
         for p in problems:
