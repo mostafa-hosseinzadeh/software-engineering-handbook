@@ -11,11 +11,13 @@ This handbook is one set of guidelines for everyone who changes software: engine
 ## How to use it
 
 1. Read [Working principles](01-working-principles.md) once. They apply to every change.
-2. Before a task, open the chapters that match what you are changing. Each rule has a stable ID (for example `API-03`) so it can be cited in reviews, commits and agent instructions.
-3. Before you finish, walk through the [change workflow and review checklist](08-change-workflow.md).
+2. Read the project's `handbook.settings.json` ([Project settings](settings.md)). It records the tradeoffs the project chose, such as URL style, allowed HTTP methods, documentation location and languages, and comment policy. Without the file, the defaults apply.
+3. Before a task, open the chapters that match what you are changing. Each rule has a stable ID (for example `API-03`) so it can be cited in reviews, commits and agent instructions.
+4. Before you finish, walk through the [change workflow and review checklist](08-change-workflow.md).
 
 | Chapter | Read it when you change… |
 | --- | --- |
+| [Project settings](settings.md) | The tradeoffs a project selects; read it with the project's `handbook.settings.json` |
 | [1. Working principles](01-working-principles.md) | Anything |
 | [2. Code style and structure](02-code-style.md) | Any source code |
 | [3. API design](03-api-design.md) | Routes, HTTP methods, request/response contracts, API documentation |
@@ -32,7 +34,7 @@ When guidance conflicts, apply it in this order:
 
 1. **Correctness, security and data safety.** No rule here justifies a defect, a vulnerability or data loss.
 2. **The task's explicit scope and the requester's explicit instructions.**
-3. **Project-specific instructions** that a project documents for itself (for example its own `AGENTS.md`, `CONTRIBUTING.md` or architecture notes).
+3. **Project-specific instructions** that a project documents for itself: its `handbook.settings.json`, then its own `AGENTS.md`, `CONTRIBUTING.md` or architecture notes.
 4. **This handbook.**
 5. **The surrounding code's established conventions**, for anything this handbook does not decide.
 

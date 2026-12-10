@@ -10,7 +10,7 @@ flowchart LR
 
 ## FLOW-01 — Before editing
 
-Name the component you are changing, a comparable method or file nearby, its validation order, its result and error vocabulary, and who saves or commits. Identify the chapters of this handbook that apply. Note any caller, contract or configuration change the task requires.
+Read the project's `handbook.settings.json` ([settings](settings.md)); without it, the defaults apply. Name the component you are changing, a comparable method or file nearby, its validation order, its result and error vocabulary, and who saves or commits. Identify the chapters of this handbook that apply. Note any caller, contract or configuration change the task requires.
 
 ## FLOW-02 — Commit hygiene
 
