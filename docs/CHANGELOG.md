@@ -4,11 +4,34 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Rename the database test rules DATA-05 and DATA-06 to TEST-26 and TEST-27, and renumber DATA-07 to DATA-05.
-- DOC-07: draw architecture with the C4 model and design with UML, as text diagrams; new settings `documentation.diagrams.architecture` (`mermaid`, `plantuml`, `structurizr`, `d2`) and `documentation.diagrams.design` (`mermaid`, `plantuml`, `d2`), default `mermaid`.
-- Settings: each repository keeps its own `handbook.settings.json` in its root.
-- Versioning: before 1.0.0, rules, IDs and settings may change in any release without backward compatibility.
-- Roadmap: diagrams and settings live with the code (decision 17); agents challenge, act and collaborate by explicit policy, with planned settings for challenge level, autonomy, approvals, topology and human checkpoints (decision 18, milestone M10); settings inheritance and per-folder settings; an arc42-based architecture template.
+Nothing yet.
+
+## 0.6.0 — 2026-12-10
+
+Diagram rules, per-repository settings, a no-compatibility policy before 1.0, and a plan for how agents challenge, act and collaborate.
+
+### Documentation
+
+- DOC-07: draw architecture with the C4 model and design with a small subset of UML, as text diagrams kept next to the documentation.
+
+### Settings
+
+- `documentation.diagrams.architecture` (`mermaid`, `plantuml`, `structurizr`, `d2`) and `documentation.diagrams.design` (`mermaid`, `plantuml`, `d2`), default `mermaid`.
+- Each repository keeps its own `handbook.settings.json` in its root.
+
+### Rules
+
+- The database test rules DATA-05 and DATA-06 are now TEST-26 and TEST-27; DATA-07 is now DATA-05.
+
+### Versioning
+
+- Before 1.0.0, rules, IDs and settings may change in any release without backward compatibility. The maintainer decides when 1.0.0 is released.
+
+### Roadmap
+
+- Diagrams and settings live with the code (decision 17), with planned settings inheritance and per-folder settings.
+- Agents challenge, act and collaborate by explicit policy (decision 18, milestone M10): planned settings for challenge level, autonomy, approvals, topology and human checkpoints.
+- An arc42-based architecture documentation template in the architecture milestone.
 
 ## 0.5.0 — 2026-12-10
 
