@@ -42,6 +42,7 @@ New settings select the relevant parts:
 | `architecture.patterns` | `["event-driven", "cqrs"]` | Which pattern sections apply |
 | `frontend.style` | `"single-app"` | Single application or micro-frontends |
 | `stackNotes` | `["dotnet"]` | Which optional stack notes apply |
+| `project.stage` | `"brownfield"` | Greenfield or brownfield behavior (design decision 13) |
 
 A project that has only a backend monolith never loads frontend, microservice or event-sourcing text.
 
@@ -84,6 +85,31 @@ When a reviewer gives the same correction twice, it becomes a line in the projec
 
 Cheap code generation moves the cost to verification and understanding. Every change must be explainable by its author, legacy code gets characterization tests before it is changed, and large migrations proceed in small reversible steps (for example the strangler fig pattern) instead of rewrites.
 
+### 13. Use the handbook differently for each kind of work
+
+How the handbook applies depends on two things that change at different speeds.
+
+**Project stage** (`project.stage` setting, changes rarely) decides who sets the conventions:
+
+| Stage | Who sets conventions | Emphasis |
+| --- | --- | --- |
+| `greenfield` | The handbook's defaults *are* the project's conventions, because there is no local code to follow yet. | Choose and record the architecture, set up formatters, linters, tests and CI gates before features, write the settings file and agent instructions on day one. |
+| `brownfield` | The existing code's conventions win over handbook defaults ([GEN-03](v0/01-working-principles.md#gen-03--follow-the-local-dialect-first)). Handbook defaults apply only where the code has no convention. | Learn before changing, preserve behavior and contracts, record gaps against the handbook as migration items instead of fixing them in passing. |
+
+**Task type** (stated in each task request and plan, changes every task) decides which rules to read, what the change may and may not touch, which artifacts are required and what "done" means:
+
+| Task type | May change | Must not change | Required before code | Done when |
+| --- | --- | --- | --- | --- |
+| Feature | Behavior described in the plan | Anything outside the plan | Intent and plan (above the size threshold) | Plan delivered, tests and docs updated |
+| Bug fix | The defect | Unrelated code; no refactoring, renames or reformatting | A failing test that reproduces the bug | The test passes, the diff is minimal |
+| Hotfix | The smallest change that restores service | Anything not needed to restore service | Incident reference | Service restored; a follow-up task records the proper fix |
+| Refactoring | Structure | Observable behavior, public contracts, tests' expectations | Green tests covering the code; characterization tests if missing | Same tests pass before and after, refactoring commits separate from behavior changes |
+| Maintenance | Dependencies, configuration, tooling | Application behavior | Release notes of what is upgraded | Build, tests and security checks pass; changelog updated |
+| Modernization | One slice of a legacy area at a time | Behavior of slices not yet migrated | Characterization tests, migration plan with rollback | Each slice migrated and verified independently |
+| Investigation | Nothing (read-only) | Source, configuration, data | A question to answer | A written finding with evidence and recommended next tasks |
+
+Each task type gets a one-page **mode card** that lists its reading list (only the rule IDs that matter for that work), its allowed scope, its required artifacts, its done criteria and the review focus. An agent given a bug fix reads the bug-fix card and the rules it lists, not the whole handbook, which serves the token goal directly. Reviewers check the diff against the card: a bug fix that also renames variables is out of scope by definition.
+
 ## Milestones
 
 ### M1 — Structure and format
@@ -93,6 +119,8 @@ Cheap code generation moves the cost to verification and understanding. Every ch
 - [ ] Add settings `project.parts`, `architecture.style`, `architecture.patterns`, `frontend.style` and `stackNotes`, with schema and example.
 - [ ] Move stack-specific details into stack notes.
 - [ ] Add reading paths to the overview: by role (author, reviewer, agent) and by project profile.
+- [ ] Add the `project.stage` setting and the greenfield and brownfield guidance (design decision 13), including how brownfield projects record gaps against the handbook.
+- [ ] Add a mode card for each task type (feature, bug fix, hotfix, refactoring, maintenance, modernization, investigation), and make the task type part of the task request and plan templates.
 - [x] Add a references page.
 
 ### M2 — Testing
@@ -152,3 +180,4 @@ Cheap code generation moves the cost to verification and understanding. Every ch
 | Changes merged after the first implementation pass | Rising during the pilot |
 | Merged diffs that match their accepted plan | Most non-trivial changes |
 | The same correction given twice without becoming a rule | Zero |
+| Reading needed for a single task through its mode card | Well below the project's full required reading |

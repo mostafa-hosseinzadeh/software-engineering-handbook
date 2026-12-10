@@ -5,7 +5,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 ## Unreleased
 
 - Add a references page listing the external sources behind the handbook's structure and rules, including AI-native delivery and modernization sources.
-- Add a roadmap to 1.0: shared, backend and frontend parts, architecture styles, testing, an AI-native delivery lifecycle, refactoring and modernization, and lower reading cost for agents.
+- Add a roadmap to 1.0: shared, backend and frontend parts, architecture styles, testing, an AI-native delivery lifecycle, refactoring and modernization, ways of using the handbook per project stage and task type, and lower reading cost for agents.
 
 ## 0.3.0 — 2026-12-10
 
