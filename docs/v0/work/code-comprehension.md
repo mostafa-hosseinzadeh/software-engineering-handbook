@@ -1,0 +1,11 @@
+# Code comprehension
+
+Knowledge task: understand how existing code works.
+
+- **Typical request:** "Explain how a payment moves from checkout to confirmation."
+- **Read:** [WORK-05](README.md#work-05--knowledge-tasks-change-nothing-and-show-their-evidence), [GEN-04](../shared/working-principles.md#gen-04--missing-evidence-is-uncertainty-not-permission), [GEN-07](../shared/working-principles.md#gen-07--report-honestly).
+- **May change:** nothing.
+- **Before starting:** the question to answer and its boundary (which feature, flow or component).
+- **Deliver:** a short map of the area: entry points, main components and their responsibilities, the flow of one typical request, where state is stored and changed, external calls, error handling, and surprises or risks. Every statement points to its evidence (file and line, configuration key, test). Unknowns are listed as such.
+- **Done when:** the question is answered and a newcomer could find the right place to change.
+- **Review focus:** is each claim backed by code, are guesses labeled, is the map short enough to be useful?
