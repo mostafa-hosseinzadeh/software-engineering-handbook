@@ -4,17 +4,23 @@ These rules are independent of language, framework and database. Stack-specific 
 
 ## DATA-01 — Allocate IDs through the data-access layer
 
+**Applies when:** allocating IDs · **Enforcement:** review + test · **Check:** no string-built SQL; allocation is concurrency-safe.
+
 Prefer database-generated identities or sequences. Where an existing design assigns IDs in the application, express the query through the project's data-access layer or ORM rather than hand-written SQL strings, handle an empty table and numeric overflow, and avoid queries such as `SELECT MAX(Id) + 1` assembled as strings. Do not replace existing generated identities with application-side `MAX + 1`, and do not change public IDs to apply this rule.
 
 `MAX + 1` is not safe under concurrency by itself. Keep allocation and its write in the same transaction, preserve uniqueness constraints, and when the ORM retries transient failures, run the whole unit of work inside its retry mechanism so a retry repeats the complete unit, not a part of it. Keep external calls such as payments outside the retried delegate so a database retry does not repeat them.
 
 ## DATA-02 — Record modification metadata on creation and list recent changes first
 
+**Applies when:** creating entities or listing them · **Enforcement:** test · **Check:** modification fields are set on creation; default order is newest change first.
+
 Creation is the first modification. When a user creates an entity, set its modification fields (for example `ModifiedBy` from the authenticated user and `ModifiedAt` from the current time) using the project's user-context and clock conventions. Preserve creation metadata and save ownership.
 
 Administrative lists default to `ModifiedAt` descending, applied before pagination, when the caller selects no sort. An explicitly selected sort wins ([API-05](api-design.md#api-05--accept-a-sort-field-and-a-direction)).
 
 ## DATA-03 — Use whole-day boundaries for date-only filters
+
+**Applies when:** filtering by date · **Enforcement:** test · **Check:** date-only bounds cover the whole day; explicit times are unchanged.
 
 When a From or To filter carries a date without a time component:
 
@@ -25,11 +31,15 @@ When the caller supplies a time, use it unchanged. Preserve the project's calend
 
 ## DATA-04 — One application connection unless a split is requested
 
+**Applies when:** configuring database connections · **Enforcement:** review · **Check:** one application connection entry unless a split was requested.
+
 A project with one application database has exactly **one** application connection-string entry, used directly for reads and writes. Do not add a routing flag, an unused read entry or duplicate values "for later". Preserve the existing key name and deployment precedence.
 
 Separate read/write databases require an explicit request from the person responsible for the project. With read replicas, reads that drive current-state decisions must use the authoritative write database; use replicas only where the documented replication lag is acceptable.
 
 ## DATA-05 — Database tests: two independent, default-off modes
+
+**Applies when:** adding database tests or schema validation · **Enforcement:** test · **Check:** all four setting combinations behave as specified.
 
 Support two independent Boolean settings, both `false` by default:
 
@@ -57,6 +67,8 @@ Neither setting enables the other. A mode with missing configuration reports a c
 
 ## DATA-06 — Maintain a complete, read-only schema test script
 
+**Applies when:** a project has an application database · **Enforcement:** tool · **Check:** the pipeline runs the schema script and fails on drift.
+
 Every project with an application database keeps a schema test script in its source repository, wherever its documentation lives. A project without a database records the rule as not applicable, with the reason.
 
 - The same validation runs **manually** (by executing the committed script) and **automatically** in the pipeline, which fails on mismatches, invalid enabled configuration or unavailable metadata. Generating the script or checking its freshness is not the same as running it. A skipped check is reported as skipped, not passed.
@@ -66,6 +78,8 @@ Every project with an application database keeps a schema test script in its sou
 - Update the script in the same change as any schema change. Never weaken checks to make drift pass.
 
 ## DATA-07 — Keep image content out of databases
+
+**Applies when:** storing images or generated documents · **Enforcement:** review · **Check:** no image content in database columns or payloads.
 
 Do not store image bytes, BLOBs, Base64 strings or data URIs in application databases, including JSON snapshots, audit or event payloads and persisted responses. Store barcode and QR values as strings (preserving leading zeroes) and render images in memory when building a response or document. Store durable images and documents in file or object storage and keep only references and metadata in the database. For response replay ([REL-03](../shared/retries-and-idempotency.md#rel-03--persist-and-replay-the-outcome)), persist the inputs needed to re-render, not the image.
 

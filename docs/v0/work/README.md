@@ -36,21 +36,31 @@ Knowledge tasks are often the first phase of a change task: code comprehension b
 
 ## WORK-01 — Name the task type before starting
 
+**Applies when:** starting any task · **Enforcement:** review · **Check:** the task type is stated in the request or plan.
+
 State the task type in the task request or plan. If the request does not say, infer it and confirm with the requester when the inference matters (for example "fix" versus "refactor"). If a request mixes types, split it: do the parts as separate steps and commits, such as a refactoring commit followed by a feature commit, never one mixed change.
 
 ## WORK-02 — Stay within the card's scope
+
+**Applies when:** doing any task · **Enforcement:** review · **Check:** the diff stays within the card's scope.
 
 Change only what the card's **May change** line allows. Anything else you notice goes into the handoff as a suggested follow-up task. Reviewers check the diff against the card: a bug fix that also renames variables is out of scope.
 
 ## WORK-03 — Greenfield: establish conventions first
 
+**Applies when:** the project stage is greenfield · **Enforcement:** review · **Check:** settings, agent instructions and tool checks exist before the first feature.
+
 In a `greenfield` project the handbook's defaults are the project's conventions. Before the first feature, create the settings file and agent instructions, record the architecture decision, and set up formatting, linting, tests and CI checks so later work is checked by tools from the start.
 
 ## WORK-04 — Brownfield: understand before changing, record gaps
 
+**Applies when:** the project stage is brownfield · **Enforcement:** review · **Check:** gaps against the handbook are recorded, not fixed in passing.
+
 In a `brownfield` project the existing conventions win ([GEN-03](../shared/working-principles.md#gen-03--follow-the-local-dialect-first)). Understand the affected code before changing it, preserve behavior and contracts, and record differences from the handbook as migration items instead of fixing them in passing.
 
 ## WORK-05 — Knowledge tasks change nothing and show their evidence
+
+**Applies when:** doing a knowledge task · **Enforcement:** review · **Check:** no source change; claims cite evidence.
 
 A knowledge task does not modify source, configuration or data; any code it needs (benchmarks, prototypes) stays out of the main branch. Its output is a written artifact that:
 
@@ -62,5 +72,7 @@ A knowledge task does not modify source, configuration or data; any code it need
 Store the artifact in the project's documentation location ([DOC-01](../shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say)) unless the requester only wants the answer.
 
 ## WORK-06 — Time-box open-ended work
+
+**Applies when:** doing research, evaluation, analysis or a prototype · **Enforcement:** review · **Check:** a time box or stopping question was agreed.
 
 Research, evaluation, analysis and prototypes agree a time box or a stopping question up front. When the box runs out, deliver what is known, what is still open and whether more time is worth it, instead of continuing silently.

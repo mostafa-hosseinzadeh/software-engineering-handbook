@@ -4,6 +4,8 @@ Documentation is a maintained software deliverable, reviewed and updated through
 
 ## DOC-01 — Keep documentation where the project settings say
 
+**Applies when:** writing project documentation · **Enforcement:** review · **Check:** documentation is at the configured location.
+
 The `documentation.location` setting ([settings](../settings.md)) decides where project documentation lives.
 
 **`same-repository` (default, preferred).** Keep documentation in the source repository under `documentation.path` (default `docs`). Code and its documentation change in the same commit or pull request, so reviewers see both together.
@@ -19,6 +21,8 @@ In both cases:
 
 ## DOC-02 — Synchronize documentation with significant changes
 
+**Applies when:** a change affects APIs, workflows, configuration or data · **Enforcement:** review · **Check:** affected documents are updated or a reason is recorded.
+
 Review and update the affected documentation in the same delivery as each significant change:
 
 | Change | Documentation to review |
@@ -31,6 +35,8 @@ Review and update the affected documentation in the same delivery as each signif
 Keep synchronization scoped to the change and update every language listed in `documentation.languages` ([DOC-06](#doc-06--documentation-languages)). If no update is needed, record which documents were reviewed and why. If the documentation or the evidence is unavailable, record the gap and leave the work item open. With `same-repository`, include the documentation in the same change. With `separate-repository`, the handoff names both repositories and their revisions; they are separate commits.
 
 ## DOC-03 — Run a comprehensive review as a resumable task
+
+**Applies when:** running a full documentation review · **Enforcement:** review · **Check:** a progress record and a coverage report exist.
 
 A full documentation review is a separate task per project, bound to one source repository and its documentation location. Keep a durable progress record in the documentation folder (an existing one, or `reference/documentation-review-progress.md`) containing:
 
@@ -48,6 +54,8 @@ Cover the areas the project actually has: architecture, use cases, business rule
 
 ## DOC-04 — Document what is true and how you know it
 
+**Applies when:** writing any documentation · **Enforcement:** review · **Check:** claims point to their evidence; guesses are labeled.
+
 - Describe behavior from current source and verified configuration or schema, not from memory or plans.
 - Distinguish current behavior, approved decisions, configuration-dependent behavior, proposals and unverified information. Record the source, version or decision date for important claims.
 - An API existing does not prove a UI exposes it; a code default does not prove the deployed value.
@@ -57,6 +65,8 @@ Cover the areas the project actually has: architecture, use cases, business rule
 
 ## DOC-05 — Write for the reader's task
 
+**Applies when:** writing any documentation · **Enforcement:** review · **Check:** structure matches the reader and the content type.
+
 Lead with the main behavior or result, then the actor or trigger, checks, conditions, timing, outcome and exceptions. Use numbered steps for ordered actions, bullets for parallel items, tables for definitions and comparisons, and decision tables for conditions and outcomes. Give empty table cells an explicit meaning such as "not applicable" or "not yet decided". Keep reference numbers for rules, scenarios and acceptance criteria stable across versions.
 
 Examples state the activity, quantity, unit, time and outcome, agree with the actual rule and are labeled as illustrative. Include boundary times, incomplete cases and repeated requests where relevant. Use Mermaid for diagrams, keep its source next to any exported image, and check labels and arrows against the prose.
@@ -64,6 +74,8 @@ Examples state the activity, quantity, unit, time and outcome, agree with the ac
 Adapt depth to the audience: product readers need rules and acceptance criteria; operators need access, settings, steps and checks; support needs case data, tools and escalation; engineers need contracts, retry behavior and recovery. Maintain a glossary of domain terms and use them consistently.
 
 ## DOC-06 — Documentation languages
+
+**Applies when:** documentation has more than one language, or any language · **Enforcement:** review · **Check:** every configured language is updated.
 
 Write documentation in the languages listed in `documentation.languages` (default `["en"]`). The first language is the primary one: write and review new content there first. Every other listed language is a maintained translation, updated in the same change as the primary text; if a translation cannot be updated, mark the affected section as outdated and record the gap instead of leaving it silently stale.
 

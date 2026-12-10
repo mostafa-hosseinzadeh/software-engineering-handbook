@@ -2,6 +2,8 @@
 
 ## INT-01 — Resolve provider and validation messages through one shared store
 
+**Applies when:** returning provider or validation messages · **Enforcement:** test · **Check:** missing messages are stored untranslated and returned as original text.
+
 Provider error messages and validation messages shown to users are resolved through a single shared message store and its library, not through ad hoc strings in each service.
 
 - Look up the message through the shared library, keep it in a meaningful local and return it through the project's existing result contract.
@@ -13,9 +15,13 @@ Preserve validation order, error codes and error channels. Verify: insertion of 
 
 ## INT-02 — Assign authorization checks to one owning layer
 
+**Applies when:** adding authorization checks · **Enforcement:** review · **Check:** role checks exist only in the owning layer.
+
 Role and permission checks for an operation belong to one clearly designated layer (for example the administrative front service that the user calls). Do not repeat those role checks in downstream services. Downstream services still enforce service authentication, input validation and business eligibility.
 
 ## INT-03 — Never fulfil a paid service without a verified payment
+
+**Applies when:** delivering a paid external service · **Enforcement:** test · **Check:** no path delivers without a verified positive payment.
 
 An external service that costs money is never delivered without payment.
 

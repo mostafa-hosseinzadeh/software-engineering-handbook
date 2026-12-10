@@ -10,9 +10,13 @@ flowchart LR
 
 ## FLOW-01 — Before editing
 
+**Applies when:** starting any change · **Enforcement:** review · **Check:** the change description names the component, its conventions and the applicable rules.
+
 Read the project's `handbook.settings.json` ([settings](../settings.md)); without it, the defaults apply. Name the component you are changing, a comparable method or file nearby, its validation order, its result and error vocabulary, and who saves or commits. Identify the chapters of this handbook that apply. Note any caller, contract or configuration change the task requires.
 
 ## FLOW-02 — Commit hygiene
+
+**Applies when:** every commit · **Enforcement:** tool · **Check:** `git diff --check` and `git diff --cached --check` pass; each commit is one logical change.
 
 - Commit in small, meaningful steps: one logical change per commit, with a message that explains what changed and why.
 - Commit messages, branch names and pull request descriptions must not contain secrets or private information ([GEN-08](working-principles.md#gen-08--protect-secrets-and-sensitive-data)).
@@ -20,6 +24,8 @@ Read the project's `handbook.settings.json` ([settings](../settings.md)); withou
 - Preserve unrelated local edits; do not stage them.
 
 ## FLOW-03 — Handoff
+
+**Applies when:** finishing any task · **Enforcement:** review · **Check:** the handoff lists behavior changes, checks run, documentation and gaps.
 
 Explain the changed behavior, the checks actually run and their results, the documentation reviewed or updated ([DOC-02](documentation.md#doc-02--synchronize-documentation-with-significant-changes)), and any departure from this handbook with its concrete reason or any unresolved gap.
 

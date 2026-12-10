@@ -6,17 +6,23 @@ Before choosing a remedy, find the actual client retry policy, gateway and serve
 
 ## REL-01 — Correlate attempts to one logical operation
 
+**Applies when:** an operation can be retried and has side effects · **Enforcement:** review + test · **Check:** a retry with the same key and input yields one execution and the same result.
+
 Identify one user action with a stable key created **before the first attempt** and reused on every retry: an existing order or operation ID when it identifies the action, otherwise an idempotency key agreed with the client. An ID returned only in the lost response, a new key per HTTP attempt, or matching request bodies cannot reliably identify the action. Intentional repeated actions must remain possible.
 
 Scope the record by trusted caller (and tenant), operation and key, and store a fingerprint of the validated input. Authenticate and authorize before replaying. A reused key with different input must return a clear error through the existing contract. Never return another caller's response.
 
 ## REL-02 — Claim atomically before side effects
 
+**Applies when:** concurrent attempts of the same operation are possible · **Enforcement:** test · **Check:** concurrent attempts produce one side effect.
+
 Claim the operation atomically before any side effect. Concurrent attempts with the same key must share one execution; separate "does it exist?" checks followed by execution are not enough. While the operation runs, a retry joins a bounded wait for the result or receives an agreed pending response. A retry must never start a second payment, save or provider call.
 
 Use shared atomic storage or a uniqueness constraint when the service runs on more than one instance. A process-local dictionary or memory cache does not survive restarts or cover other instances.
 
 ## REL-03 — Persist and replay the outcome
+
+**Applies when:** a client may retry after losing a response · **Enforcement:** test · **Check:** a retry inside the window replays the stored outcome.
 
 Persist the final response, or enough durable data to reproduce it, **before** delivering it to the original connection. Replay its status, body, content type and stable headers; do not replay cookies, credentials or per-attempt transport headers. Preserve the original terminal outcome, including business failures. A dropped connection is not a business failure.
 
@@ -41,11 +47,15 @@ Expiry of a replay record never authorizes repeating a payment or another irreve
 
 ## REL-04 — Keep accepted work alive when the request ends
 
+**Applies when:** accepted work must finish after the client disconnects · **Enforcement:** test · **Check:** work completes after the request is cancelled.
+
 When accepted work must complete even if the client disconnects, separate its lifetime from the request's cancellation token. Use a bounded, service-owned deadline, and keep explicit business cancellation and host-shutdown handling. Cancelling one attempt's wait must not cancel the shared operation. Request-bound reads and work that has not been accepted should still honor request cancellation.
 
 Run work that outlives the request in the project's managed worker or queue, with its own dependency scope. Copy the validated input and trusted identity it needs. Do not keep references to the request context, a request-scoped database context or controller dependencies, and do not use unobserved fire-and-forget tasks as a reliability fix. Use durable acceptance when the work must survive a restart. Keeping work alive cannot restore a closed connection; the result still needs replay or retrieval.
 
 ## REL-05 — Choose a workaround and verify it
+
+**Applies when:** choosing how to make an operation retry-safe · **Enforcement:** review · **Check:** the chosen approach and its timing values are documented and tested.
 
 Choose, in order of preference, within the task:
 

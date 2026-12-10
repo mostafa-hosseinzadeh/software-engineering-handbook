@@ -47,6 +47,16 @@ Report a material conflict instead of silently choosing one side.
 - **Should / should not**: the default. Depart from it when the local context gives a concrete reason.
 - **May**: allowed, not required.
 
+## How a rule reads
+
+Every rule has the same shape, so it can be scanned quickly:
+
+- **Heading** — the rule ID and the rule itself as one imperative sentence.
+- **Applies when** — the trigger. If it does not match your task, skip the rule.
+- **Enforcement** — `tool` (a formatter, linter, test or CI job checks it), `test` (an automated test must prove it), `review` (a reviewer checks it) or `judgment` (it needs experience; reviewers discuss rather than block). Combinations are possible.
+- **Check** — what a reviewer, test or tool verifies.
+- **Body** — what to do and not do, examples, and a short reason.
+
 ## Versioning
 
 The handbook uses semantic version numbers, but the site keeps **one folder per major version**:
