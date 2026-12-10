@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Lifecycle: planning and estimation PLAN-01 to PLAN-06, design reviews and privacy by design DES-01 to DES-04, manual quality assurance QA-01 to QA-04; setting `planning.estimationUnit` (`t-shirt`, `story-points`, `ideal-days`, `none`).
 
 ## 0.16.0 — 2026-12-10
 

@@ -22,6 +22,7 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `repositories.documentation` | Repository name | `main` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
 | `requirements.path` | Folder inside `documentation.path` | `requirements` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
 | `requirements.idPrefix` | Upper-case letters and digits, starting with a letter | `R` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
+| `planning.estimationUnit` | `t-shirt`, `story-points`, `ideal-days`, `none` | `t-shirt` | [PLAN-02](lifecycle/planning-and-estimation.md#plan-02--estimate-with-ranges-in-the-projects-unit) |
 | `workflow.planRequired` | `large-tasks`, `all-changes`, `on-request` | `large-tasks` | [FLOW-04](shared/change-workflow.md#flow-04--move-from-requirement-to-plan-to-change-to-review) |
 | `workflow.planLocation` | `pull-request`, `documentation-repository` | `pull-request` | [FLOW-04](shared/change-workflow.md#flow-04--move-from-requirement-to-plan-to-change-to-review) |
 | `delivery.<part>.branching.strategy` | `trunk-based`, `github-flow`, `gitflow`, `release-branches` | `trunk-based` | [BR](delivery/branching.md) |
@@ -132,6 +133,10 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 ### Log sinks
 
 `backend.logging.sinks` lists every place logs are written in production; other environments may use fewer. Combine a local sink (`console` or `file`) with one central platform for systems with more than one instance. The trade-offs of each sink are in [LOG-05](backend/logging.md#log-05--choose-sinks-for-the-environment-and-keep-them-from-hurting-the-application).
+
+### Estimation unit
+
+`t-shirt` sizes are quick and do not pretend to be precise; `story-points` compare effort between items and suit teams that track velocity; `ideal-days` are easy to understand outside the team but are often read as promises; `none` suits teams that split work into similar small slices and only count them.
 
 ### Workflow
 

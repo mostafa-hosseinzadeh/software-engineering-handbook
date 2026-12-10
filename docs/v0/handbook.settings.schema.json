@@ -78,6 +78,17 @@
         }
       }
     },
+    "planning": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "estimationUnit": {
+          "description": "Unit for estimates (PLAN-02).",
+          "enum": ["t-shirt", "story-points", "ideal-days", "none"],
+          "default": "t-shirt"
+        }
+      }
+    },
     "workflow": {
       "description": "How changes move from requirement to review (FLOW-04).",
       "type": "object",
