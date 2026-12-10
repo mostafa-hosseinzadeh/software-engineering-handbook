@@ -45,7 +45,7 @@ The handbook uses semantic version numbers. The site keeps one folder per major 
 | --- | --- | --- |
 | [0.x](v0/README.md) | 0.3.0 | Current |
 
-The [changelog](CHANGELOG.md) lists the release notes for every version.
+The [changelog](CHANGELOG.md) lists the release notes for every version, and the [roadmap](ROADMAP.md) shows what is planned on the way to 1.0.
 
 ## Contributing
 

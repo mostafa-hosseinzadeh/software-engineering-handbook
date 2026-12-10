@@ -5,6 +5,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 ## Unreleased
 
 - Add a references page listing the external sources behind the handbook's structure and rules.
+- Add a roadmap to 1.0: shared, backend and frontend parts, architecture styles, testing, and lower reading cost for agents.
 
 ## 0.3.0 — 2026-12-10
 
