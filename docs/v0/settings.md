@@ -20,6 +20,8 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `repositories.backend` | Repository name | `main` | [Where content lives](#repositories) |
 | `repositories.frontend` | Repository name | `main` | [Where content lives](#repositories) |
 | `repositories.documentation` | Repository name | `main` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
+| `requirements.path` | Folder inside `documentation.path` | `requirements` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
+| `requirements.idPrefix` | Upper-case letters and digits, starting with a letter | `R` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
 | `project.parts` | List of `backend`, `frontend` | `["backend", "frontend"]` | Which part folders to read; `shared/` always applies |
 | `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | Architecture part (planned) |
 | `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | Architecture part (planned) |

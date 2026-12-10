@@ -59,6 +59,25 @@
         }
       }
     },
+    "requirements": {
+      "description": "Where requirement files live and how they are numbered (REQ-02).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "description": "Folder for requirement files, inside documentation.path in the documentation repository.",
+          "type": "string",
+          "minLength": 1,
+          "default": "requirements"
+        },
+        "idPrefix": {
+          "description": "Prefix of requirement IDs, followed by a hyphen and a four-digit number, such as R-0042.",
+          "type": "string",
+          "pattern": "^[A-Z][A-Z0-9]*$",
+          "default": "R"
+        }
+      }
+    },
     "architecture": {
       "type": "object",
       "additionalProperties": false,

@@ -10,6 +10,10 @@
     "frontend": "main",
     "documentation": "main"
   },
+  "requirements": {
+    "path": "requirements",
+    "idPrefix": "R"
+  },
   "architecture": {
     "style": "monolith",
     "patterns": []

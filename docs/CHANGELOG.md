@@ -4,7 +4,8 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- New lifecycle part, starting with requirements engineering: rules REQ-01 to REQ-09 (written requirements in proportion to the task, one file per requirement in the documentation repository, elicitation, analysis, quality, non-functional requirements, validation, change control, traceability), a review checklist, a requirement template and a non-functional requirements catalog.
+- Settings: `requirements.path` (default `requirements`) and `requirements.idPrefix` (default `R`, giving IDs such as `R-0042`).
 
 ## 0.7.0 — 2026-12-10
 
