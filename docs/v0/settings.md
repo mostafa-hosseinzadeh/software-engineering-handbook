@@ -17,6 +17,9 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 | --- | --- | --- | --- |
 | `handbookVersion` | Handbook version, such as `0.4.0` | Latest version | All chapters |
 | `project.stage` | `greenfield`, `brownfield` | `brownfield` | [Kinds of work](work/README.md), [GEN-03](shared/working-principles.md#gen-03--follow-the-local-dialect-first) |
+| `repositories.backend` | Repository name | `main` | [Where content lives](#repositories) |
+| `repositories.frontend` | Repository name | `main` | [Where content lives](#repositories) |
+| `repositories.documentation` | Repository name | `main` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
 | `project.parts` | List of `backend`, `frontend` | `["backend", "frontend"]` | Which part folders to read; `shared/` always applies |
 | `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | Architecture part (planned) |
 | `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | Architecture part (planned) |
@@ -27,9 +30,7 @@ Put a file named `handbook.settings.json` in the root of the project's source re
 | `api.urlStyle` | `short`, `long` | `short` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.maxUrlLength` | Integer, inclusive, at least 20 | `79` | [API-01](backend/api-design.md#api-01--keep-urls-within-the-configured-style) |
 | `api.allowedHttpMethods` | Non-empty list of `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, `OPTIONS` | `["GET", "POST"]` | [API-02](backend/api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others) |
-| `documentation.location` | `same-repository`, `separate-repository` | `same-repository` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
-| `documentation.path` | Folder path in the source repository | `docs` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
-| `documentation.separateRepositorySuffix` | Non-empty string | `docs` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
+| `documentation.path` | Folder in the documentation repository (`.` for the whole repository) | `docs` | [DOC-01](shared/documentation.md#doc-01--keep-documentation-where-the-project-settings-say) |
 | `documentation.languages` | Non-empty list of BCP 47 tags, primary first | `["en"]` | [DOC-06](shared/documentation.md#doc-06--documentation-languages) |
 | `codeComments.language` | BCP 47 tag | `en` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
 | `codeComments.policy` | `minimal`, `explain-why`, `document-public-api` | `explain-why` | [CODE-16](shared/code-style.md#code-16--write-comments-in-the-configured-language-and-policy) |
@@ -73,13 +74,26 @@ Both shapes keep large tests few and run static checks always.
 
 The default `["GET", "POST"]` keeps clients, gateways and firewalls simple. Add `PUT`, `PATCH` or `DELETE` when the project wants resource-oriented semantics and every layer in front of it forwards those methods. A method outside the list still needs precedent and explicit approval ([API-02](backend/api-design.md#api-02--use-the-allowed-http-methods-obtain-approval-for-others)).
 
-### Documentation location
+### Repositories
 
-| | `same-repository` (preferred) | `separate-repository` |
+`repositories` names the repository that holds each kind of content. Parts given the same name share one repository. Every repository of the project carries the same `repositories` values in its own settings file, so contributors and agents in any of them know where things belong.
+
+| Layout | `backend` | `frontend` | `documentation` |
+| --- | --- | --- | --- |
+| One repository for everything (default) | `main` | `main` | `main` |
+| Backend and documentation together, frontend separate | `shop-api` | `shop-web` | `shop-api` |
+| Everything separate | `shop-api` | `shop-web` | `shopdocs` |
+
+| | Documentation shares a code repository (preferred) | Separate documentation repository |
 | --- | --- | --- |
-| Where | `documentation.path` inside the source repository | Repository named `<source repository><separateRepositorySuffix>`, for example `inventorydocs` |
-| Review | Code and documentation change in the same commit or pull request | Two coordinated changes, linked by revision |
-| Good for | Keeping documentation in sync with code | Documentation with its own audience, access rules or release cadence |
+| Review | Code and its documentation change in the same commit or pull request | Two coordinated changes, linked by revision and requirement ID |
+| Good for | Keeping documentation and requirements in sync with code | Documentation with its own audience, access rules or release cadence, or shared by several code repositories |
+
+Whatever the layout:
+
+- Requirements, plans, decision records and project documentation live in the documentation repository, under `documentation.path`.
+- Database schema, migrations, seed and reference data and schema test scripts always live in the **backend** repository, next to the code that depends on them.
+- A separate documentation repository is conventionally named after the main repository with a `docs` suffix, for example `shopdocs`.
 
 ### Comment policy
 
@@ -91,7 +105,7 @@ The default `["GET", "POST"]` keeps clients, gateways and firewalls simple. Add 
 
 ## Example
 
-A project with long REST-style URLs, full verb set, Persian primary documentation with an English translation kept in a separate repository, and English code comments:
+A project with separate backend, frontend and documentation repositories, long REST-style URLs, the full verb set, Persian primary documentation with an English translation, and English code comments:
 
 ```json
 {
@@ -101,9 +115,13 @@ A project with long REST-style URLs, full verb set, Persian primary documentatio
     "urlStyle": "long",
     "allowedHttpMethods": ["GET", "POST", "PUT", "PATCH", "DELETE"]
   },
+  "repositories": {
+    "backend": "shop-api",
+    "frontend": "shop-web",
+    "documentation": "shopdocs"
+  },
   "documentation": {
-    "location": "separate-repository",
-    "separateRepositorySuffix": "-docs",
+    "path": ".",
     "languages": ["fa", "en"]
   },
   "codeComments": {

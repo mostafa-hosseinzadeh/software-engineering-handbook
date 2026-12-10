@@ -5,6 +5,11 @@
     "stage": "brownfield",
     "parts": ["backend", "frontend"]
   },
+  "repositories": {
+    "backend": "main",
+    "frontend": "main",
+    "documentation": "main"
+  },
   "architecture": {
     "style": "monolith",
     "patterns": []
@@ -25,9 +30,7 @@
     "allowedHttpMethods": ["GET", "POST"]
   },
   "documentation": {
-    "location": "same-repository",
     "path": "docs",
-    "separateRepositorySuffix": "docs",
     "languages": ["en"]
   },
   "codeComments": {

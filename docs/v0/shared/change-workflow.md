@@ -44,5 +44,5 @@ Use this list when finishing your own change and when reviewing someone else's.
 9. **Security** — No secrets, sensitive logs or trusted caller-supplied identity ([GEN-08](working-principles.md#gen-08--protect-secrets-and-sensitive-data)).
 10. **Tests** — The change has the tests the [testing part](../testing/README.md#which-tests-a-change-needs) requires; no test was weakened to pass ([TEST-08](../testing/core.md#test-08--never-weaken-a-test-to-make-a-change-pass)).
 11. **Verification** — Checks appropriate to the change were run and reported honestly ([GEN-07](working-principles.md#gen-07--report-honestly)).
-12. **Documentation** — Affected project documentation updated at `documentation.location` in every language in `documentation.languages`, or the reason none was needed recorded ([DOC-02](documentation.md#doc-02--synchronize-documentation-with-significant-changes)).
+12. **Documentation** — Affected project documentation updated in the documentation repository (`repositories.documentation`, `documentation.path`) in every language in `documentation.languages`, or the reason none was needed recorded ([DOC-02](documentation.md#doc-02--synchronize-documentation-with-significant-changes)).
 13. **Commit** — Small, meaningful commits; `git diff --check` and `git diff --cached --check` pass ([FLOW-02](#flow-02--commit-hygiene)).

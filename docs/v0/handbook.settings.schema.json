@@ -34,6 +34,31 @@
         }
       }
     },
+    "repositories": {
+      "description": "Repository name for each kind of content. Parts with the same name share one repository. Database migrations always live in the backend repository.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "backend": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "Repository holding backend code, database migrations and API descriptions.",
+          "default": "main"
+        },
+        "frontend": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "Repository holding frontend code.",
+          "default": "main"
+        },
+        "documentation": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$",
+          "description": "Repository holding requirements, plans, decision records and project documentation.",
+          "default": "main"
+        }
+      }
+    },
     "architecture": {
       "type": "object",
       "additionalProperties": false,
@@ -127,19 +152,8 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "location": {
-          "description": "Where project documentation lives.",
-          "enum": ["same-repository", "separate-repository"],
-          "default": "same-repository"
-        },
         "path": {
-          "description": "Documentation folder inside the source repository. Used when location is same-repository.",
-          "type": "string",
-          "minLength": 1,
-          "default": "docs"
-        },
-        "separateRepositorySuffix": {
-          "description": "Suffix appended to the source repository name to form the documentation repository name. Used when location is separate-repository.",
+          "description": "Documentation folder inside the documentation repository. Use \".\" when the whole repository is documentation.",
           "type": "string",
           "minLength": 1,
           "default": "docs"

@@ -4,6 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
+- Settings: add `repositories` (`backend`, `frontend`, `documentation`) to record whether they share a repository or have separate ones. It replaces `documentation.location` and `documentation.separateRepositorySuffix`; projects using those must switch. DOC-01 now follows `repositories.documentation`, and database migrations always live in the backend repository.
 - Testing part: strategy and core rules TEST-01 to TEST-13 (test sizes and scope, test shape, behavior over implementation, determinism, test data, structure, test doubles, never weakening tests, regression and characterization tests, flaky tests, coverage, when to run what).
 - Settings: add `testing.shape` per part (`pyramid` or `trophy`; defaults: backend `pyramid`, frontend `trophy`).
 - Backend testing rules TEST-14 to TEST-19: domain logic, integration with real dependencies, contracts, API behavior, migrations, asynchronous processing.

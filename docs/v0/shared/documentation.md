@@ -6,17 +6,17 @@ Documentation is a maintained software deliverable, reviewed and updated through
 
 **Applies when:** writing project documentation · **Enforcement:** review · **Check:** documentation is at the configured location.
 
-The `documentation.location` setting ([settings](../settings.md)) decides where project documentation lives.
+The `repositories.documentation` setting names the repository that holds project documentation, and `documentation.path` the folder inside it (default `docs`); see [repositories](../settings.md#repositories). Requirements, plans and decision records are documentation and live there too.
 
-**`same-repository` (default, preferred).** Keep documentation in the source repository under `documentation.path` (default `docs`). Code and its documentation change in the same commit or pull request, so reviewers see both together.
+**Documentation shares a code repository (default, preferred).** Code and its documentation change in the same commit or pull request, so reviewers see both together.
 
-**`separate-repository`.** Keep documentation in its own Git repository named after the main source repository plus `documentation.separateRepositorySuffix` (default `docs`), for example `inventory` → `inventorydocs`. Components of one project share its documentation repository; each independently versioned project has its own. Do not add project documentation to the source repository. Before writing, check the derived path and its Git root. If the repository does not exist, create and initialize it locally as part of the documentation task, without creating or pushing to a remote unless asked. Never fall back to writing into the source repository.
+**Separate documentation repository.** Conventionally named after the main repository with a `docs` suffix, for example `inventory` → `inventorydocs`. Do not add project documentation to the code repositories. Before writing, check the repository and its Git root. If it does not exist, create and initialize it locally as part of the documentation task, without creating or pushing to a remote unless asked. Never fall back to writing into a code repository.
 
-In both cases:
+In all layouts:
 
 - Reuse the existing documentation and its organization. Report a conflicting path instead of overwriting it.
-- Executable artifacts such as schema test scripts ([DATA-06](../testing/database.md#data-06--maintain-a-complete-read-only-schema-test-script)) always stay in the source repository with the code.
-- Moving documentation between locations is a separate, explicitly requested migration.
+- Executable artifacts stay with the code: database migrations and schema test scripts ([DATA-06](../testing/database.md#data-06--maintain-a-complete-read-only-schema-test-script)) always live in the backend repository.
+- Moving documentation between repositories is a separate, explicitly requested migration.
 - Shared standards, such as this handbook, stay in their own repository.
 
 ## DOC-02 — Synchronize documentation with significant changes
@@ -32,7 +32,7 @@ Review and update the affected documentation in the same delivery as each signif
 | Configuration key, default, precedence, environment or feature flag | Configuration inventory, setup, deployment and operations guides |
 | Table, column, relationship, constraint, index, migration or transaction behavior | Data model, diagrams, SQL examples, migration and recovery guides |
 
-Keep synchronization scoped to the change and update every language listed in `documentation.languages` ([DOC-06](#doc-06--documentation-languages)). If no update is needed, record which documents were reviewed and why. If the documentation or the evidence is unavailable, record the gap and leave the work item open. With `same-repository`, include the documentation in the same change. With `separate-repository`, the handoff names both repositories and their revisions; they are separate commits.
+Keep synchronization scoped to the change and update every language listed in `documentation.languages` ([DOC-06](#doc-06--documentation-languages)). If no update is needed, record which documents were reviewed and why. If the documentation or the evidence is unavailable, record the gap and leave the work item open. When documentation shares the code repository, include it in the same change. When it is separate, the handoff names both repositories and their revisions; they are separate commits.
 
 ## DOC-03 — Run a comprehensive review as a resumable task
 
