@@ -4,9 +4,28 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Operations: on-call and runbooks OPS-01 to OPS-04, incident management INC-01 to INC-06.
-- Lifecycle: evolution and retirement EVO-01 to EVO-05 (debt register, platform currency, deprecation, data retention, retiring systems).
-- New incident response and post-incident review cards; indexes, overview, home page and roadmap updated; M9 is done.
+Nothing yet.
+
+## 0.19.0 — 2026-12-10
+
+On-call, incident management, and evolution and retirement, completing the lifecycle milestones.
+
+### Operations
+
+- On-call and runbooks OPS-01 to OPS-04: on-call coverage, escalation paths, a runbook for every alert, recovery rehearsals.
+- Incident management INC-01 to INC-06: severity levels, incident roles, restoring service first, communication, blameless reviews, tracked follow-up actions.
+
+### Lifecycle
+
+- Evolution and retirement EVO-01 to EVO-05: technical debt register, keeping the platform current, deprecation with notice, data retention, retiring systems completely.
+
+### Kinds of work
+
+- New incident response and post-incident review cards.
+
+### Roadmap
+
+- Lifecycle: release, operations and retirement (M9) is done.
 
 ## 0.18.0 — 2026-12-10
 
