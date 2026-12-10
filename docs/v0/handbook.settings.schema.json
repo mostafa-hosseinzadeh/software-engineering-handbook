@@ -132,6 +132,24 @@
         }
       }
     },
+    "backend": {
+      "description": "Backend-specific choices.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "jobs": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "hosting": {
+              "description": "Where background jobs run (JOB-01).",
+              "enum": ["in-process", "separate-worker"],
+              "default": "in-process"
+            }
+          }
+        }
+      }
+    },
     "stackNotes": {
       "description": "Optional stack notes the project uses, by file name under stacks/.",
       "type": "array",

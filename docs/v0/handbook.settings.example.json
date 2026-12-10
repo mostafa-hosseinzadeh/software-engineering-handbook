@@ -26,6 +26,11 @@
       "path": "prototypes"
     }
   },
+  "backend": {
+    "jobs": {
+      "hosting": "in-process"
+    }
+  },
   "stackNotes": [],
   "testing": {
     "shape": {

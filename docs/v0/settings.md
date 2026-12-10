@@ -29,6 +29,7 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `frontend.prototyping.tool` | `html`, `figma`, `penpot`, `excalidraw`, `quant-ux` | `html` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
 | `frontend.prototyping.location` | `frontend-repository`, `documentation-repository` | `frontend-repository` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
 | `frontend.prototyping.path` | Folder in that repository | `prototypes` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
+| `backend.jobs.hosting` | `in-process`, `separate-worker` | `in-process` | [JOB-01](backend/background-jobs.md#job-01--choose-the-kind-of-job-and-where-it-runs) |
 | `stackNotes` | List of stack note names, such as `dotnet` | `[]` | [Stack notes](stacks/README.md) |
 | `testing.shape.backend` | `pyramid`, `trophy` | `pyramid` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
 | `testing.shape.frontend` | `pyramid`, `trophy` | `trophy` | [TEST-02](testing/core.md#test-02--choose-and-record-a-test-shape-for-each-part) |
@@ -88,6 +89,14 @@ Both shapes keep large tests few and run static checks always.
 | `quant-ux` | Open source (GPL 3.0); free, self-hostable | Low to high | Clickable prototypes with built-in usability testing and analytics | Small community |
 
 For HTML prototypes, `location` decides the repository: the frontend repository keeps prototypes next to the code and styles they reuse; the documentation repository keeps them next to the requirements they illustrate. The two are the same when one repository holds everything.
+
+### Background jobs
+
+| | `in-process` (default) | `separate-worker` |
+| --- | --- | --- |
+| Runs in | The application's own processes | Dedicated worker processes |
+| Good for | Few, light jobs; simple deployment | Heavy or many jobs; scaling jobs separately from requests |
+| Watch out for | Jobs slowing down requests; every instance running schedulers ([JOB-03](backend/background-jobs.md#job-03--run-scheduled-jobs-once-per-schedule-in-an-explicit-time-zone)) | One more thing to deploy, monitor and keep compatible with the application |
 
 ### Allowed HTTP methods
 
