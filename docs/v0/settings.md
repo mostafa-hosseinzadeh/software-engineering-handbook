@@ -23,9 +23,9 @@ Put a file named `handbook.settings.json` in the root of **each** repository, so
 | `requirements.path` | Folder inside `documentation.path` | `requirements` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
 | `requirements.idPrefix` | Upper-case letters and digits, starting with a letter | `R` | [REQ-02](lifecycle/requirements.md#req-02--keep-one-file-per-requirement-in-the-documentation-repository) |
 | `project.parts` | List of `backend`, `frontend` | `["backend", "frontend"]` | Which part folders to read; `shared/` always applies |
-| `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | Architecture part (planned) |
-| `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | Architecture part (planned) |
-| `frontend.style` | `single-app`, `micro-frontends` | `single-app` | Frontend part (planned) |
+| `architecture.style` | `monolith`, `modular-monolith`, `microservices` | `monolith` | [Architecture](architecture/README.md) |
+| `architecture.patterns` | List of `event-driven`, `cqrs`, `event-sourcing`, `saga` | `[]` | [Architecture](architecture/README.md) |
+| `frontend.style` | `single-app`, `micro-frontends` | `single-app` | [Frontend structure](frontend/structure.md) |
 | `frontend.prototyping.tool` | `html`, `figma`, `penpot`, `excalidraw`, `quant-ux` | `html` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
 | `frontend.prototyping.location` | `frontend-repository`, `documentation-repository` | `frontend-repository` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
 | `frontend.prototyping.path` | Folder in that repository | `prototypes` | [UX-02](frontend/ui-prototyping.md#ux-02--keep-prototypes-where-the-settings-say) |
@@ -56,7 +56,7 @@ A project usually starts as `greenfield` and switches to `brownfield` once its c
 
 ### Parts, architecture and stack notes
 
-These settings only decide **what to read**. `project.parts` limits reading to the shared part plus the listed parts. `architecture.style` and `architecture.patterns` select the matching architecture sections, and `frontend.style` the matching frontend section, when those parts are published. `stackNotes` lists the [stack notes](stacks/README.md) that map rules to the project's languages and frameworks. A project records why it chose its architecture in an architecture decision record, not in the settings file.
+These settings only decide **what to read**. `project.parts` limits reading to the shared part plus the listed parts. `architecture.style` and `architecture.patterns` select the matching architecture sections, and `frontend.style` the matching parts of [frontend structure](frontend/structure.md). `stackNotes` lists the [stack notes](stacks/README.md) that map rules to the project's languages and frameworks. A project records why it chose its architecture in an architecture decision record, not in the settings file.
 
 ### URL style
 

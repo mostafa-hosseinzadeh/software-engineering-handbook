@@ -122,7 +122,7 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 | --- | --- | --- | --- |
 | Discovery and requirements | Elicitation, analysis, specification, validation and change control; acceptance criteria; non-functional requirements; traceability | [`lifecycle/`](v0/lifecycle/requirements.md) | Done (M3) |
 | Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Partly done |
-| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | `architecture/`, `lifecycle/` | Planned (M4, M7) |
+| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | [`architecture/`](v0/architecture/README.md), `lifecycle/` | Decision records and architecture documents done (M4); design reviews and threat modeling planned (M7) |
 | UI and UX design | Prototyping at the right fidelity, prototyping tools and where prototypes live, validating with users | [`frontend/`](v0/frontend/ui-prototyping.md) | Done (UX-01 to UX-04); design systems planned (M5) |
 | Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done for backend; frontend planned (M5) |
 | Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M7) |
@@ -214,13 +214,13 @@ Project documentation ([DOC](v0/shared/documentation.md)) is written for the peo
 - [x] Non-functional requirements catalog with example targets and how each is checked.
 - [x] Settings `requirements.path` and `requirements.idPrefix`.
 
-### M4 — Architecture styles
+### M4 — Architecture styles (done)
 
-- [ ] Architecture documentation template: a trimmed arc42 structure whose views are C4 diagrams ([DOC-07](v0/shared/documentation.md#doc-07--draw-architecture-with-c4-and-design-with-uml-as-text)).
-- [ ] Overview: how to choose, how to record the choice (architecture decision records), how to migrate between styles.
-- [ ] Monolith, modular monolith (module boundaries, public module APIs, no shared tables across modules, dependency rules that can be tested), microservices (service boundaries, data ownership, synchronous versus asynchronous calls, versioning, sagas, observability).
-- [ ] Patterns: event-driven (event notification versus event-carried state, ordering, duplicates, schema evolution), CQRS, event sourcing (immutable events, projections, snapshots, upcasting).
-- [ ] Frontend structure: single application (layered or feature-sliced) and micro-frontends.
+- [x] Overview: choosing a style, decision records, the simplest structure that meets the requirements, dependency rules checked by tools, gradual architecture changes (ARCH-01 to ARCH-05).
+- [x] Templates: decision record, and an architecture document based on a trimmed arc42 structure with C4 views.
+- [x] Monolith (MONO), modular monolith (MOD: module boundaries, public interfaces, data ownership, acyclic dependencies, transactions inside one module), microservices (MSVC: service boundaries, data ownership, protected synchronous calls, compatible contracts, no distributed transactions, independent delivery, tracing).
+- [x] Patterns: event-driven (EVT: kinds of events, envelope, outbox, idempotent consumers, schema evolution, event catalog), CQRS, event sourcing (ES: immutable events, concurrency, projections, upcasting, snapshots, personal data), sagas.
+- [x] Frontend structure: single application organized by feature, and micro-frontends (FE-01 to FE-06).
 
 ### M5 — Frontend part
 

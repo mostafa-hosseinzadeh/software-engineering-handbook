@@ -44,8 +44,8 @@ Each rule has a stable ID (for example `API-03`) that can be cited in plans, rev
 | Part | Chapters |
 | --- | --- |
 | Backend | [API design](backend/api-design.md), [Data and persistence](backend/data-and-persistence.md), [Integrations and payments](backend/integrations-and-payments.md) |
-| [Frontend](frontend/README.md) | [UI and UX prototyping](frontend/ui-prototyping.md); the rest is planned |
-| [Architecture](architecture/README.md) | Planned; sections are selected by `architecture.style` and `architecture.patterns` |
+| [Frontend](frontend/README.md) | [UI and UX prototyping](frontend/ui-prototyping.md), [structure](frontend/structure.md); the rest is planned |
+| [Architecture](architecture/README.md) | The overview, then only the pages selected by `architecture.style` ([monolith](architecture/monolith.md), [modular monolith](architecture/modular-monolith.md), [microservices](architecture/microservices.md)) and `architecture.patterns` ([event-driven](architecture/event-driven.md), [CQRS](architecture/cqrs.md), [event sourcing](architecture/event-sourcing.md), [sagas](architecture/sagas.md)) |
 | [Lifecycle](lifecycle/README.md) | [Requirements engineering](lifecycle/requirements.md), [non-functional requirements catalog](lifecycle/non-functional-requirements.md), [requirement template](lifecycle/templates/requirement.md); other stages are planned — applies to every project |
 | [Testing](testing/README.md) | [Strategy and core rules](testing/core.md), [backend](testing/backend.md), [frontend](testing/frontend.md), [databases](testing/database.md) — read the backend and frontend pages for the listed parts |
 
