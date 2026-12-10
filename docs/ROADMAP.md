@@ -120,19 +120,42 @@ Most of the cost and risk of software sits outside the code: unclear requirement
 
 | Stage | What the handbook covers | Where | Status |
 | --- | --- | --- | --- |
-| Discovery and requirements | Problem statements, user stories and acceptance criteria, non-functional requirements, quality of requirements, sign-off | `lifecycle/` | Planned (M6) |
+| Discovery and requirements | Elicitation, analysis, specification, validation and change control; acceptance criteria; non-functional requirements; traceability | `lifecycle/` | Planned first (M3, decision 15) |
 | Planning and estimation | Breaking work down, sizing, dependencies, risks, definition of ready and definition of done | `lifecycle/`, [GEN-11](v0/shared/working-principles.md#gen-11--plan-large-tasks-and-implement-them-gradually) | Partly done |
-| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | `architecture/`, `lifecycle/` | Planned (M3, M6) |
-| Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done for backend; frontend planned (M4) |
-| Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M6) |
-| Review | Code review practice, review comment taxonomy | `shared/` | Partly done (checklist); planned (M5) |
-| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | `lifecycle/` | Planned (M7) |
-| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | `lifecycle/` | Planned (M7) |
-| Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M7) |
+| Architecture and design | Design reviews, architecture decision records, threat modeling, privacy by design, diagrams | `architecture/`, `lifecycle/` | Planned (M4, M7) |
+| Build | Code style, APIs, data, integrations | `shared/`, `backend/`, `frontend/` | Done for backend; frontend planned (M5) |
+| Test and quality assurance | Automated testing; exploratory testing, acceptance testing and sign-off | [`testing/`](v0/testing/README.md), `lifecycle/` | Automated testing done; the rest planned (M7) |
+| Review | Code review practice, review comment taxonomy | `shared/` | Partly done (checklist); planned (M6) |
+| Release and deployment | Versioning, release notes, environments, pipelines, feature flags, rollout and rollback, change approval | `lifecycle/` | Planned (M8) |
+| Operations | Observability, service levels, alerting, on-call, runbooks, capacity and cost | `lifecycle/` | Planned (M8) |
+| Incidents | Incident response roles, communication, blameless post-incident reviews, follow-up actions | `lifecycle/` | Planned (M8) |
 | Maintenance and evolution | Technical debt management, dependency hygiene, deprecation, data retention, decommissioning | `lifecycle/`, [task cards](v0/work/README.md) | Partly done (cards) |
-| Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | `lifecycle/` | Planned (M6) |
+| Team practices | Communication in issues and pull requests, knowledge sharing, onboarding, decision making and escalation, responsible AI use | `lifecycle/` | Planned (M7) |
 
 The task cards grow with the lifecycle: non-code task types such as requirements writing, estimation, release, incident response and post-incident review get their own cards.
+
+### 15. Requirements engineering comes first
+
+Unclear requirements cause more rework than any coding style issue, for people and agents alike: an agent given a vague request fills the gaps with guesses. Every new task therefore starts from a written requirement, proportionate to its size, that is kept under version control:
+
+- **Where:** in the repository that holds documentation (see decision 16), under a requirements folder, one file per requirement with a stable ID. Requirements are never only in chat messages or tickets that the code cannot reference.
+- **What:** the problem and who has it, the goal, functional requirements with IDs, acceptance criteria written as testable examples, non-functional requirements (performance, security, privacy, accessibility, availability), constraints, assumptions, out of scope, and open questions.
+- **Lifecycle:** elicitation (talking to stakeholders, observing, reading existing behavior), analysis (conflicts, gaps, feasibility), specification, validation (a review that checks each requirement is clear, testable and agreed), and change control (a changed requirement is a new revision with a reason, never a silent edit).
+- **Traceability:** requirement IDs are referenced from plans, commits, tests and release notes, so anyone can answer "why does this code exist?" and "is this requirement implemented and tested?".
+- **Proportion:** a one-line bug report with reproduction steps is a valid requirement for a bug fix; a new feature needs the full structure. The [task cards](v0/work/README.md) state what each task type needs.
+
+### 16. Know where everything lives
+
+The `repositories` setting records whether backend, frontend and documentation share one repository or live in separate ones. The handbook then states where each artifact belongs, so nobody has to guess:
+
+| Artifact | Lives in |
+| --- | --- |
+| Requirements, plans, decision records, project documentation | The documentation repository (which may be the backend repository) |
+| Database schema, migrations, seed and reference data, schema test scripts | The backend repository, always, next to the code that depends on them |
+| API descriptions (for example OpenAPI) | The repository of the service that provides the API |
+| Frontend code and its tests | The frontend repository |
+
+When repositories are separate, changes that span them are linked by requirement ID and released in a documented order.
 
 ## Milestones
 
@@ -146,7 +169,7 @@ The task cards grow with the lifecycle: non-code task types such as requirements
 - [x] Add [kinds of work](v0/work/README.md): greenfield and brownfield guidance, rules WORK-01 to WORK-06, and a card for each change task and knowledge task.
 - [x] Add GEN-10 (right-sized solutions) and GEN-11 (plan large tasks, implement gradually).
 - [x] Add a references page.
-- [ ] Task request and plan templates that state the task type (moved to M8 with the adoption kit).
+- [ ] Task request and plan templates that state the task type (moved to M9 with the adoption kit).
 
 ### M2 — Testing (done)
 
@@ -156,38 +179,48 @@ The task cards grow with the lifecycle: non-code task types such as requirements
 - [x] Backend specifics: domain logic, integration with real dependencies, contracts, API behavior, migrations, asynchronous processing.
 - [x] Frontend specifics: user-facing component tests, network fakes and UI states, accessibility, end-to-end journeys, visual regression, localization and right-to-left layouts.
 
-### M3 — Architecture styles
+### M3 — Requirements engineering
+
+- [ ] Add a requirements chapter to the `lifecycle/` part covering elicitation, analysis, specification, validation and change control (design decision 15).
+- [ ] Requirement template: ID, problem and stakeholders, goal, functional requirements with IDs, acceptance criteria as testable examples, non-functional requirements, constraints, assumptions, out of scope, open questions, status and revision history.
+- [ ] Rules for requirement quality (clear, atomic, testable, consistent, feasible, traceable) and a review checklist for them.
+- [ ] Storage and naming: one file per requirement in the documentation repository, with stable IDs, and how requirements are referenced from plans, commits, tests and release notes.
+- [ ] Proportionate requirements per task type: add a "requirement" line to every task card, and a requirements-writing task card.
+- [ ] Non-functional requirements catalog: performance, security, privacy, accessibility, availability, observability, with how each is measured.
+- [ ] Settings for the requirements folder and ID format, if projects need to vary them.
+
+### M4 — Architecture styles
 
 - [ ] Overview: how to choose, how to record the choice (architecture decision records), how to migrate between styles.
 - [ ] Monolith, modular monolith (module boundaries, public module APIs, no shared tables across modules, dependency rules that can be tested), microservices (service boundaries, data ownership, synchronous versus asynchronous calls, versioning, sagas, observability).
 - [ ] Patterns: event-driven (event notification versus event-carried state, ordering, duplicates, schema evolution), CQRS, event sourcing (immutable events, projections, snapshots, upcasting).
 - [ ] Frontend structure: single application (layered or feature-sliced) and micro-frontends.
 
-### M4 — Frontend part
+### M5 — Frontend part
 
 - [ ] Structure and components, state and data fetching, consuming APIs (timeouts, retries with idempotency keys, error display), forms and validation.
 - [ ] Accessibility (WCAG 2.2 level AA as default), performance (Core Web Vitals targets), internationalization and right-to-left layouts, frontend security (XSS, token storage, content security policy).
 
-### M5 — Shared engineering foundations
+### M6 — Shared engineering foundations
 
 - [ ] Security baseline mapped to OWASP ASVS chapters.
 - [ ] Configuration and secrets, dependency management, error handling across boundaries.
+- [ ] Database change management in the backend repository: every schema change as a versioned migration committed with the code that needs it; never editing a migration that has been applied; expand-and-contract changes so the running version keeps working; data migrations separate from schema migrations; reversible changes or a documented forward fix; migrations reviewed like code, applied by the pipeline to a disposable database first and then promoted through environments; backups before risky changes; seed and reference data versioned; schema test script updated in the same change (DATA-06, TEST-18).
 - [ ] Unwanted-change prevention rules and review comment taxonomy (design decision 8).
 - [ ] Optional default error format based on RFC 9457 for projects without an established contract.
 - [ ] Delivery lifecycle chapter: intent, plan and review artifacts, plan size threshold, verification before "done", failing test first for bug fixes, approval rules (design decisions 9 and 10).
 - [ ] Refactoring and legacy modernization chapter: characterization tests, strangler fig, small reversible steps, separating refactoring from behavior changes (design decision 12).
 
-### M6 — Lifecycle: from idea to plan
+### M7 — Lifecycle: from idea to plan
 
 - [ ] Add a `lifecycle/` part for stages that involve no code.
-- [ ] Discovery and requirements: problem statements, user stories with acceptance criteria, non-functional requirements (performance, security, accessibility, availability), requirement quality checks (clear, testable, consistent), and sign-off.
 - [ ] Planning and estimation: work breakdown into small deliverable steps, sizing, dependencies, risks, definition of ready and definition of done.
 - [ ] Design reviews, threat modeling and privacy by design; when an architecture decision record is required.
 - [ ] Manual quality assurance: exploratory testing, acceptance testing and sign-off.
 - [ ] Team practices: writing issues, pull request descriptions and status updates; knowledge sharing and onboarding; decision making and escalation; responsible use of AI tools (what data may be shared, human accountability for AI output).
-- [ ] Task cards for requirements writing and estimation.
+- [ ] Task card for estimation.
 
-### M7 — Lifecycle: release, operations and retirement
+### M8 — Lifecycle: release, operations and retirement
 
 - [ ] Release and deployment: versioning and release notes, environments and promotion, pipeline gates, feature flags, rollout strategies (gradual, blue-green, canary), rollback, change approval and release communication.
 - [ ] Operations: observability (structured logs, correlation IDs, metrics, traces), service level objectives and alerting, on-call, runbooks, capacity and cost.
@@ -195,7 +228,7 @@ The task cards grow with the lifecycle: non-code task types such as requirements
 - [ ] Evolution and retirement: technical debt register and paydown, dependency hygiene, deprecation and sunset of APIs and features, data retention and deletion, decommissioning a system.
 - [ ] Task cards for release, incident response and post-incident review.
 
-### M8 — Agent efficiency and adoption kit
+### M9 — Agent efficiency and adoption kit
 
 - [ ] Generate the rule index (Markdown and JSON) from the chapters, with a CI check that it is current.
 - [ ] Adoption kit: `AGENTS.md` template that points to the settings and the rule index, with a "corrections" section for repeated mistakes; review guide template (review passes, blocking versus nit, nit cap); pull request template with the checklist; intent and plan templates; architecture decision record template.
@@ -205,7 +238,7 @@ The task cards grow with the lifecycle: non-code task types such as requirements
 - [ ] Handbook quality checks in CI: link and anchor check, settings schema validation, Markdown lint.
 - [ ] Measure the token cost of each project profile's required reading and publish it.
 
-### M9 — Pilot and 1.0
+### M10 — Pilot and 1.0
 
 - [ ] Apply the handbook to at least one backend and one frontend project, through at least one full cycle from requirements to release; record review comments that the handbook should have prevented.
 - [ ] Close gaps, freeze rule IDs, and release 1.0.0 in a new `v1` folder, keeping `v0` unchanged.

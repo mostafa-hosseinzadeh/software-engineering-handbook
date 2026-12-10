@@ -11,6 +11,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 - Move the database test rules DATA-05 and DATA-06 into the testing part; their IDs are unchanged.
 - Link the testing rules from the task cards, code style, the review checklist, the overview and the home page.
 - Roadmap: mark testing (M2) as done, and extend the plan to the whole software lifecycle, including stages without code: requirements, planning, design reviews, release, operations, incidents, retirement and team practices.
+- Roadmap: make requirements engineering the next milestone (M3), plan where every artifact lives (requirements and documentation in the documentation repository; database migrations always in the backend repository), and add database change management to the backend plans.
 
 ## 0.4.0 — 2026-12-10
 
