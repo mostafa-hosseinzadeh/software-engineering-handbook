@@ -2,7 +2,7 @@
 
 # Reading cost
 
-How much text an agent reads for version 0.29.0, estimated at about four characters per token. Exact counts differ between models and tokenizers; use these numbers to compare, not to budget precisely.
+How much text an agent reads for version 0.30.0, estimated at about four characters per token. Exact counts differ between models and tokenizers; use these numbers to compare, not to budget precisely.
 
 | What | Estimated tokens |
 | --- | --- |

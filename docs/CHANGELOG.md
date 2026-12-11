@@ -4,7 +4,15 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Site: a light and dark theme toggle in the top right corner. It follows the system setting until the reader chooses, remembers the choice, and redraws diagrams in the matching theme.
+Nothing yet.
+
+## 0.30.0 — 2026-12-11
+
+A dark theme toggle on the site.
+
+### Site
+
+- A light and dark theme toggle in the top right corner of every page. It follows the system setting until the reader chooses, then remembers the choice. Code, tables, the contents panel and Mermaid diagrams follow the theme.
 
 ## 0.29.0 — 2026-12-11
 
