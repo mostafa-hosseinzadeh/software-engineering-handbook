@@ -314,6 +314,12 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] Export the task cards and roles as [agent skills](v0/adoption/skills.md) in common tool formats, generated from the handbook rather than written by hand.
 - [x] Settings inheritance ([SET-02, SET-03](v0/settings.md#set-02--share-common-settings-with-extends)) (`extends` a shared settings file; objects merge, lists replace) and per-folder settings for repositories with several codebases (nearest file wins).
 
+### M11b — Tool guides, diagrams and user-level setup (done)
+
+- [x] [Workflow diagrams](v0/workflow.md): where instructions come from, request to merged change, person and agent, the lifecycle, agent topologies.
+- [x] [Guides for AI tools](v0/adoption/tools/README.md): Claude Code, Codex, GitHub Copilot, other tools, and models and providers (DeepSeek, OpenRouter with Meta Muse models and BYOK, on-premises and air-gapped).
+- [x] [User-level setup](v0/adoption/user-level-setup.md) and [SET-04](v0/settings.md#set-04--keep-personal-defaults-in-a-user-level-settings-file): personal defaults for every project, overridden by project settings.
+
 ### M12 — Pilot and 1.0
 
 - [ ] Apply the handbook to at least one backend and one frontend project, through at least one full cycle from requirements to release; record review comments that the handbook should have prevented.

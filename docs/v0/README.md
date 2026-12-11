@@ -15,6 +15,8 @@ This handbook is one set of guidelines for everyone who changes software: engine
 3. For each task, name the task type and open its card in [Kinds of work](work/README.md). The card lists the rules to read for that task, what may change and when the task is done.
 4. Before you finish a change, walk through the [change workflow and review checklist](shared/change-workflow.md).
 
+[How work flows through the handbook](workflow.md) shows these steps, and where instructions come from, as diagrams. To use the handbook with a specific AI tool or model, see [using the handbook with AI tools](adoption/tools/README.md); to apply it to every project you open, see [user-level setup](adoption/user-level-setup.md).
+
 Each rule has a stable ID (for example `API-03`) that can be cited in plans, reviews, commits and agent instructions.
 
 For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, task type, review item and setting default, the [compact rule index](rule-index-compact.md) lists every rule by ID and title in about 5,000 tokens, and the [rule index](rule-index.md) (also as [JSON](rule-index.json)) adds when each rule applies. Both are generated from the chapters; [reading cost](reading-cost.md) shows how much each costs an agent to read.
@@ -61,7 +63,7 @@ For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, ta
 | [Working with agents](agents/README.md) | [Challenge and autonomy](agents/challenge-and-autonomy.md), [collaboration and human interaction](agents/collaboration.md) |
 | [Adoption kit](adoption/README.md) | [Automated gates](adoption/automated-gates.md), [evaluations](adoption/evaluations.md), and templates for `AGENTS.md`, pull requests, review guides, plans and task requests |
 
-**Supporting pages:** [Kinds of work](work/README.md), [Project settings](settings.md), [Cheatsheet](cheatsheet.md), [Rule index](rule-index.md), [Reading cost](reading-cost.md), [Stack notes](stacks/README.md), [References](references.md), [Roadmap](../ROADMAP.md).
+**Supporting pages:** [Workflow diagrams](workflow.md), [Kinds of work](work/README.md), [Project settings](settings.md), [Cheatsheet](cheatsheet.md), [Rule index](rule-index.md), [Reading cost](reading-cost.md), [Stack notes](stacks/README.md), [References](references.md), [Roadmap](../ROADMAP.md).
 
 ## Order of precedence
 

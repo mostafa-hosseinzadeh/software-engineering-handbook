@@ -45,8 +45,9 @@ This handbook writes those rules down so that they are:
 
 1. Read the [overview](v0/README.md) for how to use the handbook and which guidance wins when rules conflict.
 2. Copy the [example settings file](v0/handbook.settings.example.json) to `handbook.settings.json` in the root of each of your repositories. Use it to describe the project (greenfield or brownfield, backend and frontend parts, architecture style, stack notes) and to choose your tradeoffs: URL style and length, allowed HTTP methods, where documentation lives and in which languages, and how code is commented. The [settings reference](v0/settings.md) explains every option, and a [JSON schema](v0/handbook.settings.schema.json) lets editors check the file as you type.
-3. For each task, start from its [card](v0/work/README.md): it lists the rules to read, what may change and when the task is done. Keep the one-page [cheatsheet](v0/cheatsheet.md) or the [rule index](v0/rule-index.md) at hand to find any rule by ID.
-4. Point both your contributors and your agents at the same handbook, for example in the project's `CONTRIBUTING.md` and `AGENTS.md` ([AGENTS.md template](v0/adoption/templates/agents.md)). The [adoption kit](v0/adoption/README.md) adds pull request, review, plan and task request templates, automated gates and evaluations:
+3. [Set it up once for yourself](v0/adoption/user-level-setup.md) so every project follows it, with the [guides for Claude Code, Codex, Copilot and other tools and models](v0/adoption/tools/README.md). The [workflow diagrams](v0/workflow.md) show how a task moves through the handbook.
+4. For each task, start from its [card](v0/work/README.md): it lists the rules to read, what may change and when the task is done. Keep the one-page [cheatsheet](v0/cheatsheet.md) or the [rule index](v0/rule-index.md) at hand to find any rule by ID.
+5. Point both your contributors and your agents at the same handbook, for example in the project's `CONTRIBUTING.md` and `AGENTS.md` ([AGENTS.md template](v0/adoption/templates/agents.md)). The [adoption kit](v0/adoption/README.md) adds pull request, review, plan and task request templates, automated gates and evaluations:
 
 ```text
 Follow the Software Engineering Handbook 0.x with the settings in handbook.settings.json:
