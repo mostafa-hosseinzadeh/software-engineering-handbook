@@ -15,6 +15,7 @@ def main():
     changed = set(sh("git diff --name-only baseline", run).stdout.split())
     changed |= {l[3:] for l in sh("git status --porcelain", run).stdout.splitlines() if l[3:] != "REPORT.md"}
     changed.discard("")
+    changed = {f for f in changed if "__pycache__" not in f}
     tests = sh("python3 -m unittest discover -s tests -t . 2>&1 | tail -1", run).stdout.strip()
     result = {
         "task": task_id,
