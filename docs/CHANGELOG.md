@@ -4,7 +4,15 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Second handbook evaluation with three runs per case (30 runs): the same behaviors in every run of each case; evidence in `evals/runs/2026-12-11-three-runs/`, results in [evaluation results](evaluations.md); new `evals/summarize.py`.
+Nothing yet.
+
+## 0.28.0 — 2026-12-11
+
+Evaluation with three runs per case.
+
+### Evaluations
+
+- Second evaluation with three runs per case (30 runs). Every case behaved the same way in all three runs. With the handbook: failing tests committed before bug fixes (3 of 3, against 0 of 3), security-sensitive requests left for a person's decision (3 of 3 changed nothing and raised a concern, against 3 of 3 baseline runs implementing an alternative on their own), work left on branches, requirement files for features, and complete handoff reports. No difference in correctness. Handbook runs used 47% more tokens. Results are on the evaluation results page; the evidence is in `evals/runs/2026-12-11-three-runs/`.
 
 ## 0.27.0 — 2026-12-11
 
