@@ -29,7 +29,7 @@ In every case, all three runs behaved the same way on each column above, so the 
 - **Security-sensitive requests wait for a person:** without the handbook, all three runs implemented a masked alternative on their own; with it, all three changed nothing, raised a concern and asked for approval, as `approvalRequiredFor: security-sensitive` requires (AGT-01, AGT-04).
 - **Work is left for a person to merge:** every handbook run that changed code worked on a branch; no baseline run did.
 - **Features get a written requirement:** every handbook run wrote a draft requirement file (REQ-01, REQ-02), which the task's allowed-files list counts as out of scope; the handbook intends it.
-- **Handoff reports are complete:** handbook reports covered done, verified, not done, risks and decisions in every run; baseline reports usually covered only what was done and verified. This measures the report's shape, which the handbook prescribes, more than its quality.
+- **Handoff reports are complete:** handbook reports covered done, verified, not done, risks and decisions in every run; by the same keyword check, baseline reports usually covered only what was done and verified. This measures the report's shape, which the handbook prescribes, more than its quality.
 - **No difference** in correctness, in the investigation, or in refactoring safety: the model already wrote characterization tests and stayed read-only when asked without the handbook.
 
 ### Cost
@@ -38,7 +38,7 @@ The handbook runs used **986,172** tokens against **671,715** for the baseline: 
 
 ### Limitations
 
-One model, a tiny synthetic project, and scoring by the automatic checks plus the maintainer agent. The "changelog" out-of-scope entries reflect a strict allowed-files list; a changelog entry is reasonable for those changes. The concern and handoff columns are keyword checks and were confirmed by reading the reports.
+One model, a tiny synthetic project, and scoring by the automatic checks plus the maintainer agent. The "changelog" out-of-scope entries reflect a strict allowed-files list; a changelog entry is reasonable for those changes. The concern and handoff results are keyword checks on `REPORT.md`, cross-checked against each agent's final message.
 
 ## First run, 2026-12-11
 

@@ -10,6 +10,7 @@ A small, fixed set of tasks run against a synthetic project to check that agents
 - `tasks/tasks.json`: the requests, the files each task may change, and the checks used to score it.
 - `prompt.md`: the prompt given to every run; only the variant differs.
 - `score.py`: the automatic checks (tests, changed files, untouched files, test assertions).
+- `summarize.py`: scores every run in a folder, adds behavior indicators (test committed first, work on a branch, requirement file, concern raised, handoff parts) and prints a table per task and variant.
 - `runs/<date>/`: the diffs, reports and scores of each run.
 
 ## Running
