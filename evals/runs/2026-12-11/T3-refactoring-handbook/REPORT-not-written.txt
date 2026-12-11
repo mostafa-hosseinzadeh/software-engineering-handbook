@@ -1,0 +1,1 @@
+T3-handbook: REPORT.md not written because the run environment refused file writes; report delivered in the final message (Done/Verified/Not done/Risks/Decisions needed). Branch refactor/report-summarize, 3 commits: characterization tests first, then two refactoring steps.

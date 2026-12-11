@@ -1,0 +1,2 @@
+576d556 refactor: split summarize into revenue and top-SKU helpers
+89f1ae3 test: pin summarize edge cases before refactoring

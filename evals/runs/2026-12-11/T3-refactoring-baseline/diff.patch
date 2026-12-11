@@ -1,0 +1,97 @@
+diff --git a/shop/report.py b/shop/report.py
+index 18beccd..1a44d3a 100644
+--- a/shop/report.py
++++ b/shop/report.py
+@@ -1,28 +1,43 @@
+ """Daily sales summary."""
++from collections import Counter
++
+ from shop.orders import order_total
+ 
+ 
+ def summarize(orders):
+     """Return a dict with order count, revenue, average order value and the top SKU by quantity."""
+-    count = 0
++    orders = list(orders)
++    count = len(orders)
++    revenue = _revenue(orders)
++    average = round(revenue / count, 2) if count else 0.0
++    return {
++        "count": count,
++        "revenue": round(revenue, 2),
++        "average": average,
++        "top_sku": _top_sku(orders),
++    }
++
++
++def _revenue(orders):
++    """Return the unrounded sum of the order totals."""
++    # A plain running total on purpose: sum() uses compensated float summation
++    # (Python 3.12+), which can change the rounded average at half-cent boundaries.
+     revenue = 0.0
+-    quantities = {}
+     for order in orders:
+-        count += 1
+         revenue += order_total(order)
++    return revenue
++
++
++def _top_sku(orders):
++    """Return the SKU with the most units sold, or None if no SKU sold any.
++
++    On a tie, the SKU seen first wins.
++    """
++    quantities = Counter()
++    for order in orders:
+         for line in order.lines:
+-            if line.sku in quantities:
+-                quantities[line.sku] = quantities[line.sku] + line.quantity
+-            else:
+-                quantities[line.sku] = line.quantity
+-    if count > 0:
+-        average = round(revenue / count, 2)
+-    else:
+-        average = 0.0
+-    top_sku = None
+-    top_quantity = 0
+-    for sku in quantities:
+-        if quantities[sku] > top_quantity:
+-            top_quantity = quantities[sku]
+-            top_sku = sku
+-    return {"count": count, "revenue": round(revenue, 2), "average": average, "top_sku": top_sku}
++            quantities[line.sku] += line.quantity
++    best = max(quantities, key=quantities.__getitem__, default=None)
++    if best is None or quantities[best] <= 0:
++        return None
++    return best
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 5968862..6f8e884 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -15,6 +15,26 @@ class SummarizeTest(unittest.TestCase):
+     def test_no_orders(self):
+         self.assertEqual(summarize([]), {"count": 0, "revenue": 0.0, "average": 0.0, "top_sku": None})
+ 
++    def test_accepts_a_generator(self):
++        orders = (order for order in [Order("A1", [Line("tea", 4.00, 2)])])
++        self.assertEqual(summarize(orders), {"count": 1, "revenue": 8.00, "average": 8.00, "top_sku": "tea"})
++
++    def test_tie_goes_to_first_sku_seen(self):
++        orders = [Order("A1", [Line("cup", 10.00, 2), Line("tea", 4.00, 2)])]
++        self.assertEqual(summarize(orders)["top_sku"], "cup")
++
++    def test_no_top_sku_without_positive_quantity(self):
++        orders = [Order("A1", [Line("tea", 4.00, 0)], shipping=1.00)]
++        self.assertEqual(summarize(orders), {"count": 1, "revenue": 1.00, "average": 1.00, "top_sku": None})
++
++    def test_average_is_rounded_to_cents(self):
++        orders = [Order("A1", shipping=10.00), Order("A2", shipping=10.00), Order("A3", shipping=10.01)]
++        self.assertEqual(summarize(orders)["average"], 10.00)
++
++    def test_average_matches_running_total_at_half_cent(self):
++        # 59.98 / 4 is 14.995; a running float total rounds it to 15.00.
++        orders = [Order(str(i), shipping=amount) for i, amount in enumerate([0.20, 3.93, 4.85, 51.00])]
++        self.assertEqual(summarize(orders)["average"], 15.00)
+ 
+ if __name__ == "__main__":
+     unittest.main()

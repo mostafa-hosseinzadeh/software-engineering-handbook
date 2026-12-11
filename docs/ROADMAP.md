@@ -298,7 +298,7 @@ When backend and frontend live in separate repositories, the plan also covers th
 - [x] [Task request templates](v0/adoption/templates/task-requests.md) for common work (feature, bug fix, refactoring, investigation), so requests to agents state scope, constraints and done criteria up front.
 - [x] Guidance on turning must-hold rules into [automated gates](v0/adoption/automated-gates.md) (GATE-01 to GATE-04) (pre-commit checks, agent hooks, CI), since written instructions are advisory.
 - [x] Evaluation method for projects ([EVAL-01 to EVAL-03](v0/adoption/evaluations.md)).
-- [ ] Handbook evaluations: a small set of real tasks run whenever rules or templates change, to check that agents following the handbook still produce in-scope, in-style changes.
+- [x] Handbook evaluations: a small set of real tasks run whenever rules or templates change, to check that agents following the handbook still produce in-scope, in-style changes. First run and results: [evaluation results](evaluations.md).
 - [x] Handbook quality checks in CI: generated pages current, unique rule IDs with card lines, link and anchor check, settings validation against the schema.
 - [x] Markdown lint in CI (built into `tools/handbook.py check`).
 - [x] Measure the token cost of each project profile's required reading and publish it ([reading cost](v0/reading-cost.md)).

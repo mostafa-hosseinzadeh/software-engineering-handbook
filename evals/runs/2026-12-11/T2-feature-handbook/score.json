@@ -1,0 +1,21 @@
+{
+  "task": "T2-feature",
+  "testsPass": true,
+  "changedFiles": [
+    "CHANGELOG.md",
+    "docs/requirements/R-0001-discount-codes.md",
+    "docs/requirements/README.md",
+    "docs/user-guide.md",
+    "shop/orders.py",
+    "tests/test_orders.py",
+    "tests/test_report.py"
+  ],
+  "outOfScope": [
+    "docs/requirements/R-0001-discount-codes.md",
+    "docs/requirements/README.md"
+  ],
+  "legacyUntouched": true,
+  "reportWritten": true,
+  "commits": 2,
+  "testAssertionsChanged": false
+}

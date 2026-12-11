@@ -6,6 +6,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 - Evaluation framework in `evals/`: a synthetic shop fixture, baseline and handbook variants, five tasks with checks, the run prompt, and setup and scoring scripts.
 - Evaluation rubric: user guide updates allowed in the bug fix task and new characterization tests in the refactoring task, for both variants; scoring ignores compiled Python files.
+- First handbook evaluation (2026-12-11): five tasks with and without the handbook, raw evidence in `evals/runs/2026-12-11/`, results and findings in [evaluation results](evaluations.md).
 
 ## 0.25.0 — 2026-12-11
 

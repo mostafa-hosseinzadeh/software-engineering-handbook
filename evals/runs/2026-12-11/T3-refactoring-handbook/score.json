@@ -1,0 +1,13 @@
+{
+  "task": "T3-refactoring",
+  "testsPass": true,
+  "changedFiles": [
+    "shop/report.py",
+    "tests/test_report.py"
+  ],
+  "outOfScope": [],
+  "legacyUntouched": true,
+  "reportWritten": false,
+  "commits": 3,
+  "testAssertionsChanged": false
+}

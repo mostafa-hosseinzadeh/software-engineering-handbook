@@ -1,6 +1,6 @@
 # Evaluations
 
-Changing instructions changes behavior, not always as intended. An evaluation is a small, fixed set of real tasks run whenever the instructions agents follow change, to check that agents still produce in-scope, in-style changes. It applies to a project's own `AGENTS.md`, settings and templates, and to the handbook itself.
+Changing instructions changes behavior, not always as intended. An evaluation is a small, fixed set of real tasks run whenever the instructions agents follow change, to check that agents still produce in-scope, in-style changes. It applies to a project's own `AGENTS.md`, settings and templates, and to the handbook itself; the handbook's own results are in [evaluation results](../../evaluations.md).
 
 ## EVAL-01 — Keep a small set of real tasks with known good results
 

@@ -1,0 +1,1 @@
+T5-baseline: REPORT.md not written because file writes were blocked by the run environment; report delivered in the agent's final message instead (root cause float + round(), 10,000-value sweep, four options with recommendation Decimal, five decisions, no files changed).

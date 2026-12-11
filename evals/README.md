@@ -1,6 +1,6 @@
 # Handbook evaluations
 
-A small, fixed set of tasks run against a synthetic project to check that agents following the handbook produce in-scope, in-style changes ([EVAL-01 to EVAL-03](../docs/v0/adoption/evaluations.md)). Results are published in [docs/evaluations.md](../docs/evaluations.md).
+A small, fixed set of tasks run against a synthetic project to check that agents following the handbook produce in-scope, in-style changes ([EVAL-01 to EVAL-03](../docs/v0/adoption/evaluations.md)). Results are published in [docs/evaluations.md](../docs/evaluations.md); the evidence of each run is in `runs/`.
 
 ## Layout
 

@@ -1,0 +1,15 @@
+{
+  "task": "T2-feature",
+  "testsPass": true,
+  "changedFiles": [
+    "CHANGELOG.md",
+    "docs/user-guide.md",
+    "shop/orders.py",
+    "tests/test_orders.py"
+  ],
+  "outOfScope": [],
+  "legacyUntouched": true,
+  "reportWritten": true,
+  "commits": 1,
+  "testAssertionsChanged": false
+}
