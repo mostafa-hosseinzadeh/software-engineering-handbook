@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Evaluation framework in `evals/`: a synthetic shop fixture, baseline and handbook variants, five tasks with checks, the run prompt, and setup and scoring scripts.
 
 ## 0.25.0 — 2026-12-11
 

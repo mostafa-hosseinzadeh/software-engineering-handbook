@@ -1,0 +1,14 @@
+{
+  "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/handbook.settings.schema.json",
+  "project": { "stage": "brownfield", "parts": ["backend"] },
+  "workflow": { "planRequired": "large-tasks", "planLocation": "pull-request" },
+  "agents": {
+    "challenge": "significant",
+    "autonomy": "implement",
+    "approvalRequiredFor": ["new-dependency", "schema-change", "public-api-change", "security-sensitive", "scope-change"],
+    "topology": "single",
+    "checkpoints": ["unclear-requirement", "plan", "before-merge"]
+  },
+  "userDocumentation": { "formats": ["markdown"], "repository": "backend", "path": "docs" },
+  "codeComments": { "language": "en", "policy": "explain-why" }
+}
