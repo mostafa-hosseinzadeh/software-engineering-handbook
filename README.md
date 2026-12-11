@@ -23,7 +23,7 @@ https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/
 
 ## Maintaining the handbook
 
-The rule index, cheatsheet and reading cost pages are generated from the chapters. After changing rules, settings, task cards or the review checklist, run:
+The rule index, cheatsheet, reading cost pages, agent skills and the site's table of contents (`docs/_includes/nav.html`) are generated from the chapters. After changing rules, settings, task cards or the review checklist, or adding, renaming or removing a page, run:
 
 ```sh
 python3 tools/handbook.py generate
