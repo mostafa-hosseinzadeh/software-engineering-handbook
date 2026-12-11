@@ -37,7 +37,7 @@ Leave out project facts (`project`, `repositories`, `delivery`, `architecture`);
 
 ## 2. Add user-level instructions to each tool
 
-Put this text in the user-level instruction file of every tool you use. The [tool guides](tools/README.md) say where that file is for each tool.
+Put this text in the user-level instruction file of every tool you use. To find where that file is, give the tool the [setup prompt](ai-tools.md#the-setup-prompt); it will propose the file and its content.
 
 ```text
 Follow the Software Engineering Handbook 0.x in every project:
@@ -55,7 +55,7 @@ Name the task type, open its task card, and open full rules by ID only when they
 Project instructions (AGENTS.md and the project's settings) override these user-level instructions.
 ```
 
-When an agent tool cannot fetch web pages, or the network is closed, clone the handbook repository and replace the URLs with the local path of `docs/v0/` ([on-premises](tools/models-and-providers.md#on-premises-and-air-gapped-models)).
+When an agent tool cannot fetch web pages, or the network is closed, clone the handbook repository and replace the URLs with the local path of `docs/v0/` ([on-premises](models-and-providers.md#on-premises-and-air-gapped-models)).
 
 ## 3. Add project specifics in each repository
 
@@ -63,7 +63,7 @@ In each repository, keep the project's own `handbook.settings.json` ([settings](
 
 ## 4. Optionally, install the skills once
 
-Tools that load user-level skills (for example Claude Code and Codex) can use the [handbook skills](skills.md) in every project when you install them in the user-level skills folder. Install project-level skills instead when the team should share them.
+Tools that load user-level skills can use the [handbook skills](skills.md) in every project when you install them in the user-level skills folder. Install project-level skills instead when the team should share them.
 
 ## Check that it works
 

@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Adoption: a generic setup prompt asks any AI tool how to apply the handbook at user level and project level, replacing the Claude Code, Codex, Copilot and other-tools guides; models and providers moves to `adoption/models-and-providers.md`.
 
 ## 0.26.0 — 2026-12-11
 

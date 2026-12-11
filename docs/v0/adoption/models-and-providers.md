@@ -1,6 +1,6 @@
 # Models and providers
 
-The model is chosen in the agent tool; the handbook instructions stay in the tool's instruction files ([tools](README.md)). What changes with the model is how well instructions are followed, how much context fits, and where your code and data go.
+The model is chosen in the agent tool; the handbook instructions stay in the tool's instruction files ([using the handbook with any AI tool](ai-tools.md)). What changes with the model is how well instructions are followed, how much context fits, and where your code and data go.
 
 ```mermaid
 flowchart LR
@@ -16,10 +16,10 @@ flowchart LR
 
 ## Before choosing a model
 
-- **Data:** check where prompts and code go, how long the provider keeps them, and whether that is approved for the project's code and data ([TEAM-05](../../lifecycle/team-practices.md#team-05--use-ai-tools-responsibly)). Never send secrets or real personal data to a model that is not approved for them.
-- **Context:** the compact rule index, the settings and one task card take about 6,000 tokens ([reading cost](../../reading-cost.md)); a coding agent also needs room for code and tool output. Prefer models and servers with at least 64,000 tokens of context for agent work.
+- **Data:** check where prompts and code go, how long the provider keeps them, and whether that is approved for the project's code and data ([TEAM-05](../lifecycle/team-practices.md#team-05--use-ai-tools-responsibly)). Never send secrets or real personal data to a model that is not approved for them.
+- **Context:** the compact rule index, the settings and one task card take about 6,000 tokens ([reading cost](../reading-cost.md)); a coding agent also needs room for code and tool output. Prefer models and servers with at least 64,000 tokens of context for agent work.
 - **Tool use:** agent tools need reliable tool calling. Smaller models often follow the handbook less reliably; compensate with stricter `agents.checkpoints`, `autonomy: implement` and stronger gates.
-- **Evaluate:** run the project's [evaluation](../evaluations.md) before switching an agent to a new model.
+- **Evaluate:** run the project's [evaluation](evaluations.md) before switching an agent to a new model.
 
 ## DeepSeek
 
@@ -45,7 +45,7 @@ When the network is closed:
 
 1. Clone the handbook repository to an internal location, at the release tag you use.
 2. In `AGENTS.md` and the user-level instructions, replace the handbook URLs with the local path of `docs/v0/`, for example `/opt/handbook/docs/v0/rule-index-compact.md`.
-3. Install the [skills](../skills.md) from the clone; their links point to the public site, so tell the agent to read the same paths in the local clone instead.
+3. Install the [skills](skills.md) from the clone; their links point to the public site, so tell the agent to read the same paths in the local clone instead.
 4. Set `"$schema"` in settings files to the local schema path, or remove it.
 
 Update the clone when you update `handbookVersion`.

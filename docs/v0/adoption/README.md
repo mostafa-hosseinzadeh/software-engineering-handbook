@@ -4,7 +4,7 @@ What a project needs to start using the handbook, for people and agents alike, a
 
 ## Getting started
 
-To follow the handbook in every project you open, start with the [user-level setup](user-level-setup.md). For tool-specific steps, see [using the handbook with AI tools](tools/README.md): [Claude Code](tools/claude-code.md), [Codex](tools/codex.md), [GitHub Copilot](tools/copilot.md), [other tools](tools/other-tools.md), and [models and providers](tools/models-and-providers.md) such as DeepSeek, OpenRouter and on-premises models.
+To follow the handbook in every project you open, start with the [user-level setup](user-level-setup.md). To set up a specific AI tool, give it the [setup prompt](ai-tools.md#the-setup-prompt): the tool proposes its own user-level and project-level files. For model choices (DeepSeek, OpenRouter, on-premises models), see [models and providers](models-and-providers.md).
 
 1. Copy the [example settings](../handbook.settings.example.json) to `handbook.settings.json` in the root of each repository and adjust it ([settings](../settings.md)).
 2. Add an `AGENTS.md` from the [template](templates/agents.md), with the repository's build and test commands.
