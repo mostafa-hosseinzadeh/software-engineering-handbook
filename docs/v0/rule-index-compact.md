@@ -6,7 +6,7 @@ Every rule in version 0.24.0 by ID and title only, one line per page: the cheape
 
 ## Settings
 
-- [Project settings](settings.md): SET-01 Where the settings live; SET-02 Share common settings with `extends`; SET-03 Use the nearest settings file in repositories with several codebases.
+- [Project settings](settings.md): SET-01 Where the settings live; SET-02 Share common settings with `extends`; SET-03 Use the nearest settings file in repositories with several codebases; SET-04 Keep personal defaults in a user-level settings file.
 
 ## Shared
 

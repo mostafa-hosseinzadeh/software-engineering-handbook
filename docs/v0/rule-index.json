@@ -35,6 +35,17 @@
       "selectedBy": ""
     },
     {
+      "id": "SET-04",
+      "title": "Keep personal defaults in a user-level settings file",
+      "part": "",
+      "page": "settings.md",
+      "anchor": "set-04--keep-personal-defaults-in-a-user-level-settings-file",
+      "appliesWhen": "a person uses the handbook in many projects, or in projects without their own settings file",
+      "enforcement": "review",
+      "check": "the user-level file holds personal defaults only; every project-level value overrides it.",
+      "selectedBy": ""
+    },
+    {
       "id": "FLOW-01",
       "title": "Before editing",
       "part": "shared",

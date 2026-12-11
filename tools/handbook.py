@@ -358,7 +358,7 @@ def render_skills(rules):
 
 Follow the Software Engineering Handbook in every task: {SITE}
 
-1. Read `handbook.settings.json` in the repository (the nearest one above the files you change). Missing settings use the handbook defaults.
+1. Read the settings from general to specific: handbook defaults, your user-level `handbook.settings.json` if there is one, then the repository's `handbook.settings.json` and the nearest one above the files you change. The project's values win.
 2. Read the [compact rule index]({SITE}rule-index-compact.html) to find rules by ID; open a rule only when it applies. The [rule index]({SITE}rule-index.html) adds when each rule applies.
 3. Name the task type and use its handbook skill, or its [card]({SITE}work/).
 4. Respect the `agents` settings: raise concerns before implementing, act only within `agents.autonomy`, get approval for `agents.approvalRequiredFor`, and stop at `agents.checkpoints` ([working with agents]({SITE}agents/)).

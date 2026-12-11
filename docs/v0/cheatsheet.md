@@ -60,6 +60,7 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 - [SET-01](settings.md#set-01--where-the-settings-live) Where the settings live
 - [SET-02](settings.md#set-02--share-common-settings-with-extends) Share common settings with `extends`
 - [SET-03](settings.md#set-03--use-the-nearest-settings-file-in-repositories-with-several-codebases) Use the nearest settings file in repositories with several codebases
+- [SET-04](settings.md#set-04--keep-personal-defaults-in-a-user-level-settings-file) Keep personal defaults in a user-level settings file
 
 ### Shared
 

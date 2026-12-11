@@ -22,3 +22,13 @@ jobs:
 
       - name: Check generated pages, rules, links, anchors, settings and Markdown
         run: python3 tools/handbook.py check
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Check Mermaid diagrams
+        run: |
+          npm install --no-save --silent mermaid jsdom
+          node tools/check-diagrams.mjs docs

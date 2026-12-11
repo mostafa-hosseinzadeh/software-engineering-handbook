@@ -9,7 +9,7 @@ description: "Use for any software engineering task in a repository that has a h
 
 Follow the Software Engineering Handbook in every task: https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/
 
-1. Read `handbook.settings.json` in the repository (the nearest one above the files you change). Missing settings use the handbook defaults.
+1. Read the settings from general to specific: handbook defaults, your user-level `handbook.settings.json` if there is one, then the repository's `handbook.settings.json` and the nearest one above the files you change. The project's values win.
 2. Read the [compact rule index](https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/rule-index-compact.html) to find rules by ID; open a rule only when it applies. The [rule index](https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/rule-index.html) adds when each rule applies.
 3. Name the task type and use its handbook skill, or its [card](https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/work/).
 4. Respect the `agents` settings: raise concerns before implementing, act only within `agents.autonomy`, get approval for `agents.approvalRequiredFor`, and stop at `agents.checkpoints` ([working with agents](https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/agents/)).
