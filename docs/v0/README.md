@@ -15,7 +15,7 @@ This handbook is one set of guidelines for everyone who changes software: engine
 3. For each task, name the task type and open its card in [Kinds of work](work/README.md). The card lists the rules to read for that task, what may change and when the task is done.
 4. Before you finish a change, walk through the [change workflow and review checklist](shared/change-workflow.md).
 
-[How work flows through the handbook](workflow.md) shows these steps, and where instructions come from, as diagrams. To use the handbook with a specific AI tool or model, see [using the handbook with AI tools](adoption/tools/README.md); to apply it to every project you open, see [user-level setup](adoption/user-level-setup.md).
+[How work flows through the handbook](workflow.md) shows these steps, and where instructions come from, as diagrams. To set the handbook up in any AI tool, give the tool the [setup prompt](adoption/ai-tools.md); to apply it to every project you open, see [user-level setup](adoption/user-level-setup.md).
 
 Each rule has a stable ID (for example `API-03`) that can be cited in plans, reviews, commits and agent instructions.
 

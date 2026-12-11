@@ -317,7 +317,7 @@ When backend and frontend live in separate repositories, the plan also covers th
 ### M11b — Tool guides, diagrams and user-level setup (done)
 
 - [x] [Workflow diagrams](v0/workflow.md): where instructions come from, request to merged change, person and agent, the lifecycle, agent topologies.
-- [x] [Guides for AI tools](v0/adoption/tools/README.md): Claude Code, Codex, GitHub Copilot, other tools, and models and providers (DeepSeek, OpenRouter with Meta Muse models and BYOK, on-premises and air-gapped).
+- [x] [A generic setup prompt](v0/adoption/ai-tools.md) that asks any AI tool how to apply the handbook at user and project level, replacing per-tool guides; [models and providers](v0/adoption/models-and-providers.md) (DeepSeek, OpenRouter with Meta Muse models and BYOK, on-premises and air-gapped).
 - [x] [User-level setup](v0/adoption/user-level-setup.md) and [SET-04](v0/settings.md#set-04--keep-personal-defaults-in-a-user-level-settings-file): personal defaults for every project, overridden by project settings.
 
 ### M12 — Pilot and 1.0

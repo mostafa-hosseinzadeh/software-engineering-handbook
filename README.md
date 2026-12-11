@@ -13,7 +13,7 @@ The site keeps one folder per major version (`docs/v0/` for 0.x, `docs/v1/` once
 ## Using it in a project
 
 1. Copy [`handbook.settings.example.json`](docs/v0/handbook.settings.example.json) to `handbook.settings.json` in the root of each of your repositories and adjust the tradeoffs (URL style and length, allowed HTTP methods, documentation location and languages, code comments). See [Project settings](docs/v0/settings.md) for every option.
-2. For tool-specific setup (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, DeepSeek, OpenRouter, on-premises models) and a user-level setup that applies the handbook to every project, see [using the handbook with AI tools](docs/v0/adoption/tools/README.md) and [user-level setup](docs/v0/adoption/user-level-setup.md).
+2. To set it up in any AI tool, at user level and in each project, give the tool the [setup prompt](docs/v0/adoption/ai-tools.md); see also [user-level setup](docs/v0/adoption/user-level-setup.md) and [models and providers](docs/v0/adoption/models-and-providers.md).
 3. Point both your contributors and your agents at the same version, for example in the project's `CONTRIBUTING.md` and `AGENTS.md` ([template](docs/v0/adoption/templates/agents.md)); the [adoption kit](docs/v0/adoption/README.md) has the other templates:
 
 ```text

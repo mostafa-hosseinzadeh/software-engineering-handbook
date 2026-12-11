@@ -28,7 +28,7 @@ flowchart TB
     US -. defaults, project wins .-> RS
 ```
 
-See [SET-04](settings.md#set-04--keep-personal-defaults-in-a-user-level-settings-file), [user-level setup](adoption/user-level-setup.md) and [using the handbook with AI tools](adoption/tools/README.md).
+See [SET-04](settings.md#set-04--keep-personal-defaults-in-a-user-level-settings-file), [user-level setup](adoption/user-level-setup.md) and [using the handbook with any AI tool](adoption/ai-tools.md).
 
 ## From request to merged change
 
