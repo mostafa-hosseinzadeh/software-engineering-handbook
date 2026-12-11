@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Settings: SET-04 keeps personal defaults in a user-level settings file; project settings always override it.
 
 ## 0.24.0 — 2026-12-10
 

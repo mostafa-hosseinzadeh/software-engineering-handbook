@@ -31,6 +31,26 @@ A chain of `extends` must not loop. Pin URLs to a version or commit, so a change
 
 A `handbook.settings.json` in a subfolder applies to everything under that folder. For a file being changed, the **nearest** settings file, walking up from the file's folder to the repository root, is the one that applies. Give the subfolder file `"extends": "../handbook.settings.json"` (or the right relative path) so that it holds only its differences and the shared values stay in one place.
 
+## SET-04 — Keep personal defaults in a user-level settings file
+
+**Applies when:** a person uses the handbook in many projects, or in projects without their own settings file · **Enforcement:** review · **Check:** the user-level file holds personal defaults only; every project-level value overrides it.
+
+A user-level `handbook.settings.json` holds the defaults one person wants everywhere, typically agent preferences such as `agents.challenge` or extra `agents.checkpoints`. Keep it at:
+
+| System | Path |
+| --- | --- |
+| Linux and macOS | `$XDG_CONFIG_HOME/software-engineering-handbook/handbook.settings.json`, by default `~/.config/software-engineering-handbook/handbook.settings.json` |
+| Windows | `%APPDATA%\software-engineering-handbook\handbook.settings.json` |
+
+Settings resolve from the most general to the most specific, each layer merging over the one before it as in [SET-02](#set-02--share-common-settings-with-extends):
+
+```mermaid
+flowchart LR
+    D[Handbook defaults] --> U[User-level file] --> E[Files the project extends] --> P[Repository file] --> F[Nearest folder file]
+```
+
+The project always wins: a user-level file never overrides what a repository decides, and it should not hold project facts such as `project`, `repositories` or `delivery`. In a project without a settings file, the user-level file and the handbook defaults apply. Point your agent tools to the user-level file through their user-level instructions ([user-level setup](adoption/user-level-setup.md)).
+
 ## Settings
 
 | Setting | Values | Default | Used by |
