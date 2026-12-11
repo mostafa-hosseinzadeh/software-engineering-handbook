@@ -1,0 +1,62 @@
+/* Dark theme: overrides the colors that the jekyll-theme-primer stylesheet hard-codes. */
+html[data-theme="dark"] { color-scheme: dark; }
+html[data-theme="dark"] body { color: #e6edf3; background-color: #0d1117; }
+html[data-theme="dark"] a { color: #4493f8; }
+html[data-theme="dark"] .markdown-body h1,
+html[data-theme="dark"] .markdown-body h2 { border-bottom-color: #30363d; }
+html[data-theme="dark"] .markdown-body h6,
+html[data-theme="dark"] .text-gray { color: #8b949e !important; }
+html[data-theme="dark"] .markdown-body .octicon-link { color: #e6edf3; }
+html[data-theme="dark"] .border-gray-light { border-color: #30363d !important; }
+html[data-theme="dark"] .markdown-body hr { background-color: #30363d; }
+html[data-theme="dark"] .markdown-body blockquote { color: #8b949e; border-left-color: #3d444d; }
+html[data-theme="dark"] .markdown-body kbd {
+  color: #e6edf3; background-color: #161b22; border-color: #3d444d; border-bottom-color: #3d444d;
+}
+html[data-theme="dark"] .markdown-body table th,
+html[data-theme="dark"] .markdown-body table td { border-color: #3d444d; }
+html[data-theme="dark"] .markdown-body table tr { background-color: #0d1117; border-top-color: #3d444d; }
+html[data-theme="dark"] .markdown-body table tr:nth-child(2n) { background-color: #161b22; }
+html[data-theme="dark"] .markdown-body code,
+html[data-theme="dark"] .markdown-body tt { background-color: rgba(101, 108, 118, 0.2); }
+html[data-theme="dark"] .markdown-body pre,
+html[data-theme="dark"] .markdown-body .highlight pre,
+html[data-theme="dark"] .highlight { color: #e6edf3; background-color: #161b22; }
+html[data-theme="dark"] .markdown-body pre.mermaid { background-color: transparent; }
+
+/* Syntax highlighting (Rouge classes). */
+html[data-theme="dark"] .highlight .c, html[data-theme="dark"] .highlight .c1,
+html[data-theme="dark"] .highlight .cm, html[data-theme="dark"] .highlight .cs,
+html[data-theme="dark"] .highlight .cd, html[data-theme="dark"] .highlight .cp { color: #8b949e; }
+html[data-theme="dark"] .highlight .k, html[data-theme="dark"] .highlight .kc,
+html[data-theme="dark"] .highlight .kd, html[data-theme="dark"] .highlight .kn,
+html[data-theme="dark"] .highlight .kp, html[data-theme="dark"] .highlight .kr,
+html[data-theme="dark"] .highlight .kt, html[data-theme="dark"] .highlight .o,
+html[data-theme="dark"] .highlight .ow { color: #ff7b72; }
+html[data-theme="dark"] .highlight .s, html[data-theme="dark"] .highlight .s1,
+html[data-theme="dark"] .highlight .s2, html[data-theme="dark"] .highlight .sb,
+html[data-theme="dark"] .highlight .sc, html[data-theme="dark"] .highlight .sd,
+html[data-theme="dark"] .highlight .se, html[data-theme="dark"] .highlight .sh,
+html[data-theme="dark"] .highlight .si, html[data-theme="dark"] .highlight .sx,
+html[data-theme="dark"] .highlight .sr, html[data-theme="dark"] .highlight .ss,
+html[data-theme="dark"] .highlight .dl { color: #a5d6ff; }
+html[data-theme="dark"] .highlight .m, html[data-theme="dark"] .highlight .mi,
+html[data-theme="dark"] .highlight .mf, html[data-theme="dark"] .highlight .mh,
+html[data-theme="dark"] .highlight .mo, html[data-theme="dark"] .highlight .il,
+html[data-theme="dark"] .highlight .mx { color: #79c0ff; }
+html[data-theme="dark"] .highlight .na, html[data-theme="dark"] .highlight .nb,
+html[data-theme="dark"] .highlight .bp, html[data-theme="dark"] .highlight .nc,
+html[data-theme="dark"] .highlight .no, html[data-theme="dark"] .highlight .nd,
+html[data-theme="dark"] .highlight .ne, html[data-theme="dark"] .highlight .nf,
+html[data-theme="dark"] .highlight .nl, html[data-theme="dark"] .highlight .nn,
+html[data-theme="dark"] .highlight .nv, html[data-theme="dark"] .highlight .vc,
+html[data-theme="dark"] .highlight .vg, html[data-theme="dark"] .highlight .vi,
+html[data-theme="dark"] .highlight .py, html[data-theme="dark"] .highlight .fm { color: #d2a8ff; }
+html[data-theme="dark"] .highlight .nt { color: #7ee787; }
+html[data-theme="dark"] .highlight .n, html[data-theme="dark"] .highlight .p,
+html[data-theme="dark"] .highlight .w { color: #e6edf3; }
+html[data-theme="dark"] .highlight .err { color: #ffa198; background-color: transparent; }
+html[data-theme="dark"] .highlight .gd { color: #ffa198; background-color: rgba(248, 81, 73, 0.15); }
+html[data-theme="dark"] .highlight .gi { color: #7ee787; background-color: rgba(46, 160, 67, 0.15); }
+html[data-theme="dark"] .highlight .gh, html[data-theme="dark"] .highlight .gu,
+html[data-theme="dark"] .highlight .gp, html[data-theme="dark"] .highlight .go { color: #8b949e; }

@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Site: a light and dark theme toggle in the top right corner. It follows the system setting until the reader chooses, remembers the choice, and redraws diagrams in the matching theme.
 
 ## 0.29.0 — 2026-12-11
 

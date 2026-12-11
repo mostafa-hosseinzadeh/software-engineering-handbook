@@ -1,33 +1,48 @@
 /* Collapsible contents panel on the left of every page. */
-:root { --hb-nav-width: 18rem; }
+:root {
+  --hb-nav-width: 18rem;
+  --hb-nav-bg: #f6f8fa; --hb-nav-border: #d0d7de; --hb-nav-text: #24292f; --hb-nav-muted: #57606a;
+  --hb-nav-hover: #eaeef2; --hb-nav-current-bg: #ddf4ff; --hb-nav-current: #0969da;
+  --hb-button-bg: #fff; --hb-button-hover: #f3f4f6; --hb-nav-shadow: rgba(140, 149, 159, 0.4);
+}
+html[data-theme="dark"] {
+  --hb-nav-bg: #161b22; --hb-nav-border: #30363d; --hb-nav-text: #e6edf3; --hb-nav-muted: #8b949e;
+  --hb-nav-hover: #21262d; --hb-nav-current-bg: rgba(56, 139, 253, 0.15); --hb-nav-current: #4493f8;
+  --hb-button-bg: #21262d; --hb-button-hover: #30363d; --hb-nav-shadow: rgba(1, 4, 9, 0.85);
+}
 
 .hb-nav {
   position: fixed; top: 0; bottom: 0; left: 0; z-index: 20;
   width: var(--hb-nav-width); overflow-y: auto; box-sizing: border-box;
   padding: 3.5rem 0.75rem 2rem 0.75rem;
-  background: #f6f8fa; border-right: 1px solid #d0d7de;
+  background: var(--hb-nav-bg); border-right: 1px solid var(--hb-nav-border);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
   font-size: 14px; line-height: 1.4;
   transition: transform 0.2s ease, visibility 0.2s;
 }
 .hb-nav ul { list-style: none; margin: 0; padding: 0; }
-.hb-nav ul ul { margin: 0.1rem 0 0.3rem 0.45rem; padding-left: 0.6rem; border-left: 1px solid #d0d7de; }
+.hb-nav ul ul { margin: 0.1rem 0 0.3rem 0.45rem; padding-left: 0.6rem; border-left: 1px solid var(--hb-nav-border); }
 .hb-nav li { margin: 0.05rem 0; }
-.hb-nav a { display: inline-block; padding: 0.15rem 0.35rem; border-radius: 4px; color: #24292f; text-decoration: none; }
-.hb-nav a:hover, .hb-nav a:focus { background: #eaeef2; }
-.hb-nav a[aria-current="page"] { background: #ddf4ff; color: #0969da; font-weight: 600; }
+.hb-nav a { display: inline-block; padding: 0.15rem 0.35rem; border-radius: 4px; color: var(--hb-nav-text); text-decoration: none; }
+.hb-nav a:hover, .hb-nav a:focus { background: var(--hb-nav-hover); }
+.hb-nav a[aria-current="page"] { background: var(--hb-nav-current-bg); color: var(--hb-nav-current); font-weight: 600; }
 .hb-nav summary { cursor: pointer; padding-left: 0.1rem; }
-.hb-nav summary::marker { color: #57606a; }
-.hb-nav .hb-toc a { color: #57606a; font-size: 13px; }
+.hb-nav summary { color: var(--hb-nav-text); }
+.hb-nav summary::marker { color: var(--hb-nav-muted); }
+.hb-nav .hb-toc a { color: var(--hb-nav-muted); font-size: 13px; }
 
-.hb-nav-toggle {
+.hb-nav-toggle, .hb-theme-toggle {
   position: fixed; top: 0.75rem; left: 0.75rem; z-index: 30;
   display: flex; align-items: center; justify-content: center;
   width: 2rem; height: 2rem; padding: 0;
-  color: #24292f; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; cursor: pointer;
+  color: var(--hb-nav-text); background: var(--hb-button-bg); border: 1px solid var(--hb-nav-border); border-radius: 6px; cursor: pointer;
 }
-.hb-nav-toggle:hover { background: #f3f4f6; }
-.hb-nav-toggle svg { fill: currentColor; }
+.hb-theme-toggle { left: auto; right: 0.75rem; }
+.hb-nav-toggle:hover, .hb-theme-toggle:hover { background: var(--hb-button-hover); }
+.hb-nav-toggle svg, .hb-theme-toggle svg { fill: currentColor; }
+/* Show the moon in the light theme and the sun in the dark theme. */
+.hb-theme-toggle .hb-sun, html[data-theme="dark"] .hb-theme-toggle .hb-moon { display: none; }
+html[data-theme="dark"] .hb-theme-toggle .hb-sun { display: block; }
 
 html.hb-nav-closed .hb-nav { transform: translateX(-100%); visibility: hidden; }
 
@@ -38,12 +53,12 @@ html.hb-nav-closed .hb-nav { transform: translateX(-100%); visibility: hidden; }
 }
 /* Narrow screens: the panel opens over the page. */
 @media (max-width: 1011px) {
-  .hb-nav { width: min(var(--hb-nav-width), 85vw); box-shadow: 0 8px 24px rgba(140, 149, 159, 0.4); }
+  .hb-nav { width: min(var(--hb-nav-width), 85vw); box-shadow: 0 8px 24px var(--hb-nav-shadow); }
 }
 @media (prefers-reduced-motion: reduce) {
   .hb-nav, body { transition: none; }
 }
 @media print {
-  .hb-nav, .hb-nav-toggle { display: none; }
+  .hb-nav, .hb-nav-toggle, .hb-theme-toggle { display: none; }
   html:not(.hb-nav-closed) body { padding-left: 0; }
 }

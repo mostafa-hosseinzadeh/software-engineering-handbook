@@ -1,22 +1,31 @@
-<!-- Render ```mermaid code blocks as diagrams. -->
+<!-- Render ```mermaid code blocks as diagrams, in the page's light or dark theme. -->
 <script type="module">
   import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
 
+  const theme = () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "default");
+
+  const draw = async () => {
+    const diagrams = document.querySelectorAll("pre.mermaid");
+    if (diagrams.length === 0) return;
+    diagrams.forEach((diagram) => {
+      diagram.removeAttribute("data-processed");
+      diagram.textContent = diagram.dataset.source;
+    });
+    mermaid.initialize({ startOnLoad: false, theme: theme(), securityLevel: "strict" });
+    await mermaid.run({ querySelector: "pre.mermaid" });
+  };
+
   const render = async () => {
     // Kramdown/Rouge output either `div.language-mermaid` (highlighted) or `code.language-mermaid`.
-    const blocks = document.querySelectorAll("div.language-mermaid, pre > code.language-mermaid");
-    if (blocks.length === 0) return;
-
-    blocks.forEach((block) => {
+    document.querySelectorAll("div.language-mermaid, pre > code.language-mermaid").forEach((block) => {
       const container = block.matches("code") ? block.parentElement : block;
       const diagram = document.createElement("pre");
       diagram.className = "mermaid";
-      diagram.textContent = block.textContent;
+      diagram.dataset.source = block.textContent;
       container.replaceWith(diagram);
     });
-
-    mermaid.initialize({ startOnLoad: false, theme: "default", securityLevel: "strict" });
-    await mermaid.run({ querySelector: "pre.mermaid" });
+    await draw();
+    document.addEventListener("hb-themechange", draw);
   };
 
   if (document.readyState === "loading") {
