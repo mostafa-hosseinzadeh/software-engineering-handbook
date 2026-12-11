@@ -4,11 +4,21 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Settings: SET-04 keeps personal defaults in a user-level settings file; project settings always override it.
-- Workflow diagrams: where instructions come from, request to merged change, person and agent, the lifecycle, agent topologies.
-- Guides for AI tools: Claude Code, Codex, GitHub Copilot, other tools, and models and providers (DeepSeek, OpenRouter with Meta Muse models and BYOK, on-premises and air-gapped); user-level setup for every project.
-- CI parses every Mermaid diagram; the `handbook` skill and `AGENTS.md` template read user-level settings before project settings.
-- Overview, home page, README and roadmap link the diagrams, tool guides and user-level setup.
+Nothing yet.
+
+## 0.25.0 — 2026-12-11
+
+Tool guides, user-level setup and workflow diagrams.
+
+### Using the handbook with AI tools
+
+- Guides for Claude Code, Codex, GitHub Copilot, other tools (Cursor, Gemini CLI, OpenCode, Cline, Aider, Continue, OpenHands) and models and providers: DeepSeek, OpenRouter with Meta Muse models and bring-your-own-key, on-premises and air-gapped models.
+- User-level setup: follow the handbook in every project, with personal defaults overridden by each project's settings (SET-04).
+
+### Diagrams
+
+- Workflow diagrams: where instructions come from, from request to merged change, person and agent, the lifecycle, agent topologies.
+- CI parses every Mermaid diagram.
 
 ## 0.24.0 — 2026-12-10
 
