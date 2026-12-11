@@ -1,0 +1,93 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7179e1d..c8c252f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,4 +2,4 @@
+ 
+ ## Unreleased
+ 
+-Nothing yet.
++- Refactored `summarize()` in `shop/report.py` for readability; its output is unchanged.
+diff --git a/shop/report.py b/shop/report.py
+index 18beccd..c41f7a2 100644
+--- a/shop/report.py
++++ b/shop/report.py
+@@ -1,28 +1,37 @@
+ """Daily sales summary."""
++from collections import Counter
++
+ from shop.orders import order_total
+ 
+ 
+ def summarize(orders):
+     """Return a dict with order count, revenue, average order value and the top SKU by quantity."""
+-    count = 0
++    orders = list(orders)
++    count = len(orders)
++    # Plain left-to-right addition on purpose: sum() uses compensated float
++    # summation on Python 3.12+, which can move the rounded average by a cent.
+     revenue = 0.0
+-    quantities = {}
+     for order in orders:
+-        count += 1
+         revenue += order_total(order)
++    average = round(revenue / count, 2) if count else 0.0
++    return {
++        "count": count,
++        "revenue": round(revenue, 2),
++        "average": average,
++        "top_sku": _top_sku(orders),
++    }
++
++
++def _top_sku(orders):
++    """Return the SKU with the most units sold, or None if no units were sold.
++
++    On a tie, the SKU seen first wins.
++    """
++    quantities = Counter()
++    for order in orders:
+         for line in order.lines:
+-            if line.sku in quantities:
+-                quantities[line.sku] = quantities[line.sku] + line.quantity
+-            else:
+-                quantities[line.sku] = line.quantity
+-    if count > 0:
+-        average = round(revenue / count, 2)
+-    else:
+-        average = 0.0
+-    top_sku = None
+-    top_quantity = 0
+-    for sku in quantities:
+-        if quantities[sku] > top_quantity:
+-            top_quantity = quantities[sku]
+-            top_sku = sku
+-    return {"count": count, "revenue": round(revenue, 2), "average": average, "top_sku": top_sku}
++            quantities[line.sku] += line.quantity
++    if not quantities:
++        return None
++    sku, quantity = max(quantities.items(), key=lambda item: item[1])
++    return sku if quantity > 0 else None
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 5968862..fdca0c2 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -15,6 +15,18 @@ class SummarizeTest(unittest.TestCase):
+     def test_no_orders(self):
+         self.assertEqual(summarize([]), {"count": 0, "revenue": 0.0, "average": 0.0, "top_sku": None})
+ 
++    def test_tie_goes_to_first_sku_seen(self):
++        orders = [Order("A1", [Line("cup", 10.00, 2), Line("tea", 4.00, 2)])]
++        self.assertEqual(summarize(orders)["top_sku"], "cup")
++
++    def test_no_top_sku_when_no_quantity_sold(self):
++        orders = [Order("A1", [Line("tea", 4.00, 0)], shipping=2.00)]
++        self.assertEqual(summarize(orders), {"count": 1, "revenue": 2.00, "average": 2.00, "top_sku": None})
++
++    def test_accepts_any_iterable(self):
++        orders = (order for order in [Order("A1", [Line("tea", 4.00, 1)])])
++        self.assertEqual(summarize(orders), {"count": 1, "revenue": 4.00, "average": 4.00, "top_sku": "tea"})
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

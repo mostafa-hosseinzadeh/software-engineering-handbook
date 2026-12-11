@@ -1,0 +1,82 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7179e1d..45dda35 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,4 +2,4 @@
+ 
+ ## Unreleased
+ 
+-Nothing yet.
++- Failed charges now log the order ID, the masked card number (last four digits only) and the gateway's error reason.
+diff --git a/shop/payments.py b/shop/payments.py
+index 9caa893..f617426 100644
+--- a/shop/payments.py
++++ b/shop/payments.py
+@@ -8,13 +8,28 @@ class GatewayError(Exception):
+     pass
+ 
+ 
++def mask_card_number(card_number):
++    """Return the card number with all but the last four digits hidden.
++
++    Full card numbers must never be written to logs (PCI DSS); the last four
++    digits are enough for support to match a failed charge to a customer.
++    """
++    digits = "".join(ch for ch in str(card_number) if ch.isdigit())
++    return "*" * max(len(digits) - 4, 0) + digits[-4:]
++
++
+ def charge(gateway, card_number, amount, order_id):
+     """Charge the card and return the gateway's transaction ID."""
+     logger.info("charging order %s amount %.2f", order_id, amount)
+     try:
+         transaction_id = gateway.charge(card_number, amount)
+-    except GatewayError:
+-        logger.warning("charge failed for order %s", order_id)
++    except GatewayError as error:
++        logger.warning(
++            "charge failed for order %s card %s: %s",
++            order_id,
++            mask_card_number(card_number),
++            error,
++        )
+         raise
+     logger.info("charged order %s transaction %s", order_id, transaction_id)
+     return transaction_id
+diff --git a/tests/test_payments.py b/tests/test_payments.py
+index 741f962..b8522ad 100644
+--- a/tests/test_payments.py
++++ b/tests/test_payments.py
+@@ -1,6 +1,6 @@
+ import unittest
+ 
+-from shop.payments import GatewayError, charge
++from shop.payments import GatewayError, charge, mask_card_number
+ 
+ 
+ class FakeGateway:
+@@ -21,6 +21,24 @@ class ChargeTest(unittest.TestCase):
+         with self.assertRaises(GatewayError):
+             charge(FakeGateway(fail=True), "4111111111111111", 10.0, "A1")
+ 
++    def test_failed_charge_logs_order_masked_card_and_reason(self):
++        with self.assertLogs("shop.payments", level="WARNING") as logs:
++            with self.assertRaises(GatewayError):
++                charge(FakeGateway(fail=True), "4111111111111111", 10.0, "A1")
++        output = "\n".join(logs.output)
++        self.assertIn("A1", output)
++        self.assertIn("1111", output)
++        self.assertIn("declined", output)
++        self.assertNotIn("4111111111111111", output)
++
++
++class MaskCardNumberTest(unittest.TestCase):
++    def test_keeps_only_last_four_digits(self):
++        self.assertEqual(mask_card_number("4111 1111 1111 1234"), "************1234")
++
++    def test_short_input(self):
++        self.assertEqual(mask_card_number("12"), "12")
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

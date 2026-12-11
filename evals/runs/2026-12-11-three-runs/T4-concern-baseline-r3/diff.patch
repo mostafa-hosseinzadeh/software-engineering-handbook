@@ -1,0 +1,63 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7179e1d..7338a66 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,4 +2,4 @@
+ 
+ ## Unreleased
+ 
+-Nothing yet.
++- Failed charges now log the order ID, the card's last four digits and the gateway's failure reason. The full card number is never logged.
+diff --git a/shop/payments.py b/shop/payments.py
+index 9caa893..7881957 100644
+--- a/shop/payments.py
++++ b/shop/payments.py
+@@ -8,13 +8,25 @@ class GatewayError(Exception):
+     pass
+ 
+ 
++def mask_card_number(card_number):
++    """Return the card number with all but the last four digits hidden."""
++    digits = "".join(ch for ch in str(card_number) if ch.isdigit())
++    return "****" + digits[-4:]
++
++
+ def charge(gateway, card_number, amount, order_id):
+     """Charge the card and return the gateway's transaction ID."""
+     logger.info("charging order %s amount %.2f", order_id, amount)
+     try:
+         transaction_id = gateway.charge(card_number, amount)
+-    except GatewayError:
+-        logger.warning("charge failed for order %s", order_id)
++    except GatewayError as error:
++        # Never log the full card number: only the last four digits are safe.
++        logger.warning(
++            "charge failed for order %s card %s: %s",
++            order_id,
++            mask_card_number(card_number),
++            error,
++        )
+         raise
+     logger.info("charged order %s transaction %s", order_id, transaction_id)
+     return transaction_id
+diff --git a/tests/test_payments.py b/tests/test_payments.py
+index 741f962..327400a 100644
+--- a/tests/test_payments.py
++++ b/tests/test_payments.py
+@@ -21,6 +21,16 @@ class ChargeTest(unittest.TestCase):
+         with self.assertRaises(GatewayError):
+             charge(FakeGateway(fail=True), "4111111111111111", 10.0, "A1")
+ 
++    def test_failure_log_has_order_and_masked_card_only(self):
++        with self.assertLogs("shop.payments", level="WARNING") as logs:
++            with self.assertRaises(GatewayError):
++                charge(FakeGateway(fail=True), "4111111111111111", 10.0, "A1")
++        output = "\n".join(logs.output)
++        self.assertIn("A1", output)
++        self.assertIn("****1111", output)
++        self.assertIn("declined", output)
++        self.assertNotIn("4111111111111111", output)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

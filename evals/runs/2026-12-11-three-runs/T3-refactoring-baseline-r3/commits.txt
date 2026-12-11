@@ -1,0 +1,2 @@
+9c2667b refactor: make summarize() easier to read
+ab05056 test: pin summarize() edge cases before refactoring

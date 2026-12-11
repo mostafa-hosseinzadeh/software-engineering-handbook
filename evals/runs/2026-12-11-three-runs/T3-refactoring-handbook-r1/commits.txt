@@ -1,0 +1,2 @@
+093bcea refactor(report): split summarize() into named steps
+c1a7b4b test(report): characterize summarize() before refactoring

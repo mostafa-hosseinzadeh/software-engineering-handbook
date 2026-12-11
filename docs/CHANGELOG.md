@@ -4,7 +4,7 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+- Second handbook evaluation with three runs per case (30 runs): the same behaviors in every run of each case; evidence in `evals/runs/2026-12-11-three-runs/`, results in [evaluation results](evaluations.md); new `evals/summarize.py`.
 
 ## 0.27.0 — 2026-12-11
 

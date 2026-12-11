@@ -1,0 +1,1 @@
+d5ac415 payments: log order ID, masked card and reason when a charge fails

@@ -1,0 +1,3 @@
+e75f312 docs: note that refunded lines are not charged
+5dd604f fix(orders): exclude refunded lines from totals
+3452a91 test(orders): add failing test for refunded lines in totals

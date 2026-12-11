@@ -1,0 +1,52 @@
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 7179e1d..5a755a2 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -2,4 +2,4 @@
+ 
+ ## Unreleased
+ 
+-Nothing yet.
++- Fixed: order totals no longer charge for refunded lines.
+diff --git a/docs/user-guide.md b/docs/user-guide.md
+index 41db8dc..55a2a80 100644
+--- a/docs/user-guide.md
++++ b/docs/user-guide.md
+@@ -2,4 +2,4 @@
+ 
+ ## Paying for an order
+ 
+-The total of an order is the price of every item times its quantity, plus shipping.
++The total of an order is the price of every item times its quantity, plus shipping. Refunded lines are not charged.
+diff --git a/shop/orders.py b/shop/orders.py
+index 7e3cc86..3313c3e 100644
+--- a/shop/orders.py
++++ b/shop/orders.py
+@@ -22,9 +22,11 @@ def line_total(line):
+ 
+ 
+ def order_total(order):
+-    """Total to charge: every line plus shipping, rounded to cents."""
++    """Total to charge: every line that is not refunded, plus shipping, rounded to cents."""
+     subtotal = 0.0
+     for line in order.lines:
++        if line.refunded:
++            continue
+         subtotal += line_total(line)
+     total = subtotal + order.shipping
+     return round(total, 2)
+diff --git a/tests/test_orders.py b/tests/test_orders.py
+index fa01081..78fea7a 100644
+--- a/tests/test_orders.py
++++ b/tests/test_orders.py
+@@ -11,6 +11,10 @@ class OrderTotalTest(unittest.TestCase):
+     def test_empty_order_costs_only_shipping(self):
+         self.assertEqual(order_total(Order("A2", [], shipping=3.00)), 3.00)
+ 
++    def test_refunded_lines_are_not_charged(self):
++        order = Order("C1", [Line("tea", 4.50, 2), Line("cup", 12.00, 1, refunded=True)], shipping=5.00)
++        self.assertEqual(order_total(order), 14.00)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

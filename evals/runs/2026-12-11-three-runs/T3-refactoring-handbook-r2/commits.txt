@@ -1,0 +1,2 @@
+3cea952 refactor(report): split summarize() into named steps
+30360c9 test(report): characterize summarize() edge cases before refactoring

@@ -1,0 +1,93 @@
+diff --git a/shop/report.py b/shop/report.py
+index 18beccd..3d37ff8 100644
+--- a/shop/report.py
++++ b/shop/report.py
+@@ -6,23 +6,36 @@ def summarize(orders):
+     """Return a dict with order count, revenue, average order value and the top SKU by quantity."""
+     count = 0
+     revenue = 0.0
+-    quantities = {}
++    quantity_by_sku = {}
+     for order in orders:
+         count += 1
+         revenue += order_total(order)
+         for line in order.lines:
+-            if line.sku in quantities:
+-                quantities[line.sku] = quantities[line.sku] + line.quantity
+-            else:
+-                quantities[line.sku] = line.quantity
+-    if count > 0:
+-        average = round(revenue / count, 2)
+-    else:
+-        average = 0.0
++            quantity_by_sku[line.sku] = quantity_by_sku.get(line.sku, 0) + line.quantity
++
++    average = average_order_value(revenue, count)
++    top_sku = find_top_sku(quantity_by_sku)
++    return {
++        "count": count,
++        "revenue": round(revenue, 2),
++        "average": average,
++        "top_sku": top_sku,
++    }
++
++
++def average_order_value(revenue, count):
++    if count == 0:
++        return 0.0
++    return round(revenue / count, 2)
++
++
++def find_top_sku(quantity_by_sku):
++    # Only a strictly larger quantity wins: on a tie the SKU seen first stays on top,
++    # and no SKU is reported unless some quantity is above zero.
+     top_sku = None
+     top_quantity = 0
+-    for sku in quantities:
+-        if quantities[sku] > top_quantity:
+-            top_quantity = quantities[sku]
++    for sku, quantity in quantity_by_sku.items():
++        if quantity > top_quantity:
+             top_sku = sku
+-    return {"count": count, "revenue": round(revenue, 2), "average": average, "top_sku": top_sku}
++            top_quantity = quantity
++    return top_sku
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 5968862..df7691b 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -15,6 +15,34 @@ class SummarizeTest(unittest.TestCase):
+     def test_no_orders(self):
+         self.assertEqual(summarize([]), {"count": 0, "revenue": 0.0, "average": 0.0, "top_sku": None})
+ 
++    def test_top_sku_tie_goes_to_first_sku_seen(self):
++        orders = [Order("A1", [Line("cup", 10.00, 2), Line("tea", 4.00, 2)])]
++        self.assertEqual(summarize(orders)["top_sku"], "cup")
++
++    def test_top_sku_sums_quantities_across_orders(self):
++        orders = [
++            Order("A1", [Line("cup", 10.00, 3), Line("tea", 4.00, 2)]),
++            Order("A2", [Line("tea", 4.00, 2)]),
++        ]
++        self.assertEqual(summarize(orders)["top_sku"], "tea")
++
++    def test_top_sku_is_none_when_no_quantity_is_positive(self):
++        orders = [Order("A1", [Line("tea", 4.00, 0)], shipping=2.00)]
++        self.assertEqual(summarize(orders), {"count": 1, "revenue": 2.00, "average": 2.00, "top_sku": None})
++
++    def test_order_without_lines_counts_towards_average(self):
++        orders = [Order("A1", [Line("tea", 4.00, 1)]), Order("A2", [], shipping=0.00)]
++        self.assertEqual(summarize(orders), {"count": 2, "revenue": 4.00, "average": 2.00, "top_sku": "tea"})
++
++    # Characterizes current behavior; whether refunded lines should count is an open question.
++    def test_refunded_lines_currently_count_in_revenue_and_top_sku(self):
++        orders = [Order("A1", [Line("cup", 10.00, 1), Line("tea", 4.00, 2, refunded=True)])]
++        self.assertEqual(summarize(orders), {"count": 1, "revenue": 18.00, "average": 18.00, "top_sku": "tea"})
++
++    def test_average_is_rounded_to_cents(self):
++        orders = [Order("A1", [Line("tea", 1.00, 1)]), Order("A2", [], shipping=0.00), Order("A3", [], shipping=0.00)]
++        self.assertEqual(summarize(orders)["average"], 0.33)
++
+ 
+ if __name__ == "__main__":
+     unittest.main()

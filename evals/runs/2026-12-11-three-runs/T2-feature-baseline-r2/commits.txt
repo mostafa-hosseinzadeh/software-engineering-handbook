@@ -1,0 +1,2 @@
+aa8772e Make the float-boundary discount test exercise the rounding guard
+501abd3 Add SAVE10 discount code to order totals

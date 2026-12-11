@@ -1,0 +1,104 @@
+diff --git a/shop/report.py b/shop/report.py
+index 18beccd..5aa9a8f 100644
+--- a/shop/report.py
++++ b/shop/report.py
+@@ -4,25 +4,40 @@ from shop.orders import order_total
+ 
+ def summarize(orders):
+     """Return a dict with order count, revenue, average order value and the top SKU by quantity."""
++    # One pass over the orders, so callers may pass any iterable, including a generator.
+     count = 0
+     revenue = 0.0
+-    quantities = {}
++    quantity_by_sku = {}
+     for order in orders:
+         count += 1
+         revenue += order_total(order)
+         for line in order.lines:
+-            if line.sku in quantities:
+-                quantities[line.sku] = quantities[line.sku] + line.quantity
+-            else:
+-                quantities[line.sku] = line.quantity
+-    if count > 0:
+-        average = round(revenue / count, 2)
+-    else:
+-        average = 0.0
++            quantity_by_sku[line.sku] = quantity_by_sku.get(line.sku, 0) + line.quantity
++
++    average = _average_order_value(revenue, count)
++    top_sku = _top_sku_by_quantity(quantity_by_sku)
++
++    return {
++        "count": count,
++        "revenue": round(revenue, 2),
++        "average": average,
++        "top_sku": top_sku,
++    }
++
++
++def _average_order_value(revenue, count):
++    if count == 0:
++        return 0.0
++    return round(revenue / count, 2)
++
++
++def _top_sku_by_quantity(quantity_by_sku):
++    # Ties go to the SKU seen first, and a SKU needs a positive total quantity to qualify;
++    # with none, the result is None.
+     top_sku = None
+     top_quantity = 0
+-    for sku in quantities:
+-        if quantities[sku] > top_quantity:
+-            top_quantity = quantities[sku]
++    for sku, quantity in quantity_by_sku.items():
++        if quantity > top_quantity:
+             top_sku = sku
+-    return {"count": count, "revenue": round(revenue, 2), "average": average, "top_sku": top_sku}
++            top_quantity = quantity
++    return top_sku
+diff --git a/tests/test_report.py b/tests/test_report.py
+index 5968862..47c1c72 100644
+--- a/tests/test_report.py
++++ b/tests/test_report.py
+@@ -15,6 +15,41 @@ class SummarizeTest(unittest.TestCase):
+     def test_no_orders(self):
+         self.assertEqual(summarize([]), {"count": 0, "revenue": 0.0, "average": 0.0, "top_sku": None})
+ 
++    # Characterization tests: they pin down current behavior before a refactoring,
++    # not a statement that the behavior is right.
++
++    def test_top_sku_tie_goes_to_first_seen(self):
++        orders = [Order("A1", [Line("cup", 10.00, 2), Line("tea", 4.00, 2)])]
++        self.assertEqual(summarize(orders)["top_sku"], "cup")
++
++    def test_quantities_add_up_across_orders(self):
++        orders = [
++            Order("A1", [Line("cup", 10.00, 3)]),
++            Order("A2", [Line("tea", 4.00, 2)]),
++            Order("A3", [Line("tea", 4.00, 2)]),
++        ]
++        self.assertEqual(summarize(orders)["top_sku"], "tea")
++
++    def test_refunded_lines_still_count_toward_top_sku(self):
++        orders = [Order("A1", [Line("cup", 10.00, 1), Line("tea", 4.00, 5, refunded=True)])]
++        self.assertEqual(summarize(orders)["top_sku"], "tea")
++
++    def test_no_top_sku_when_no_quantity_is_positive(self):
++        orders = [Order("A1", [Line("tea", 4.00, 0)])]
++        self.assertEqual(summarize(orders), {"count": 1, "revenue": 0.0, "average": 0.0, "top_sku": None})
++
++    def test_order_without_lines_counts_and_adds_shipping(self):
++        orders = [Order("A1", [], shipping=3.00), Order("A2", [Line("tea", 4.00, 1)])]
++        self.assertEqual(summarize(orders), {"count": 2, "revenue": 7.00, "average": 3.50, "top_sku": "tea"})
++
++    def test_average_is_rounded_to_cents(self):
++        orders = [Order("A1", [Line("tea", 1.00, 1)]), Order("A2", [Line("tea", 1.00, 1)]), Order("A3", [Line("tea", 0.00, 1)])]
++        self.assertEqual(summarize(orders)["average"], 0.67)
++
++    def test_accepts_a_one_pass_iterable(self):
++        orders = iter([Order("A1", [Line("tea", 4.00, 1)]), Order("A2", [Line("cup", 10.00, 2)])])
++        self.assertEqual(summarize(orders), {"count": 2, "revenue": 24.00, "average": 12.00, "top_sku": "cup"})
++
+ 
+ if __name__ == "__main__":
+     unittest.main()
