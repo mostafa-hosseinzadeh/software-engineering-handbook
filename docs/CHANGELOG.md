@@ -4,8 +4,17 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Adoption: a generic setup prompt asks any AI tool how to apply the handbook at user level and project level, replacing the Claude Code, Codex, Copilot and other-tools guides; models and providers moves to `adoption/models-and-providers.md`.
-- Overview, home page, README, workflow diagrams and roadmap link the setup prompt.
+Nothing yet.
+
+## 0.27.0 — 2026-12-11
+
+A generic AI tool setup prompt replaces per-tool guides.
+
+### Adoption
+
+- A generic setup prompt for any AI tool: the tool reads the handbook's setup pages and proposes, from its own current documentation, its user-level instructions, its project-level files (pointing to `AGENTS.md`), a `handbook.settings.json`, where to install the skills, and how to enforce the `agents` settings with its permissions. It changes nothing until approved, then confirms which settings apply.
+- The Claude Code, Codex, GitHub Copilot and other-tools guides are removed; tools change faster than handbook pages, and the tool itself knows its current features.
+- Models and providers (DeepSeek, OpenRouter with Meta Muse models and BYOK, on-premises and air-gapped) moves to `adoption/models-and-providers.md`.
 
 ## 0.26.0 — 2026-12-11
 
