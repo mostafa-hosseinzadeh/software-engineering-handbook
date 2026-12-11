@@ -4,9 +4,21 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-- Evaluation framework in `evals/`: a synthetic shop fixture, baseline and handbook variants, five tasks with checks, the run prompt, and setup and scoring scripts.
-- Evaluation rubric: user guide updates allowed in the bug fix task and new characterization tests in the refactoring task, for both variants; scoring ignores compiled Python files.
-- First handbook evaluation (2026-12-11): five tasks with and without the handbook, raw evidence in `evals/runs/2026-12-11/`, results and findings in [evaluation results](evaluations.md).
+Nothing yet.
+
+## 0.26.0 — 2026-12-11
+
+First handbook evaluation and its results.
+
+### Using the handbook with AI tools
+
+- Guides for Claude Code, Codex, GitHub Copilot, other tools (Cursor, Gemini CLI, OpenCode, Cline, Aider, Continue, OpenHands) and models and providers: DeepSeek, OpenRouter with Meta Muse models and bring-your-own-key, on-premises and air-gapped models.
+- User-level setup: follow the handbook in every project, with personal defaults overridden by each project's settings (SET-04).
+
+### Diagrams
+
+- Workflow diagrams: where instructions come from, from request to merged change, person and agent, the lifecycle, agent topologies.
+- CI parses every Mermaid diagram.
 
 ## 0.25.0 — 2026-12-11
 
