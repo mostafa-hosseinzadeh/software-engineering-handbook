@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<!-- The jekyll-theme-primer default layout, with a collapsible contents panel on the left. -->
+<html lang="{{ site.lang | default: "en-US" }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+{% seo %}
+    <link rel="stylesheet" href="{{ "/assets/css/style.css?v=" | append: site.github.build_revision | relative_url }}">
+    <link rel="stylesheet" href="{{ "/assets/nav.css?v=" | append: site.github.build_revision | relative_url }}">
+    <script>
+      // Start closed on narrow screens, or when the reader closed the panel before, without a flash.
+      (function () {
+        var closed = false;
+        try { closed = localStorage.getItem("hb-nav") === "closed"; } catch (e) {}
+        if (closed || window.matchMedia("(max-width: 1011px)").matches) {
+          document.documentElement.classList.add("hb-nav-closed");
+        }
+      })();
+    </script>
+    {% include head-custom.html %}
+  </head>
+  <body>
+    <button id="hb-nav-toggle" class="hb-nav-toggle" type="button" aria-controls="hb-nav" aria-expanded="true" aria-label="Table of contents" title="Show or hide the table of contents">
+      <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path d="M1 2.75A.75.75 0 0 1 1.75 2h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 2.75Zm0 5A.75.75 0 0 1 1.75 7h12.5a.75.75 0 0 1 0 1.5H1.75A.75.75 0 0 1 1 7.75ZM1.75 12h12.5a.75.75 0 0 1 0 1.5H1.75a.75.75 0 0 1 0-1.5Z"></path></svg>
+    </button>
+    {% include nav.html %}
+    <div class="container-lg px-3 my-5 markdown-body">
+      {% if site.title and site.title != page.title %}
+      <h1><a href="{{ "/" | absolute_url }}">{{ site.title }}</a></h1>
+      {% endif %}
+
+      {{ content }}
+
+      {% if site.github.private != true and site.github.license %}
+      <div class="footer border-top border-gray-light mt-5 pt-3 text-right text-gray">
+        This site is open source. <a href="https://github.com/{{ site.github.repository_nwo }}/edit/main/docs/{{ page.path }}">Improve this page</a>.
+      </div>
+      {% endif %}
+    </div>
+    <script src="{{ "/assets/nav.js?v=" | append: site.github.build_revision | relative_url }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js" integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+  </body>
+</html>

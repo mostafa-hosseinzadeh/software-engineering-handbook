@@ -1,0 +1,49 @@
+/* Collapsible contents panel on the left of every page. */
+:root { --hb-nav-width: 18rem; }
+
+.hb-nav {
+  position: fixed; top: 0; bottom: 0; left: 0; z-index: 20;
+  width: var(--hb-nav-width); overflow-y: auto; box-sizing: border-box;
+  padding: 3.5rem 0.75rem 2rem 0.75rem;
+  background: #f6f8fa; border-right: 1px solid #d0d7de;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px; line-height: 1.4;
+  transition: transform 0.2s ease, visibility 0.2s;
+}
+.hb-nav ul { list-style: none; margin: 0; padding: 0; }
+.hb-nav ul ul { margin: 0.1rem 0 0.3rem 0.45rem; padding-left: 0.6rem; border-left: 1px solid #d0d7de; }
+.hb-nav li { margin: 0.05rem 0; }
+.hb-nav a { display: inline-block; padding: 0.15rem 0.35rem; border-radius: 4px; color: #24292f; text-decoration: none; }
+.hb-nav a:hover, .hb-nav a:focus { background: #eaeef2; }
+.hb-nav a[aria-current="page"] { background: #ddf4ff; color: #0969da; font-weight: 600; }
+.hb-nav summary { cursor: pointer; padding-left: 0.1rem; }
+.hb-nav summary::marker { color: #57606a; }
+.hb-nav .hb-toc a { color: #57606a; font-size: 13px; }
+
+.hb-nav-toggle {
+  position: fixed; top: 0.75rem; left: 0.75rem; z-index: 30;
+  display: flex; align-items: center; justify-content: center;
+  width: 2rem; height: 2rem; padding: 0;
+  color: #24292f; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; cursor: pointer;
+}
+.hb-nav-toggle:hover { background: #f3f4f6; }
+.hb-nav-toggle svg { fill: currentColor; }
+
+html.hb-nav-closed .hb-nav { transform: translateX(-100%); visibility: hidden; }
+
+/* Wide screens: the panel sits beside the page. */
+@media (min-width: 1012px) {
+  body { transition: padding-left 0.2s ease; }
+  html:not(.hb-nav-closed) body { padding-left: var(--hb-nav-width); }
+}
+/* Narrow screens: the panel opens over the page. */
+@media (max-width: 1011px) {
+  .hb-nav { width: min(var(--hb-nav-width), 85vw); box-shadow: 0 8px 24px rgba(140, 149, 159, 0.4); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-nav, body { transition: none; }
+}
+@media print {
+  .hb-nav, .hb-nav-toggle { display: none; }
+  html:not(.hb-nav-closed) body { padding-left: 0; }
+}
