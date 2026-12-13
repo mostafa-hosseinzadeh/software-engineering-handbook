@@ -60,7 +60,7 @@ For a quick start, the one-page [cheatsheet](cheatsheet.md) lists every rule, ta
 | [Delivery](delivery/README.md) | [Branching](delivery/branching.md), [versioning and release notes](delivery/versioning.md), [pipelines and deployment](delivery/pipelines-and-deployment.md), with options per part — applies to every project |
 | [Operations](operations/README.md) | [Monitoring and observability](operations/monitoring-and-observability.md), [on-call and runbooks](operations/on-call-and-runbooks.md), [incident management](operations/incident-management.md) — applies to every project that runs in production |
 | [Testing](testing/README.md) | [Strategy and core rules](testing/core.md), [backend](testing/backend.md), [frontend](testing/frontend.md), [databases](testing/database.md) — read the backend and frontend pages for the listed parts |
-| [Working with agents](agents/README.md) | [Challenge and autonomy](agents/challenge-and-autonomy.md), [collaboration and human interaction](agents/collaboration.md) |
+| [Working with agents](agents/README.md) | [Challenge and autonomy](agents/challenge-and-autonomy.md), [collaboration and human interaction](agents/collaboration.md), [model choice and usage accounting](agents/models-and-usage.md) |
 | [Adoption kit](adoption/README.md) | [Automated gates](adoption/automated-gates.md), [evaluations](adoption/evaluations.md), and templates for `AGENTS.md`, pull requests, review guides, plans and task requests |
 
 **Supporting pages:** [Workflow diagrams](workflow.md), [Kinds of work](work/README.md), [Project settings](settings.md), [Cheatsheet](cheatsheet.md), [Rule index](rule-index.md), [Reading cost](reading-cost.md), [Stack notes](stacks/README.md), [References](references.md), [Roadmap](../ROADMAP.md).

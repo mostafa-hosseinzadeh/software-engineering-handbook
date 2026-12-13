@@ -20,6 +20,7 @@ flowchart LR
 - **Context:** the compact rule index, the settings and one task card take about 6,000 tokens ([reading cost](../reading-cost.md)); a coding agent also needs room for code and tool output. Prefer models and servers with at least 64,000 tokens of context for agent work.
 - **Tool use:** agent tools need reliable tool calling. Smaller models often follow the handbook less reliably; compensate with stricter `agents.checkpoints`, `autonomy: implement` and stronger gates.
 - **Evaluate:** run the project's [evaluation](evaluations.md) before switching an agent to a new model.
+- **Several models:** when people or agents can choose between models or effort levels, map each size of work to one in `agents.models` and record usage in `agents.accounting` ([model choice and usage accounting](../agents/models-and-usage.md)).
 
 ## DeepSeek
 

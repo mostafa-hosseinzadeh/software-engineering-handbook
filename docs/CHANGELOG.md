@@ -4,7 +4,15 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+### Working with agents
+
+- New page [Model choice and usage accounting](v0/agents/models-and-usage.md) with AGT-12 to AGT-15: size agent work by difficulty and risk with the PLAN-02 t-shirt sizes and use the model and effort mapped to the size, with floors for changes that need approval; name the size, model and effort of each plan step; move up one size after two failures instead of retrying; record token and model usage honestly, with the source of each number, when the project asks for it.
+- The AGT-11 handoff report ends with a **Usage** part when usage accounting is on.
+
+### Settings
+
+- `agents.models` maps each size (`S`, `M`, `L`, `XL`) to a model and effort level.
+- `agents.accounting.record` (`none` by default, `handoff`, `repository` or `tracker`) and `agents.accounting.path` (default `agent-usage`) set where usage records are kept.
 
 ## 0.30.0 — 2026-12-11
 

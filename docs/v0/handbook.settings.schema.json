@@ -154,6 +154,99 @@
           },
           "uniqueItems": true,
           "default": ["unclear-requirement", "plan", "before-merge"]
+        },
+        "models": {
+          "description": "Model and effort for each size of agent work (AGT-12). A size left out uses the next mapped size up; with no sizes mapped, the tool's model is used.",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+          "S": {
+            "description": "Model and effort for size S work.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "description": "Model name, as the agent tool names it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "effort": {
+                "description": "Effort or reasoning level, as the agent tool names it, such as low or high.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "M": {
+            "description": "Model and effort for size M work.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "description": "Model name, as the agent tool names it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "effort": {
+                "description": "Effort or reasoning level, as the agent tool names it, such as low or high.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "L": {
+            "description": "Model and effort for size L work.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "description": "Model name, as the agent tool names it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "effort": {
+                "description": "Effort or reasoning level, as the agent tool names it, such as low or high.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "XL": {
+            "description": "Model and effort for size XL work.",
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "model": {
+                "description": "Model name, as the agent tool names it.",
+                "type": "string",
+                "minLength": 1
+              },
+              "effort": {
+                "description": "Effort or reasoning level, as the agent tool names it, such as low or high.",
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+          }
+        },
+        "accounting": {
+          "description": "Where token and model usage is recorded (AGT-15).",
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "record": {
+              "description": "none; the handoff report only; also one file per task in the documentation repository; or also the task's tracker item.",
+              "enum": ["none", "handoff", "repository", "tracker"],
+              "default": "none"
+            },
+            "path": {
+              "description": "Folder for usage records, inside documentation.path in the documentation repository, when record is repository.",
+              "type": "string",
+              "minLength": 1,
+              "default": "agent-usage"
+            }
+          }
         }
       }
     },

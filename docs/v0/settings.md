@@ -72,6 +72,10 @@ The project always wins: a user-level file never overrides what a repository dec
 | `agents.topology` | `single`, `author-reviewer`, `lead-workers` | `single` | [AGT-07](agents/collaboration.md#agt-07--choose-the-simplest-topology-that-pays-off) |
 | `agents.maxParallel` | Integer, 1 or more | `3` | [AGT-07](agents/collaboration.md#agt-07--choose-the-simplest-topology-that-pays-off) |
 | `agents.checkpoints` | List of `unclear-requirement`, `plan`, `before-commit`, `before-pull-request`, `before-merge` | `["unclear-requirement", "plan", "before-merge"]` | [AGT-09](agents/collaboration.md#agt-09--stop-at-the-configured-checkpoints) |
+| `agents.models.<size>.model` | Model name as the agent tool names it; `<size>` is `S`, `M`, `L` or `XL` | Not set: the tool's model is used | [AGT-12](agents/models-and-usage.md#agt-12--size-agent-work-by-difficulty-and-risk-and-use-the-matching-model-and-effort) |
+| `agents.models.<size>.effort` | Effort level as the agent tool names it, such as `low` or `high` | Not set: the tool's default | [AGT-12](agents/models-and-usage.md#agt-12--size-agent-work-by-difficulty-and-risk-and-use-the-matching-model-and-effort) |
+| `agents.accounting.record` | `none`, `handoff`, `repository`, `tracker` | `none` | [AGT-15](agents/models-and-usage.md#agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it) |
+| `agents.accounting.path` | Folder inside `documentation.path` | `agent-usage` | [AGT-15](agents/models-and-usage.md#agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it) |
 | `delivery.<part>.branching.strategy` | `trunk-based`, `github-flow`, `gitflow`, `release-branches` | `trunk-based` | [BR](delivery/branching.md) |
 | `delivery.<part>.branching.namePattern` | Pattern with `<type>`, `<requirement>`, `<short-title>` | `<type>/<requirement>-<short-title>` | [BR](delivery/branching.md) |
 | `delivery.<part>.branching.mergeMethod` | `squash`, `rebase`, `merge` | `squash` | [BR](delivery/branching.md) |
@@ -197,6 +201,8 @@ For HTML prototypes, `location` decides the repository: the frontend repository 
 ### Agents
 
 `agents.challenge` sets how much agents push back: `blocking-only` for teams that want agents to do what they are told, `significant` (default) for most teams, `all` for exploratory work where every idea is welcome. Correctness, security, data, privacy and legal concerns are raised at every level. `agents.autonomy` and `agents.approvalRequiredFor` set how far agents go alone: start with `implement` and the default approval list, and move to `deliver` once agents' pull requests are routinely good; keep the limits enforced by the agent tool's permissions and branch protection ([AGT-05](agents/challenge-and-autonomy.md#agt-05--enforce-autonomy-with-permissions-branch-protection-and-gates)). `agents.topology` adds a second agent as reviewer (`author-reviewer`) or a lead with workers (`lead-workers`, at most `maxParallel` at once). `agents.checkpoints` adds stops for a person; adding `before-commit` or `before-pull-request` suits teams new to agents.
+
+`agents.models` matters when people or agents can choose between several models or effort levels. Map each size of work to the cheapest model and effort that does that size well, for example a fast model at low effort for `S` and the strongest model at high effort for `XL`; a size left out uses the next mapped size up. Use the names the agent tool uses, and list only models approved for the project's data. `agents.accounting.record` keeps a record of token and model usage per task: `handoff` adds it to the handoff report only, which costs nothing to set up; `repository` also keeps one file per task in the documentation repository, so records can be compared later without another tool; `tracker` adds it to the task's issue instead. Review the records from time to time and adjust `agents.models` when a size keeps needing a stronger model, or a cheaper one would do.
 
 ### Delivery
 

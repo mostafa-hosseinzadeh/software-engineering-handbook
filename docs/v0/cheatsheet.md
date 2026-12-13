@@ -418,6 +418,10 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 - [AGT-09](agents/collaboration.md#agt-09--stop-at-the-configured-checkpoints) Stop at the configured checkpoints
 - [AGT-10](agents/collaboration.md#agt-10--between-checkpoints-ask-only-when-the-answer-changes-the-outcome) Between checkpoints, ask only when the answer changes the outcome
 - [AGT-11](agents/collaboration.md#agt-11--end-every-task-with-the-standard-handoff-report) End every task with the standard handoff report
+- [AGT-12](agents/models-and-usage.md#agt-12--size-agent-work-by-difficulty-and-risk-and-use-the-matching-model-and-effort) Size agent work by difficulty and risk, and use the matching model and effort
+- [AGT-13](agents/models-and-usage.md#agt-13--name-the-size-model-and-effort-of-each-step-in-plans) Name the size, model and effort of each step in plans
+- [AGT-14](agents/models-and-usage.md#agt-14--move-up-one-size-after-repeated-failure-instead-of-retrying) Move up one size after repeated failure, instead of retrying
+- [AGT-15](agents/models-and-usage.md#agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it) Record token and model usage honestly when the project asks for it
 
 ### Adoption
 
@@ -450,6 +454,10 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 | `agents.topology` | `single` |
 | `agents.maxParallel` | `3` |
 | `agents.checkpoints` | `["unclear-requirement", "plan", "before-merge"]` |
+| `agents.models.<size>.model` | Not set: the tool's model is used |
+| `agents.models.<size>.effort` | Not set: the tool's default |
+| `agents.accounting.record` | `none` |
+| `agents.accounting.path` | `agent-usage` |
 | `delivery.<part>.branching.strategy` | `trunk-based` |
 | `delivery.<part>.branching.namePattern` | `<type>/<requirement>-<short-title>` |
 | `delivery.<part>.branching.mergeMethod` | `squash` |

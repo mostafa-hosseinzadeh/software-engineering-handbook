@@ -3639,7 +3639,51 @@
       "anchor": "agt-11--end-every-task-with-the-standard-handoff-report",
       "appliesWhen": "an agent finishes or pauses a task",
       "enforcement": "review",
-      "check": "the report has all five parts and matches what was actually done.",
+      "check": "the report has all five parts, and the usage part when `agents.accounting.record` is not `none`, and matches what was actually done.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-12",
+      "title": "Size agent work by difficulty and risk, and use the matching model and effort",
+      "part": "agents",
+      "page": "agents/models-and-usage.md",
+      "anchor": "agt-12--size-agent-work-by-difficulty-and-risk-and-use-the-matching-model-and-effort",
+      "appliesWhen": "starting a task or a plan step, and `agents.models` maps sizes to models",
+      "enforcement": "review",
+      "check": "the task or step has a size; the model and effort used match the size's mapping, or the difference is explained.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-13",
+      "title": "Name the size, model and effort of each step in plans",
+      "part": "agents",
+      "page": "agents/models-and-usage.md",
+      "anchor": "agt-13--name-the-size-model-and-effort-of-each-step-in-plans",
+      "appliesWhen": "writing a plan (GEN-11) and `agents.models` maps sizes to models",
+      "enforcement": "review",
+      "check": "the plan states the size, model and effort it was written with, and each step has a size with its model and effort.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-14",
+      "title": "Move up one size after repeated failure, instead of retrying",
+      "part": "agents",
+      "page": "agents/models-and-usage.md",
+      "anchor": "agt-14--move-up-one-size-after-repeated-failure-instead-of-retrying",
+      "appliesWhen": "a step fails twice at its size: its checks still fail, or review rejects it for the same reason",
+      "enforcement": "review",
+      "check": "no step was attempted more than twice at one size; every change of size is recorded with its reason.",
+      "selectedBy": ""
+    },
+    {
+      "id": "AGT-15",
+      "title": "Record token and model usage honestly when the project asks for it",
+      "part": "agents",
+      "page": "agents/models-and-usage.md",
+      "anchor": "agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it",
+      "appliesWhen": "an agent finishes or pauses a task and `agents.accounting.record` is not `none`",
+      "enforcement": "review",
+      "check": "the usage record is in the configured place, has every field, and says where each number came from.",
       "selectedBy": ""
     },
     {

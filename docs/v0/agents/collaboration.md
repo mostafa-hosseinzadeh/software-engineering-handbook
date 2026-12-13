@@ -58,7 +58,7 @@ Ask when the answer would change what is built, its scope, its risk or its cost,
 
 ## AGT-11 — End every task with the standard handoff report
 
-**Applies when:** an agent finishes or pauses a task · **Enforcement:** review · **Check:** the report has all five parts and matches what was actually done.
+**Applies when:** an agent finishes or pauses a task · **Enforcement:** review · **Check:** the report has all five parts, and the usage part when `agents.accounting.record` is not `none`, and matches what was actually done.
 
 ```text
 Done: [what changed, with commits or pull request]
@@ -67,5 +67,7 @@ Not done: [what was left out, skipped or failed, and why]
 Risks: [what could go wrong; assumptions made]
 Decisions needed: [questions for the person, with a recommendation]
 ```
+
+When `agents.accounting.record` is not `none`, the report ends with a **Usage** part ([AGT-15](models-and-usage.md#agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it)).
 
 The report extends the handoff in [FLOW-03](../shared/change-workflow.md#flow-03--handoff) and must be honest ([GEN-07](../shared/working-principles.md#gen-07--report-honestly)). People stay accountable for what is merged ([TEAM-05](../lifecycle/team-practices.md#team-05--use-ai-tools-responsibly)).

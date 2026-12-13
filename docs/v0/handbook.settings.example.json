@@ -27,7 +27,17 @@
     "approvalRequiredFor": ["new-dependency", "schema-change", "public-api-change", "security-sensitive", "scope-change"],
     "topology": "author-reviewer",
     "maxParallel": 3,
-    "checkpoints": ["unclear-requirement", "plan", "before-merge"]
+    "checkpoints": ["unclear-requirement", "plan", "before-merge"],
+    "models": {
+      "S": { "model": "fast-model", "effort": "low" },
+      "M": { "model": "standard-model", "effort": "medium" },
+      "L": { "model": "standard-model", "effort": "high" },
+      "XL": { "model": "strongest-model", "effort": "high" }
+    },
+    "accounting": {
+      "record": "repository",
+      "path": "agent-usage"
+    }
   },
   "delivery": {
     "backend": {

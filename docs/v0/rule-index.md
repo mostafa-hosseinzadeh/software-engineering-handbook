@@ -519,6 +519,13 @@ Every rule in version 0.30.0, one line each: its ID, what it says, and when it a
 - [AGT-10](agents/collaboration.md#agt-10--between-checkpoints-ask-only-when-the-answer-changes-the-outcome) Between checkpoints, ask only when the answer changes the outcome. *When:* an agent is unsure about something between checkpoints
 - [AGT-11](agents/collaboration.md#agt-11--end-every-task-with-the-standard-handoff-report) End every task with the standard handoff report. *When:* an agent finishes or pauses a task
 
+### [Model choice and usage accounting](agents/models-and-usage.md)
+
+- [AGT-12](agents/models-and-usage.md#agt-12--size-agent-work-by-difficulty-and-risk-and-use-the-matching-model-and-effort) Size agent work by difficulty and risk, and use the matching model and effort. *When:* starting a task or a plan step, and `agents.models` maps sizes to models
+- [AGT-13](agents/models-and-usage.md#agt-13--name-the-size-model-and-effort-of-each-step-in-plans) Name the size, model and effort of each step in plans. *When:* writing a plan (GEN-11) and `agents.models` maps sizes to models
+- [AGT-14](agents/models-and-usage.md#agt-14--move-up-one-size-after-repeated-failure-instead-of-retrying) Move up one size after repeated failure, instead of retrying. *When:* a step fails twice at its size: its checks still fail, or review rejects it for the same reason
+- [AGT-15](agents/models-and-usage.md#agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it) Record token and model usage honestly when the project asks for it. *When:* an agent finishes or pauses a task and `agents.accounting.record` is not `none`
+
 ## Adoption
 
 ### [Automated gates](adoption/automated-gates.md)

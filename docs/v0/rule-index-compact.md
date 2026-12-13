@@ -90,6 +90,7 @@ Every rule in version 0.30.0 by ID and title only, one line per page: the cheape
 
 - [Challenge and autonomy](agents/challenge-and-autonomy.md): AGT-01 Raise concerns before implementing, in one short block; AGT-02 Raise the concerns the project asks for, and always the critical ones; AGT-03 Follow the decision and do not raise it again; AGT-04 Act only within the configured autonomy; AGT-05 Enforce autonomy with permissions, branch protection and gates.
 - [Collaboration and human interaction](agents/collaboration.md): AGT-06 Give each agent one role with a defined scope; AGT-07 Choose the simplest topology that pays off; AGT-08 Hand work over through the same artifacts people use; AGT-09 Stop at the configured checkpoints; AGT-10 Between checkpoints, ask only when the answer changes the outcome; AGT-11 End every task with the standard handoff report.
+- [Model choice and usage accounting](agents/models-and-usage.md): AGT-12 Size agent work by difficulty and risk, and use the matching model and effort; AGT-13 Name the size, model and effort of each step in plans; AGT-14 Move up one size after repeated failure, instead of retrying; AGT-15 Record token and model usage honestly when the project asks for it.
 
 ## Adoption
 
