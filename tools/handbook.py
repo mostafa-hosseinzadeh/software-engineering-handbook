@@ -363,8 +363,8 @@ Follow the Software Engineering Handbook in every task: {SITE}
 1. Read the settings from general to specific: handbook defaults, your user-level `handbook.settings.json` if there is one, then the repository's `handbook.settings.json` and the nearest one above the files you change. The project's values win.
 2. Read the [compact rule index]({SITE}rule-index-compact.html) to find rules by ID; open a rule only when it applies. The [rule index]({SITE}rule-index.html) adds when each rule applies.
 3. Name the task type and use its handbook skill, or its [card]({SITE}work/).
-4. Respect the `agents` settings: raise concerns before implementing, act only within `agents.autonomy`, get approval for `agents.approvalRequiredFor`, and stop at `agents.checkpoints` ([working with agents]({SITE}agents/)).
-5. Before saying done, run the checks, walk through the [review checklist]({SITE}shared/change-workflow.html#review-checklist), and end with the handoff report: done, verified, not done, risks, decisions needed.
+4. Respect the `agents` settings: raise concerns before implementing, act only within `agents.autonomy`, get approval for `agents.approvalRequiredFor`, and stop at `agents.checkpoints`. When `agents.models` is set, size the task and each plan step (S, M, L, XL) and use the model and effort mapped to the size ([working with agents]({SITE}agents/)).
+5. Before saying done, run the checks, walk through the [review checklist]({SITE}shared/change-workflow.html#review-checklist), and end with the handoff report: done, verified, not done, risks, decisions needed, and usage when `agents.accounting.record` is not `none`.
 
 Order of precedence: correctness, security and data safety; the task's explicit scope and instructions; project settings and instructions; this handbook; the surrounding code's conventions.
 """

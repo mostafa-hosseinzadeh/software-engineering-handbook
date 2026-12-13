@@ -7,6 +7,7 @@ A plan for a large task ([GEN-11](../../shared/working-principles.md#gen-11--pla
 
 Requirement: [ID and link] · Task type: [type] · Status: draft | accepted | in progress | done
 Owner: [person responsible] · Accepted by: [name, date]
+Size: [S | M | L | XL] · Planned with: [model, effort] (when `agents.models` is set)
 
 ## Intent
 
@@ -17,9 +18,9 @@ Owner: [person responsible] · Accepted by: [name, date]
 
 ## Steps
 
-Each step is small, reviewable and leaves the system working.
+Each step is small, reviewable and leaves the system working. When `agents.models` is set, give each step its size and the model and effort it maps to ([AGT-13](../../agents/models-and-usage.md#agt-13--name-the-size-model-and-effort-of-each-step-in-plans)).
 
-1. [Step] — files or components: [...]; verified by: [tests or checks]
+1. [Step] — size: [S | M | L | XL], [model, effort]; files or components: [...]; verified by: [tests or checks]
 2. [Step] — ...
 
 ## Risks and rollback
@@ -32,5 +33,5 @@ Each step is small, reviewable and leaves the system working.
 
 ## Progress
 
-- [Date] Step 1 done in [commit or pull request]. [Deviations and findings.]
+- [Date] Step 1 done in [commit or pull request]. [Deviations, findings and size changes with their reason.]
 ```
