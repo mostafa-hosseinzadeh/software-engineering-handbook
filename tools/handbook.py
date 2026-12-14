@@ -364,7 +364,7 @@ Follow the Software Engineering Handbook in every task: {SITE}
 2. Read the [compact rule index]({SITE}rule-index-compact.html) to find rules by ID; open a rule only when it applies. The [rule index]({SITE}rule-index.html) adds when each rule applies.
 3. Name the task type and use its handbook skill, or its [card]({SITE}work/).
 4. Respect the `agents` settings: raise concerns before implementing, act only within `agents.autonomy`, get approval for `agents.approvalRequiredFor`, and stop at `agents.checkpoints`. When `agents.models` is set, size the task and each plan step (S, M, L, XL) and use the model and effort mapped to the size ([working with agents]({SITE}agents/)).
-5. Before saying done, run the checks, walk through the [review checklist]({SITE}shared/change-workflow.html#review-checklist), and end with the handoff report: done, verified, not done, risks, decisions needed, and usage when `agents.accounting.record` is not `none`.
+5. Before saying done, run the checks, walk through the [review checklist]({SITE}shared/change-workflow.html#review-checklist), and end with the handoff report: done, verified, not done, risks, decisions needed, and usage when `agents.accounting.record` is not `none` (also in the pull request's description when `agents.accounting.pullRequest` is true).
 
 Order of precedence: correctness, security and data safety; the task's explicit scope and instructions; project settings and instructions; this handbook; the surrounding code's conventions.
 """

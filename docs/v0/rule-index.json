@@ -3681,9 +3681,9 @@
       "part": "agents",
       "page": "agents/models-and-usage.md",
       "anchor": "agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it",
-      "appliesWhen": "an agent finishes or pauses a task and `agents.accounting.record` is not `none`",
+      "appliesWhen": "an agent finishes or pauses a task, or opens a pull request, and `agents.accounting.record` is not `none`",
       "enforcement": "review",
-      "check": "the usage record is in the configured place, has every field, and says where each number came from.",
+      "check": "the usage record is in the configured place, for the configured unit, has every field, and says where each number came from; with `agents.accounting.pullRequest`, every pull request an agent opened has a Usage section in its description.",
       "selectedBy": ""
     },
     {

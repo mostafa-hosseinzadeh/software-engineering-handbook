@@ -36,7 +36,9 @@
     },
     "accounting": {
       "record": "repository",
-      "path": "agent-usage"
+      "path": "agent-usage",
+      "unit": "pull-request",
+      "pullRequest": true
     }
   },
   "delivery": {

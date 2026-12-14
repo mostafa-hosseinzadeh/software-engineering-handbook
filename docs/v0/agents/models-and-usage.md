@@ -39,7 +39,7 @@ Do not keep retrying with the same model and effort: it spends tokens without ne
 
 ## AGT-15 — Record token and model usage honestly when the project asks for it
 
-**Applies when:** an agent finishes or pauses a task and `agents.accounting.record` is not `none` · **Enforcement:** review · **Check:** the usage record is in the configured place, has every field, and says where each number came from.
+**Applies when:** an agent finishes or pauses a task, or opens a pull request, and `agents.accounting.record` is not `none` · **Enforcement:** review · **Check:** the usage record is in the configured place, for the configured unit, has every field, and says where each number came from; with `agents.accounting.pullRequest`, every pull request an agent opened has a **Usage** section in its description.
 
 `agents.accounting.record` sets where usage is recorded:
 
@@ -47,12 +47,14 @@ Do not keep retrying with the same model and effort: it spends tokens without ne
 | --- | --- |
 | `none` (default) | Nowhere |
 | `handoff` | A **Usage** part at the end of the handoff report ([AGT-11](collaboration.md#agt-11--end-every-task-with-the-standard-handoff-report)) |
-| `repository` | The handoff report, and one file per task in `agents.accounting.path` inside `documentation.path` in the documentation repository, named `YYYY-MM-DD-<short-title>.md` |
+| `repository` | The handoff report, and one file per task (or per pull request, see below) in `agents.accounting.path` inside `documentation.path` in the documentation repository, named `YYYY-MM-DD-<short-title>.md` |
 | `tracker` | The handoff report, and a comment on the task's item in the issue tracker |
+
+`agents.accounting.unit` sets what one record covers: `task` (default), or `pull-request`, where each pull request gets its own record of the work on its branch, so a task delivered in several pull requests has several records. With `agents.accounting.pullRequest` set to `true`, the record also goes into the pull request's description, in a **Usage** section, so reviewers see what the change cost next to the change.
 
 ```text
 Usage:
-  Task: [requirement ID or title] · Type: [task card] · Size: [planned] → [actual]
+  Task: [requirement ID or title] · Pull request: [number, when the unit is pull-request] · Type: [task card] · Size: [planned] → [actual]
   Planned with: [model, effort]
   Steps: [step or role: size, model, effort; one per line]
   Size changes: [step: from → to, and why; or none]
@@ -63,6 +65,8 @@ Usage:
 
 - **Honest numbers.** Copy the numbers the agent tool or the provider reports. Many tools do not show an agent its own usage: then write `unavailable`, or give an estimate marked `estimated`, never an estimate presented as a measurement ([GEN-07](../shared/working-principles.md#gen-07--report-honestly)). When several agents worked on the task, add up their usage and list each in **Steps**.
 - **Nothing sensitive.** A usage record holds only these fields: no prompts, code, tool output, secrets or personal data ([GEN-08](../shared/working-principles.md#gen-08--protect-secrets-and-sensitive-data)).
-- **One file per task.** In `repository`, each task gets its own file, so records never conflict between branches. Commit it with the task's last change, or with the handoff when the task is paused.
+- **One file per record.** In `repository`, each task, or each pull request when the unit is `pull-request`, gets its own file, so records never conflict between branches. Commit it with the task's last change, or with the handoff when the task is paused; for a pull request, commit it on the pull request's branch just before opening it.
+- **Keep it current.** Work done after a pull request is opened, such as review rounds, is added to the same record and to the description before the pull request merges. Numbers measured at a point in time say so, for example `Tokens: … (up to opening the pull request)`.
+- **Measure from the tool's own records.** When the agent tool keeps session logs with per-response usage, sum them with a small script that counts each response once, and give `tool` as the source; include the usage of any subagents.
 
 Kept records show which sizes and models work for which kinds of task; use them to adjust the mapping in `agents.models`.

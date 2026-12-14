@@ -245,6 +245,16 @@
               "type": "string",
               "minLength": 1,
               "default": "agent-usage"
+            },
+            "unit": {
+              "description": "What one usage record covers: a task, or a pull request.",
+              "enum": ["task", "pull-request"],
+              "default": "task"
+            },
+            "pullRequest": {
+              "description": "Also put the usage record in a Usage section of each pull request's description.",
+              "type": "boolean",
+              "default": false
             }
           }
         }

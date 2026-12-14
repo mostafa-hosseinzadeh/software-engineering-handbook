@@ -458,6 +458,8 @@ One page to keep at hand. Open a rule by its ID when it applies; the [rule index
 | `agents.models.<size>.effort` | Not set: the tool's default |
 | `agents.accounting.record` | `none` |
 | `agents.accounting.path` | `agent-usage` |
+| `agents.accounting.unit` | `task` |
+| `agents.accounting.pullRequest` | `false` |
 | `delivery.<part>.branching.strategy` | `trunk-based` |
 | `delivery.<part>.branching.namePattern` | `<type>/<requirement>-<short-title>` |
 | `delivery.<part>.branching.mergeMethod` | `squash` |

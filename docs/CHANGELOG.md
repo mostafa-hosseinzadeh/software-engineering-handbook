@@ -4,7 +4,14 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+### Working with agents
+
+- [AGT-15](v0/agents/models-and-usage.md#agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it) can keep one usage record per pull request instead of per task, and put it in the pull request's description. Records are kept current through review rounds and say when they were measured; tools that keep session logs are summed by a script that counts each response once.
+
+### Settings
+
+- `agents.accounting.unit` (`task` by default, or `pull-request`) sets what one usage record covers.
+- `agents.accounting.pullRequest` (`false` by default) also puts the usage record in a **Usage** section of each pull request's description.
 
 ## 0.31.0 — 2026-12-13
 
