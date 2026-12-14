@@ -4,6 +4,12 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
+Nothing yet.
+
+## 0.32.0 — 2026-12-14
+
+Token and model usage recorded per pull request and shown in its description.
+
 ### Working with agents
 
 - [AGT-15](v0/agents/models-and-usage.md#agt-15--record-token-and-model-usage-honestly-when-the-project-asks-for-it) can keep one usage record per pull request instead of per task, and put it in the pull request's description. Records are kept current through review rounds and say when they were measured; tools that keep session logs are summed by a script that counts each response once.
