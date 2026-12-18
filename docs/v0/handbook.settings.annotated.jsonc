@@ -1,0 +1,296 @@
+// Annotated project settings: every setting, with its options and default in a comment above it.
+// This file is JSON with comments (JSONC). handbook.settings.json must be plain JSON: copy the lines you
+// need and leave the comments out. Values are the defaults, except where a comment says otherwise and
+// in optional settings that have no default (extends, agents.models, operations.alerting.messengerBot).
+// Reference: settings.md. Schema: handbook.settings.schema.json.
+{
+  // Lets editors validate the file as you type.
+  "$schema": "https://mostafa-hosseinzadeh.github.io/software-engineering-handbook/v0/handbook.settings.schema.json",
+
+  // Optional (SET-02). Path relative to this file, or an https URL, of a shared settings file to build on.
+  // Objects merge; lists and single values replace. Omit when there is no shared file.
+  "extends": "../handbook.settings.json",
+
+  // Handbook version the project follows, as MAJOR.MINOR.PATCH.
+  "handbookVersion": "0.32.0",
+
+  "project": {
+    // greenfield: the handbook's defaults are the project's conventions.
+    // brownfield: existing code conventions win; handbook defaults fill gaps. Default: brownfield.
+    "stage": "brownfield",
+    // Any of: backend, frontend. The shared part always applies. Default: ["backend", "frontend"].
+    "parts": ["backend", "frontend"]
+  },
+
+  // Repository name for each kind of content (letters, digits, ".", "_", "-"). Parts with the same name share
+  // one repository. Database migrations always live in the backend repository. Default for each: main.
+  "repositories": {
+    // Backend code, database migrations and API descriptions.
+    "backend": "main",
+    // Frontend code.
+    "frontend": "main",
+    // Requirements, plans, decision records and project documentation.
+    "documentation": "main"
+  },
+
+  // REQ-02.
+  "requirements": {
+    // Folder for requirement files, inside documentation.path. Default: requirements.
+    "path": "requirements",
+    // Uppercase prefix of requirement IDs, such as R-0042. Default: R.
+    "idPrefix": "R"
+  },
+
+  "planning": {
+    // PLAN-02. One of: t-shirt, story-points, ideal-days, none. Default: t-shirt.
+    "estimationUnit": "t-shirt"
+  },
+
+  // FLOW-04.
+  "workflow": {
+    // When a written plan is required before code. One of: large-tasks, all-changes, on-request.
+    // Default: large-tasks.
+    "planRequired": "large-tasks",
+    // Where plans live. One of: pull-request, documentation-repository. Default: pull-request.
+    "planLocation": "pull-request"
+  },
+
+  "agents": {
+    // AGT-02. Which concerns agents raise before implementing; critical concerns are always raised.
+    // One of: blocking-only, significant, all. Default: significant.
+    "challenge": "significant",
+    // AGT-04. What agents may do without asking; merge, deploy and production stay with people.
+    // One of: advise, implement, deliver. Default: implement.
+    "autonomy": "implement",
+    // AGT-04. Changes that need a person's approval first, at any autonomy level. Any of: new-dependency,
+    // schema-change, public-api-change, security-sensitive, file-deletion, external-calls,
+    // configuration-change, scope-change. Default: the five listed here.
+    "approvalRequiredFor": ["new-dependency", "schema-change", "public-api-change", "security-sensitive", "scope-change"],
+    // AGT-07. How several agents share a task. One of: single, author-reviewer, lead-workers. Default: single.
+    "topology": "single",
+    // AGT-07. Most workers running at once in lead-workers. Integer, 1 or more. Default: 3.
+    "maxParallel": 3,
+    // AGT-09. Where agents stop for a person. Any of: unclear-requirement, plan, before-commit,
+    // before-pull-request, before-merge. Default: unclear-requirement, plan, before-merge.
+    "checkpoints": ["unclear-requirement", "plan", "before-merge"],
+    // AGT-12. Model and effort per size of work: S, M, L, XL. Names are as the agent tool uses them.
+    // A size left out uses the next mapped size up; with none mapped, the tool's model is used.
+    // Default: none mapped. The names here are placeholders.
+    "models": {
+      "S": { "model": "fast-model", "effort": "low" },
+      "M": { "model": "standard-model", "effort": "medium" },
+      "L": { "model": "standard-model", "effort": "high" },
+      "XL": { "model": "strongest-model", "effort": "high" }
+    },
+    // AGT-15. Where token and model usage is recorded.
+    "accounting": {
+      // none; handoff (the handoff report only); repository (also one file in the documentation
+      // repository); tracker (also the task's tracker item). Default: none.
+      "record": "none",
+      // Folder for records, inside documentation.path, when record is repository. Default: agent-usage.
+      "path": "agent-usage",
+      // What one record covers. One of: task, pull-request. Default: task.
+      "unit": "task",
+      // Also put the record in a Usage section of each pull request's description. true or false.
+      // Default: false.
+      "pullRequest": false
+    }
+  },
+
+  // Branching, versioning and deployment per part. backend and frontend take the same settings.
+  "delivery": {
+    "backend": {
+      "branching": {
+        // BR-01. One of: trunk-based, github-flow, gitflow, release-branches. Default: trunk-based.
+        "strategy": "trunk-based",
+        // BR-03. Branch name pattern. Default: <type>/<requirement>-<short-title>.
+        "namePattern": "<type>/<requirement>-<short-title>",
+        // BR-05. One of: squash, rebase, merge. Default: squash.
+        "mergeMethod": "squash",
+        // BR-02. Most days a branch lives. Integer, 1 or more. Default: 3.
+        "maxBranchAgeDays": 3
+      },
+      "versioning": {
+        // VER-01. One of: semver, calver, build-number. Default: semver.
+        "scheme": "semver",
+        // VER-03. Where the version is kept. One of: git-tag, file. Default: git-tag.
+        "source": "git-tag",
+        // VER-04. One of: conventional, free. Default: conventional.
+        "commitConvention": "conventional",
+        // VER-05. One of: manual, generated (needs conventional commits). Default: manual.
+        "changelog": "manual"
+      },
+      "deployment": {
+        // CD-03. One of: continuous-delivery, continuous-deployment. Default: continuous-delivery.
+        "mode": "continuous-delivery",
+        // CD-04. One of: rolling, blue-green, canary, recreate, atomic. Default: rolling.
+        "strategy": "rolling",
+        // CD-02. Environments a build is promoted through, in order (lowercase names).
+        // Default: development, staging, production.
+        "environments": ["development", "staging", "production"],
+        // CD-05. Whether the part uses feature flags. true or false. Default: false.
+        "featureFlags": false
+      }
+    },
+    "frontend": {
+      "branching": {
+        "strategy": "trunk-based",
+        "namePattern": "<type>/<requirement>-<short-title>",
+        "mergeMethod": "squash",
+        "maxBranchAgeDays": 3
+      },
+      "versioning": {
+        "scheme": "semver",
+        "source": "git-tag",
+        "commitConvention": "conventional",
+        "changelog": "manual"
+      },
+      "deployment": {
+        "mode": "continuous-delivery",
+        // Default for frontend: atomic.
+        "strategy": "atomic",
+        "environments": ["development", "staging", "production"],
+        "featureFlags": false
+      }
+    }
+  },
+
+  "operations": {
+    // OBS-06.
+    "alerting": {
+      // Where alerts are delivered. Any of: email, sms, phone-call, slack, microsoft-teams, telegram,
+      // mattermost, discord, google-chat, webhook, incident-platform. Default: ["email"].
+      // Here slack is added for the messenger bot below.
+      "channels": ["email", "slack"],
+      // Optional: a bot that posts outage alerts to a team chat. Omit when no messenger bot is used.
+      "messengerBot": {
+        // One of: slack, microsoft-teams, telegram, mattermost, discord, google-chat, webhook.
+        "platform": "slack",
+        // Team channel or group the bot posts to. Never the bot token, which belongs in the secret store.
+        "channel": "ops-alerts",
+        // Lowest severity the bot posts. One of: critical, warning, info. Default: warning.
+        "minimumSeverity": "warning",
+        // Also post when the problem is resolved. true or false. Default: true.
+        "postRecoveries": true
+      }
+    }
+  },
+
+  "architecture": {
+    // Structural style of the backend, exactly one. One of: monolith, modular-monolith, microservices.
+    // Default: monolith.
+    "style": "monolith",
+    // Patterns used within the style. Any of: event-driven, cqrs, event-sourcing, saga. Default: [].
+    "patterns": []
+  },
+
+  "frontend": {
+    // Structural style of the frontend. One of: single-app, micro-frontends. Default: single-app.
+    "style": "single-app",
+    // UX-02. How user interface prototypes are made and kept.
+    "prototyping": {
+      // html: static HTML and CSS in the repository. figma, penpot, excalidraw, quant-ux: an external tool,
+      // with a link and exported screens committed. Default: html.
+      "tool": "html",
+      // Repository that holds prototypes, when the repositories are separate.
+      // One of: frontend-repository, documentation-repository. Default: frontend-repository.
+      "location": "frontend-repository",
+      // Folder for prototypes inside that repository. Default: prototypes.
+      "path": "prototypes"
+    }
+  },
+
+  "backend": {
+    "jobs": {
+      // JOB-01. Where background jobs run. One of: in-process, separate-worker. Default: in-process.
+      "hosting": "in-process",
+      // JOB-09. Where job run statistics are kept. One of: logs, database. Default: logs.
+      "statistics": "logs",
+      // JOB-09. Retention of the job statistics table, in days. Integer, 1 or more. Default: 30.
+      "statisticsRetentionDays": 30
+    },
+    "caching": {
+      // CACHE-02. Cache layers used. Any of: http, in-process, distributed. Default: [].
+      "layers": []
+    },
+    "logging": {
+      // LOG-05. Where logs are written. Any of: console, file, database, syslog, opentelemetry,
+      // elasticsearch, loki, seq, splunk, datadog, cloud. Default: ["console"].
+      "sinks": ["console"]
+    }
+  },
+
+  // Stack notes the project uses, by name of a page under stacks/, such as "dotnet". Default: [].
+  "stackNotes": [],
+
+  "testing": {
+    // Where most testing effort goes, per part. pyramid: mostly small tests.
+    // trophy: static checks plus mostly medium tests.
+    "shape": {
+      // One of: pyramid, trophy. Default: pyramid.
+      "backend": "pyramid",
+      // One of: pyramid, trophy. Default: trophy.
+      "frontend": "trophy"
+    }
+  },
+
+  "security": {
+    // SEC-01. OWASP ASVS 5.0 verification level. One of: 1, 2, 3. Default: 2.
+    "asvsLevel": 2
+  },
+
+  "api": {
+    // short: enforce maxUrlLength and prefer request bodies for parameters.
+    // long: only infrastructure limits apply; reads may use query strings. Default: short.
+    "urlStyle": "short",
+    // Maximum URL length in characters, inclusive; used only when urlStyle is short. Integer, 20 or more.
+    // Default: 79.
+    "maxUrlLength": 79,
+    // Methods usable without approval. Any of: GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS.
+    // Default: ["GET", "POST"].
+    "allowedHttpMethods": ["GET", "POST"],
+    // ERR-03. Error format for APIs without an established contract. One of: project, rfc9457.
+    // Default: project.
+    "errorFormat": "project"
+  },
+
+  "documentation": {
+    // Documentation folder inside the documentation repository; "." when the whole repository is
+    // documentation. Default: docs.
+    "path": "docs",
+    // BCP 47 language tags. The first is the primary language; others are maintained translations.
+    // Default: ["en"].
+    "languages": ["en"],
+    // DOC-07. Text notation for diagrams.
+    "diagrams": {
+      // C4 architecture diagrams. One of: mermaid, plantuml, structurizr, d2. Default: mermaid.
+      "architecture": "mermaid",
+      // UML design and entity-relationship diagrams. One of: mermaid, plantuml, d2. Default: mermaid.
+      "design": "mermaid"
+    }
+  },
+
+  // UDOC rules: documentation for the people who use the system.
+  "userDocumentation": {
+    // UDOC-02. Any of: markdown, asciidoc, html, pdf, database. Text formats are the source; html and pdf
+    // are generated. Default: ["markdown"].
+    "formats": ["markdown"],
+    // UDOC-02. Repository that holds it. One of: backend, frontend, documentation. Default: backend.
+    "repository": "backend",
+    // Folder in that repository, with one subfolder per language. Default: user-docs.
+    "path": "user-docs",
+    // UDOC-05. The application serves its own user documentation. true or false. Default: false.
+    "serveInApp": false,
+    // BCP 47 language tags. Default: documentation.languages.
+    "languages": ["en"]
+  },
+
+  "codeComments": {
+    // Language of source code comments, as a BCP 47 tag. Default: en.
+    "language": "en",
+    // minimal: comment only non-obvious code. explain-why: also explain reasons, constraints and
+    // workarounds. document-public-api: explain-why plus doc comments on every public API member.
+    // Default: explain-why.
+    "policy": "explain-why"
+  }
+}

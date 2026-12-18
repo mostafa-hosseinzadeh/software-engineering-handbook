@@ -5,7 +5,7 @@ Usage:
   python3 tools/handbook.py generate   # write the rule index, cheatsheet, reading-cost pages, agent skills
                                        # and the site navigation (docs/_includes/nav.html)
   python3 tools/handbook.py check      # fail if generated pages are stale, links or anchors are
-                                       # broken, or the settings example does not match the schema
+                                       # broken, or the settings examples do not match the schema
 """
 import html
 import json
@@ -543,7 +543,28 @@ def check_settings():
     m = re.search(r"```json\n(.*?)```", read(os.path.join(V, "settings.md")), re.S)
     if m:
         errors += validate(json.loads(m.group(1)), schema, "settings.md example")
+    errors += check_annotated_settings(schema)
     return errors
+
+
+def check_annotated_settings(schema):
+    """The annotated example is JSON with full-line // comments; it must be valid and list every setting."""
+    text = read(os.path.join(V, "handbook.settings.annotated.jsonc"))
+    data = json.loads("\n".join(line for line in text.splitlines() if not line.lstrip().startswith("//")))
+    errors = validate(data, schema, "annotated example")
+
+    def missing(node, value, path):
+        found = []
+        for key, sub in node.get("properties", {}).items():
+            if key == "$schema":
+                continue
+            if not isinstance(value, dict) or key not in value:
+                found.append(f"{path}.{key}: missing from the annotated example")
+            else:
+                found += missing(sub, value[key], f"{path}.{key}")
+        return found
+
+    return errors + missing(schema, data, "annotated example")
 
 
 def lint_markdown():

@@ -4,7 +4,9 @@ Release notes for the handbook. Changes waiting for the next release are listed 
 
 ## Unreleased
 
-Nothing yet.
+### Settings
+
+- An [annotated settings example](v0/handbook.settings.annotated.jsonc) lists every setting with its options and default in a comment above it. `tools/handbook.py check` validates it against the schema and fails when a setting is missing from it.
 
 ## 0.32.0 — 2026-12-14
 
